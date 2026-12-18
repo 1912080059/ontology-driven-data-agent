@@ -1,0 +1,17 @@
+{
+  "case_id": "simple_031",
+  "kind": "simple",
+  "sql_gold": "SELECT m.name, rfq.quantity FROM request_for_quotation rfq INNER JOIN material m ON rfq.material_id = m.id WHERE rfq.document_no = 'RFQ-2026-001' AND rfq.id NOT LIKE 'syn\\_%' AND m.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "quantity"
+  ],
+  "rows": [
+    [
+      "服务器主板",
+      1200.0
+    ]
+  ],
+  "row_count": 1
+}

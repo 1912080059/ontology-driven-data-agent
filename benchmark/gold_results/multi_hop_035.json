@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_035",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT w.name, sl.location_code FROM stock_transfer st INNER JOIN warehouse w ON st.source_warehouse_id = w.id INNER JOIN storage_location sl ON st.target_location_id = sl.id WHERE st.document_no = 'ST-2026-001' AND st.id NOT LIKE 'syn\\_%' AND w.id NOT LIKE 'syn\\_%' AND sl.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "location_code"
+  ],
+  "rows": [
+    [
+      "深圳原材料中心仓",
+      "FG-02-03"
+    ]
+  ],
+  "row_count": 1
+}

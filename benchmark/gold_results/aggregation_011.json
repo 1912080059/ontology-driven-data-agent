@@ -1,0 +1,21 @@
+{
+  "case_id": "aggregation_011",
+  "kind": "aggregation",
+  "sql_gold": "SELECT i.invoice_type, SUM(i.amount) FROM invoice i WHERE i.id NOT LIKE 'syn\\_%' GROUP BY i.invoice_type",
+  "order_sensitive": false,
+  "columns": [
+    "invoice_type",
+    "SUM(i.amount)"
+  ],
+  "rows": [
+    [
+      "销项",
+      1200000.0
+    ],
+    [
+      "进项",
+      300000.0
+    ]
+  ],
+  "row_count": 2
+}

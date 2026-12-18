@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_003",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT cr.cost_type, cr.amount FROM equipment e INNER JOIN maintenance_order mo ON e.id = mo.equipment_id INNER JOIN cost_record cr ON mo.id = cr.maintenance_order_id WHERE e.name = '高速贴片机 A1' AND e.id NOT LIKE 'syn\\_%' AND mo.id NOT LIKE 'syn\\_%' AND cr.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "cost_type",
+    "amount"
+  ],
+  "rows": [
+    [
+      "维护",
+      18000.0
+    ]
+  ],
+  "row_count": 1
+}

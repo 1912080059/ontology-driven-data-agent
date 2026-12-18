@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_019",
+  "kind": "simple",
+  "sql_gold": "SELECT c.name FROM sales_order so INNER JOIN company c ON so.company_id = c.id WHERE so.id = 'so001' AND so.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "中国移动"
+    ]
+  ],
+  "row_count": 1
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_025",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT pp.id, mps.planned_qty FROM demand_plan dp INNER JOIN master_production_schedule mps ON dp.id = mps.demand_plan_id INNER JOIN production_plan pp ON mps.production_plan_id = pp.id WHERE dp.id = 'dp001' AND dp.id NOT LIKE 'syn\\_%' AND mps.id NOT LIKE 'syn\\_%' AND pp.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id",
+    "planned_qty"
+  ],
+  "rows": [
+    [
+      "pp001",
+      120.0
+    ]
+  ],
+  "row_count": 1
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "role_ambiguous_011",
+  "kind": "role_ambiguous",
+  "sql_gold": "SELECT producer.name, customer.name FROM invoice i INNER JOIN sales_order so ON i.sales_order_id = so.id INNER JOIN company customer ON so.company_id = customer.id INNER JOIN sales_order_line sol ON so.id = sol.sales_order_id INNER JOIN product p ON sol.product_id = p.id INNER JOIN company producer ON p.company_id = producer.id WHERE i.invoice_no = 'INV-S-20260801' AND i.id NOT LIKE 'syn\\_%' AND so.id NOT LIKE 'syn\\_%' AND customer.id NOT LIKE 'syn\\_%' AND sol.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%' AND producer.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "name"
+  ],
+  "rows": [
+    [
+      "超聚变",
+      "中国移动"
+    ]
+  ],
+  "row_count": 1
+}

@@ -1,0 +1,121 @@
+[
+  {
+    "case_id": "simple_009",
+    "question": "FusionServer 2288 的生产企业是哪家？",
+    "baseline": {
+      "case_id": "simple_009",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name"
+        ]
+      },
+      "sql": "SELECT t0.id, t0.name, t1.id, t1.name, t0.id AS `__source_t0_产品_id`, t1.id AS `__source_t1_企业_id` FROM product AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.name like '%FusionServer 2288%' LIMIT 20",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18944,
+      "prompt_tokens": 18349,
+      "completion_tokens": 595,
+      "llm_ms": 14792,
+      "tools_ms": 142,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4245,
+          "prompt_tokens": 5291,
+          "completion_tokens": 78,
+          "total_tokens": 5369,
+          "cache_hit_tokens": 4992,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4653,
+          "prompt_tokens": 6106,
+          "completion_tokens": 225,
+          "total_tokens": 6331,
+          "cache_hit_tokens": 4992,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5894,
+          "prompt_tokens": 6952,
+          "completion_tokens": 292,
+          "total_tokens": 7244,
+          "cache_hit_tokens": 4992,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 7,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 135,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 14976
+    },
+    "planned": {
+      "case_id": "simple_009",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name"
+        ]
+      },
+      "sql": "SELECT t0.name, t1.name, t0.company_id, t0.id AS `__source_t0_产品_id`, t1.id AS `__source_t1_企业_id` FROM product AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.name = 'FusionServer 2288'",
+      "answer": "",
+      "status": "cache_hit",
+      "error": "",
+      "tool_calls": 1,
+      "llm_calls": 0,
+      "total_tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "llm_ms": 0,
+      "tools_ms": 123,
+      "llm_turns": [],
+      "tool_steps": [
+        {
+          "turn": 0,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 123,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 134
+    },
+    "hit": true
+  }
+]

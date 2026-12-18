@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_028",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT pp.id, m.name FROM purchase_requisition pr INNER JOIN production_plan pp ON pr.plan_id = pp.id INNER JOIN material m ON pr.material_id = m.id WHERE pr.document_no = 'PR-2026-001' AND pr.id NOT LIKE 'syn\\_%' AND pp.id NOT LIKE 'syn\\_%' AND m.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id",
+    "name"
+  ],
+  "rows": [
+    [
+      "pp001",
+      "服务器主板"
+    ]
+  ],
+  "row_count": 1
+}

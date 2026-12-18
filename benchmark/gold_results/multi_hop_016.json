@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_016",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT i.invoice_no, ar.outstanding_amount FROM sales_order so INNER JOIN invoice i ON so.id = i.sales_order_id INNER JOIN account_receivable ar ON i.id = ar.invoice_id WHERE so.id = 'so001' AND so.id NOT LIKE 'syn\\_%' AND i.id NOT LIKE 'syn\\_%' AND ar.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "invoice_no",
+    "outstanding_amount"
+  ],
+  "rows": [
+    [
+      "INV-S-20260801",
+      556000.0
+    ]
+  ],
+  "row_count": 1
+}

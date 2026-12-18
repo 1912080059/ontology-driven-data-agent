@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_022",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT ir.quantity, p.name FROM work_order wo INNER JOIN inventory_reservation ir ON wo.id = ir.work_order_id INNER JOIN product p ON wo.product_id = p.id WHERE wo.id = 'wo001' AND wo.id NOT LIKE 'syn\\_%' AND ir.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "quantity",
+    "name"
+  ],
+  "rows": [
+    [
+      50.0,
+      "FusionServer 2288"
+    ]
+  ],
+  "row_count": 1
+}

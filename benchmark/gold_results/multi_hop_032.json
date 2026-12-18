@@ -1,0 +1,19 @@
+{
+  "case_id": "multi_hop_032",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT sp.name, w.name, spi.quantity FROM equipment e INNER JOIN spare_part sp ON e.id = sp.equipment_id INNER JOIN spare_part_inventory spi ON sp.id = spi.spare_part_id INNER JOIN warehouse w ON spi.warehouse_id = w.id WHERE e.name = '高速贴片机 A1' AND e.id NOT LIKE 'syn\\_%' AND sp.id NOT LIKE 'syn\\_%' AND spi.id NOT LIKE 'syn\\_%' AND w.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "name",
+    "quantity"
+  ],
+  "rows": [
+    [
+      "贴片机吸嘴组件",
+      "深圳原材料中心仓",
+      2.0
+    ]
+  ],
+  "row_count": 1
+}

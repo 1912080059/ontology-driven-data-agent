@@ -1,0 +1,24 @@
+{
+  "case_id": "role_ambiguous_010",
+  "kind": "role_ambiguous",
+  "sql_gold": "SELECT p.name, producer.name, customer.name FROM sales_order so INNER JOIN company customer ON so.company_id = customer.id INNER JOIN sales_order_line sol ON so.id = sol.sales_order_id INNER JOIN product p ON sol.product_id = p.id INNER JOIN company producer ON p.company_id = producer.id WHERE so.status = '运输中' AND so.id NOT LIKE 'syn\\_%' AND customer.id NOT LIKE 'syn\\_%' AND sol.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%' AND producer.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "name",
+    "name"
+  ],
+  "rows": [
+    [
+      "FusionServer 2288",
+      "超聚变",
+      "中国移动"
+    ],
+    [
+      "OceanStor 5300",
+      "超聚变",
+      "中国移动"
+    ]
+  ],
+  "row_count": 2
+}

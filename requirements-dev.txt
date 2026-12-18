@@ -1,0 +1,8 @@
+-r requirements.txt
+
+pytest>=8.0.0
+pytest-asyncio>=1.0.0
+pytest-mock>=3.14.0
+
+# 压测工具不进入运行时安装。
+locust>=2.20.0

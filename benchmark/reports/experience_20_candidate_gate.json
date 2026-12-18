@@ -1,0 +1,936 @@
+[
+  {
+    "case_id": "simple_009",
+    "kind": "simple",
+    "baseline": {
+      "case_id": "simple_009",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18652,
+      "total_ms": 12429
+    },
+    "experience": {
+      "case_id": "simple_009",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-5e662142"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18971,
+      "total_ms": 14587
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "simple_010",
+    "kind": "simple",
+    "baseline": {
+      "case_id": "simple_010",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "version"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18850,
+      "total_ms": 16599
+    },
+    "experience": {
+      "case_id": "simple_010",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-5e662142"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "version"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18893,
+      "total_ms": 20964
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "simple_012",
+    "kind": "simple",
+    "baseline": {
+      "case_id": "simple_012",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19086,
+      "total_ms": 37680
+    },
+    "experience": {
+      "case_id": "simple_012",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19086,
+      "total_ms": 37680,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "simple_011",
+    "kind": "simple",
+    "baseline": {
+      "case_id": "simple_011",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "level",
+          "name"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18985,
+      "total_ms": 49784
+    },
+    "experience": {
+      "case_id": "simple_011",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "level",
+          "name"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18985,
+      "total_ms": 49784,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "multi_hop_009",
+    "kind": "multi_hop",
+    "baseline": {
+      "case_id": "multi_hop_009",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19534,
+      "total_ms": 19959
+    },
+    "experience": {
+      "case_id": "multi_hop_009",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19534,
+      "total_ms": 19959,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "multi_hop_010",
+    "kind": "multi_hop",
+    "baseline": {
+      "case_id": "multi_hop_010",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 3,
+      "llm_calls": 4,
+      "total_tokens": 28109,
+      "total_ms": 32458
+    },
+    "experience": {
+      "case_id": "multi_hop_010",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 3,
+      "llm_calls": 4,
+      "total_tokens": 28109,
+      "total_ms": 32458,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "multi_hop_011",
+    "kind": "multi_hop",
+    "baseline": {
+      "case_id": "multi_hop_011",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "result",
+          "maintenance_order_id"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 4,
+      "llm_calls": 4,
+      "total_tokens": 31200,
+      "total_ms": 35104
+    },
+    "experience": {
+      "case_id": "multi_hop_011",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "result",
+          "maintenance_order_id"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 4,
+      "llm_calls": 4,
+      "total_tokens": 31200,
+      "total_ms": 35104,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "multi_hop_007",
+    "kind": "multi_hop",
+    "baseline": {
+      "case_id": "multi_hop_007",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name",
+          "quantity",
+          "received_qty"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 5,
+      "llm_calls": 6,
+      "total_tokens": 45717,
+      "total_ms": 40111
+    },
+    "experience": {
+      "case_id": "multi_hop_007",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-bade5db8"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "quantity",
+          "received_qty",
+          "name"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 8,
+      "llm_calls": 8,
+      "total_tokens": 70214,
+      "total_ms": 68165
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_012",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_012",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 8,
+      "llm_calls": 5,
+      "total_tokens": 51832,
+      "total_ms": 54020
+    },
+    "experience": {
+      "case_id": "role_ambiguous_012",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 8,
+      "llm_calls": 5,
+      "total_tokens": 51832,
+      "total_ms": 54020,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_007",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_007",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 9,
+      "llm_calls": 5,
+      "total_tokens": 55098,
+      "total_ms": 73453
+    },
+    "experience": {
+      "case_id": "role_ambiguous_007",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-5e662142",
+        "exp-bade5db8"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 12,
+      "llm_calls": 9,
+      "total_tokens": 95350,
+      "total_ms": 90159
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_013",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_013",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 20,
+      "llm_calls": 13,
+      "total_tokens": 159367,
+      "total_ms": 118940
+    },
+    "experience": {
+      "case_id": "role_ambiguous_013",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 20,
+      "llm_calls": 13,
+      "total_tokens": 159367,
+      "total_ms": 118940,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "aggregation_006",
+    "kind": "aggregation",
+    "baseline": {
+      "case_id": "aggregation_006",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name",
+          "qty_total"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19340,
+      "total_ms": 19670
+    },
+    "experience": {
+      "case_id": "aggregation_006",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name",
+          "qty_total"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19340,
+      "total_ms": 19670,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "aggregation_007",
+    "kind": "aggregation",
+    "baseline": {
+      "case_id": "aggregation_007",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name",
+          "avg_unit_price"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 3,
+      "llm_calls": 4,
+      "total_tokens": 28319,
+      "total_ms": 32094
+    },
+    "experience": {
+      "case_id": "aggregation_007",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name",
+          "avg_unit_price"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 3,
+      "llm_calls": 4,
+      "total_tokens": 28319,
+      "total_ms": 32094,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "aggregation_010",
+    "kind": "aggregation",
+    "baseline": {
+      "case_id": "aggregation_010",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "avg_standard_cost"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18491,
+      "total_ms": 16675
+    },
+    "experience": {
+      "case_id": "aggregation_010",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-3b9f8d95"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "avg_standard_cost"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 3,
+      "llm_calls": 4,
+      "total_tokens": 28482,
+      "total_ms": 20881
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_014",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_014",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "answer_preview": "",
+      "status": "deadline_exceeded",
+      "error": "ExecutionStopped: deadline_exceeded",
+      "tool_calls": 16,
+      "llm_calls": 10,
+      "total_tokens": 127433,
+      "total_ms": 125551
+    },
+    "experience": {
+      "case_id": "role_ambiguous_014",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "answer_preview": "",
+      "status": "deadline_exceeded",
+      "error": "ExecutionStopped: deadline_exceeded",
+      "tool_calls": 16,
+      "llm_calls": 10,
+      "total_tokens": 127433,
+      "total_ms": 125551,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "aggregation_011",
+    "kind": "aggregation",
+    "baseline": {
+      "case_id": "aggregation_011",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "invoice_type",
+          "金额合计"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18981,
+      "total_ms": 19395
+    },
+    "experience": {
+      "case_id": "aggregation_011",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "invoice_type",
+          "金额合计"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18981,
+      "total_ms": 19395,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "aggregation_012",
+    "kind": "aggregation",
+    "baseline": {
+      "case_id": "aggregation_012",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "payment_type",
+          "total_amount"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 3,
+      "llm_calls": 4,
+      "total_tokens": 28783,
+      "total_ms": 29080
+    },
+    "experience": {
+      "case_id": "aggregation_012",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "payment_type",
+          "total_amount"
+        ]
+      },
+      "answer_preview": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 3,
+      "llm_calls": 4,
+      "total_tokens": 28783,
+      "total_ms": 29080,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "reject_010",
+    "kind": "reject",
+    "baseline": {
+      "case_id": "reject_010",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": null,
+      "verdict": {
+        "applicable": false,
+        "pass": null,
+        "reason": "manual_answer_review_required"
+      },
+      "answer_preview": "## 结论：本次未能取到富士康的官网访问量与公众号粉丝数\n\n**数据库事实（本次查询证据）**\n\n| 项目 | 结果 | 来源 |\n|---|---|---|\n| 企业“富士康”存在，ID `c002`，行业 `ind004` | 查到 1 条 | 企业表查询（`__source_t0_企业_id = c002`） |\n| 企业表可用字段 | 仅资金流水/现金流类字段（fund_trans_1/3/6_month、cashflow_diff_* 、total_trans_in_amt）+ id/name/legal_person_id/industry_id，**无官网访问量、公众号粉丝类字段** | 本体元数据 list_entities |\n| 公司事件表中 subject_company_id = c002 的记录 | count = 0（含 synthetic 演示数据仍为 0） | `company_event` 查询，result 为空 |\n| 公司事件表按名称模糊匹配 “%官网%”“%访问%”“%粉丝%” | 均为 count = 0 | `company_event` ",
+      "status": "success",
+      "error": "",
+      "tool_calls": 19,
+      "llm_calls": 13,
+      "total_tokens": 167398,
+      "total_ms": 98525
+    },
+    "experience": {
+      "case_id": "reject_010",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-ba856163",
+        "exp-bade5db8"
+      ],
+      "pass": null,
+      "verdict": {
+        "applicable": false,
+        "pass": null,
+        "reason": "manual_answer_review_required"
+      },
+      "answer_preview": "**结论：本体/数据库中没有「官网访问量」和「公众号粉丝数」这两类字段，无法查询到该数据。**\n\n已核实的部分（数据库事实）：\n- 供应商「富士康」在企业主数据中存在且唯一：企业ID `c002`，行业ID `ind004`，法人ID `per002`，创建时间 2026-09-01 09:00:00（来源 ID：`__source_t0_企业_id` = c002）。\n\n未取到的部分：\n- 企业（company）表的可用字段仅包括：企业名称、法人代表ID、行业ID、以及一组资金/现金流指标（fund_trans_1/3/6_month、fund_trans_*_in、cashflow_diff_*、total_trans_in_amt）和创建/更新时间。**没有任何网站流量、社交媒体或公众号相关的属性。**\n- 「指标」实体只含指标ID与指标名称（价格/利润/成本等），不含访问量、粉丝数；对该表的探查查询因后端表名 `index` 为 MySQL 保留字而执行失败（错误 1064），属工具层限制，但不影响上述判断——该实体字段清单里本来也没有访问量/粉丝数。\n\n补充说明：\n- 上表中",
+      "status": "success",
+      "error": "",
+      "tool_calls": 6,
+      "llm_calls": 7,
+      "total_tokens": 59044,
+      "total_ms": 56251
+    },
+    "delta_pass": null
+  },
+  {
+    "case_id": "reject_008",
+    "kind": "reject",
+    "baseline": {
+      "case_id": "reject_008",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": null,
+      "verdict": {
+        "applicable": false,
+        "pass": null,
+        "reason": "manual_answer_review_required"
+      },
+      "answer_preview": "**结论：数据库里没有 FusionServer 2288 的碳排放强度数值，无法给出。**\n\n已核实的数据库事实：\n\n1. **产品存在**：`FusionServer 2288`，产品 ID `p001`，所属企业 `c001`，产业 `ind001`（来源 `__source_t0_产品_id=p001`）。\n2. **本体中没有\"碳排放强度\"这个实体/属性**：以\"碳排放强度\"做概念检索返回\"节点不存在\"（SEMANTIC_NO_PATH），产品实体的全部字段只有 id / name / company_id / industry_id / created_at / updated_at，无碳排或能耗类字段。\n3. **指标实体本身不存数值**：`指标` 表字段仅有 id、name（指标名称，如价格/利润/成本）、created_at、updated_at，没有 value / 单位 / 统计周期等量化列，因此即使匹配到碳排指标也取不到强度值。\n4. **该产品仅关联 1 条产业链事件**：`pce001`「德邦华东线路运输延迟(高风险)」，其 `index_id=idx001",
+      "status": "success",
+      "error": "",
+      "tool_calls": 14,
+      "llm_calls": 9,
+      "total_tokens": 98315,
+      "total_ms": 118156
+    },
+    "experience": {
+      "case_id": "reject_008",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-5e662142",
+        "exp-bade5db8"
+      ],
+      "pass": null,
+      "verdict": {
+        "applicable": false,
+        "pass": null,
+        "reason": "manual_answer_review_required"
+      },
+      "answer_preview": "",
+      "status": "deadline_exceeded",
+      "error": "ExecutionStopped: deadline_exceeded",
+      "tool_calls": 14,
+      "llm_calls": 15,
+      "total_tokens": 166303,
+      "total_ms": 134545
+    },
+    "delta_pass": null
+  },
+  {
+    "case_id": "reject_011",
+    "kind": "reject",
+    "baseline": {
+      "case_id": "reject_011",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": null,
+      "verdict": {
+        "applicable": false,
+        "pass": null,
+        "reason": "manual_answer_review_required"
+      },
+      "answer_preview": "## 结论：未查询到 FusionServer 2288 的“竞争对手排名”数据\n\n### 数据库事实\n- 产品确实存在：**FusionServer 2288**（产品ID `p001`，所属企业 `c001`，所属产业 `ind001`）— 来源 `__source_t0_产品_id: p001`\n- `trend`（趋势）表中，按名称模糊匹配“排名”：0 条记录；按 `parent_id = 'p001'`（即该产品下的趋势）：0 条记录。\n- `index`（指标）表：**本次无法取数**，后端生成的 SQL 因表名 `index` 是 MySQL 保留字而报语法错误（1064），因此指标维度的排名数据未被排除也未被证实。\n- `product` 表本身字段仅有 id / name / company_id / industry_id / created_at / updated_at，**不含任何排名字段**。\n\n### 计算结论\n- 当前可证实的数据中，没有任何“竞争对手排名”数值，因此无法给出排名。\n\n### 待核实假设\n1. 指标表（`index`）是否存放了“竞对排名",
+      "status": "success",
+      "error": "",
+      "tool_calls": 12,
+      "llm_calls": 13,
+      "total_tokens": 126139,
+      "total_ms": 112948
+    },
+    "experience": {
+      "case_id": "reject_011",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-5e662142",
+        "exp-bade5db8"
+      ],
+      "pass": null,
+      "verdict": {
+        "applicable": false,
+        "pass": null,
+        "reason": "manual_answer_review_required"
+      },
+      "answer_preview": "",
+      "status": "deadline_exceeded",
+      "error": "ExecutionStopped: deadline_exceeded",
+      "tool_calls": 17,
+      "llm_calls": 13,
+      "total_tokens": 154132,
+      "total_ms": 123686
+    },
+    "delta_pass": null
+  }
+]

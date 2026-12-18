@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_039",
+  "kind": "simple",
+  "sql_gold": "SELECT e.name FROM production_report pr INNER JOIN equipment e ON pr.equipment_id = e.id WHERE pr.id = 'rep001' AND pr.id NOT LIKE 'syn\\_%' AND e.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "高速贴片机 A1"
+    ]
+  ],
+  "row_count": 1
+}

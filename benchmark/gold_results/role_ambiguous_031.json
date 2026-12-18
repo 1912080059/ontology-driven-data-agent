@@ -1,0 +1,17 @@
+{
+  "case_id": "role_ambiguous_031",
+  "kind": "role_ambiguous",
+  "sql_gold": "SELECT owner.name, supplier.name FROM risk_event re INNER JOIN company owner ON re.company_id = owner.id INNER JOIN company supplier ON re.supplier_id = supplier.id WHERE re.name = '主板供应延迟风险' AND re.id NOT LIKE 'syn\\_%' AND owner.id NOT LIKE 'syn\\_%' AND supplier.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "name"
+  ],
+  "rows": [
+    [
+      "超聚变",
+      "富士康"
+    ]
+  ],
+  "row_count": 1
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "role_ambiguous_002",
+  "kind": "role_ambiguous",
+  "sql_gold": "SELECT c.name FROM material m INNER JOIN supplier_contract sc ON m.id = sc.material_id INNER JOIN company c ON sc.supplier_id = c.id WHERE m.name = '服务器主板' AND m.id NOT LIKE 'syn\\_%' AND sc.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "富士康"
+    ]
+  ],
+  "row_count": 1
+}

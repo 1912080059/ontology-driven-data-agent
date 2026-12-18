@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_038",
+  "kind": "simple",
+  "sql_gold": "SELECT re.name FROM continuity_plan cp INNER JOIN risk_event re ON cp.risk_event_id = re.id WHERE cp.code = 'BCP-SUP-001' AND cp.id NOT LIKE 'syn\\_%' AND re.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "主板供应延迟风险"
+    ]
+  ],
+  "row_count": 1
+}

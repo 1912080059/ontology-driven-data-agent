@@ -1,0 +1,17 @@
+{
+  "case_id": "aggregation_022",
+  "kind": "aggregation",
+  "sql_gold": "SELECT ca.name, SUM(t.freight_cost) FROM carrier ca INNER JOIN transport_order t ON ca.id = t.carrier_id WHERE ca.id NOT LIKE 'syn\\_%' AND t.id NOT LIKE 'syn\\_%' GROUP BY ca.name",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "SUM(t.freight_cost)"
+  ],
+  "rows": [
+    [
+      "顺丰供应链",
+      30000.0
+    ]
+  ],
+  "row_count": 1
+}

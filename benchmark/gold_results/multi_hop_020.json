@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_020",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT wr.document_no, r.id FROM purchase_order po INNER JOIN inbound_appointment ia ON po.id = ia.purchase_order_id INNER JOIN warehouse_receipt wr ON ia.id = wr.appointment_id INNER JOIN receipt r ON wr.receipt_id = r.id WHERE po.id = 'po001' AND po.id NOT LIKE 'syn\\_%' AND ia.id NOT LIKE 'syn\\_%' AND wr.id NOT LIKE 'syn\\_%' AND r.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "document_no",
+    "id"
+  ],
+  "rows": [
+    [
+      "WR-2026-001",
+      "rc001"
+    ]
+  ],
+  "row_count": 1
+}

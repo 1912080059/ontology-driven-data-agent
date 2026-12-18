@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_018",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT t.id, c.name FROM shipment sh INNER JOIN transport_order t ON sh.id = t.shipment_id INNER JOIN carrier ca ON t.carrier_id = ca.id INNER JOIN company c ON ca.company_id = c.id WHERE sh.id = 'sh001' AND sh.id NOT LIKE 'syn\\_%' AND t.id NOT LIKE 'syn\\_%' AND ca.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id",
+    "name"
+  ],
+  "rows": [
+    [
+      "to001",
+      "顺丰供应链"
+    ]
+  ],
+  "row_count": 1
+}

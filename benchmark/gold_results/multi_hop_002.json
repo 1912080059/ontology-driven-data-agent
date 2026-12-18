@@ -1,0 +1,21 @@
+{
+  "case_id": "multi_hop_002",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT m.name, bi.quantity FROM product p INNER JOIN bill_of_material bom ON p.id = bom.product_id INNER JOIN bom_item bi ON bom.id = bi.bom_id INNER JOIN material m ON bi.material_id = m.id WHERE p.name = 'FusionServer 2288' AND p.id NOT LIKE 'syn\\_%' AND bom.id NOT LIKE 'syn\\_%' AND bi.id NOT LIKE 'syn\\_%' AND m.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "quantity"
+  ],
+  "rows": [
+    [
+      "服务器主板",
+      1.0
+    ],
+    [
+      "高效电源模块",
+      2.0
+    ]
+  ],
+  "row_count": 2
+}

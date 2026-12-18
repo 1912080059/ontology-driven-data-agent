@@ -1,0 +1,15 @@
+{
+  "case_id": "aggregation_001",
+  "kind": "aggregation",
+  "sql_gold": "SELECT SUM(so.total_amount) FROM company c INNER JOIN sales_order so ON c.id = so.company_id WHERE c.name = '中国移动' AND c.id NOT LIKE 'syn\\_%' AND so.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "SUM(so.total_amount)"
+  ],
+  "rows": [
+    [
+      2510000.0
+    ]
+  ],
+  "row_count": 1
+}

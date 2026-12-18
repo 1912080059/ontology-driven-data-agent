@@ -1,0 +1,4362 @@
+[
+  {
+    "case_id": "role_ambiguous_006",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_006",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.name, t0.id AS `__source_t0_企业_id` FROM company AS t0 WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'c004' LIMIT 5",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 5,
+      "llm_calls": 5,
+      "total_tokens": 38442,
+      "prompt_tokens": 37101,
+      "completion_tokens": 1341,
+      "llm_ms": 29632,
+      "tools_ms": 987,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5111,
+          "prompt_tokens": 5307,
+          "completion_tokens": 134,
+          "total_tokens": 5441,
+          "cache_hit_tokens": 0,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4356,
+          "prompt_tokens": 6600,
+          "completion_tokens": 280,
+          "total_tokens": 6880,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5635,
+          "prompt_tokens": 7624,
+          "completion_tokens": 251,
+          "total_tokens": 7875,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3226,
+          "prompt_tokens": 8435,
+          "completion_tokens": 174,
+          "total_tokens": 8609,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 11304,
+          "prompt_tokens": 9135,
+          "completion_tokens": 502,
+          "total_tokens": 9637,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 153,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": false,
+          "duration_ms": 54,
+          "error_code": "SEMANTIC_NO_PATH"
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 461,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 99,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 220,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 30739
+    },
+    "experience": {
+      "case_id": "role_ambiguous_006",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.name, t0.id AS `__source_t0_企业_id` FROM company AS t0 WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'c004' LIMIT 5",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 5,
+      "llm_calls": 5,
+      "total_tokens": 38442,
+      "prompt_tokens": 37101,
+      "completion_tokens": 1341,
+      "llm_ms": 29632,
+      "tools_ms": 987,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5111,
+          "prompt_tokens": 5307,
+          "completion_tokens": 134,
+          "total_tokens": 5441,
+          "cache_hit_tokens": 0,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4356,
+          "prompt_tokens": 6600,
+          "completion_tokens": 280,
+          "total_tokens": 6880,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5635,
+          "prompt_tokens": 7624,
+          "completion_tokens": 251,
+          "total_tokens": 7875,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3226,
+          "prompt_tokens": 8435,
+          "completion_tokens": 174,
+          "total_tokens": 8609,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 11304,
+          "prompt_tokens": 9135,
+          "completion_tokens": 502,
+          "total_tokens": 9637,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 153,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": false,
+          "duration_ms": 54,
+          "error_code": "SEMANTIC_NO_PATH"
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 461,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 99,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 220,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 30739,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_008",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_008",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.company_id, t1.id, t1.name, t0.id AS `__source_t0_销售订单_id`, t1.id AS `__source_t1_企业_id` FROM sales_order AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'so002' LIMIT 5",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 7,
+      "llm_calls": 6,
+      "total_tokens": 54622,
+      "prompt_tokens": 52479,
+      "completion_tokens": 2143,
+      "llm_ms": 39580,
+      "tools_ms": 1097,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3741,
+          "prompt_tokens": 5306,
+          "completion_tokens": 162,
+          "total_tokens": 5468,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6842,
+          "prompt_tokens": 6885,
+          "completion_tokens": 501,
+          "total_tokens": 7386,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4065,
+          "prompt_tokens": 8892,
+          "completion_tokens": 223,
+          "total_tokens": 9115,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5216,
+          "prompt_tokens": 9618,
+          "completion_tokens": 202,
+          "total_tokens": 9820,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 9304,
+          "prompt_tokens": 10475,
+          "completion_tokens": 480,
+          "total_tokens": 10955,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 10412,
+          "prompt_tokens": 11303,
+          "completion_tokens": 575,
+          "total_tokens": 11878,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 33,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 28,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 237,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 234,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 249,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 27,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 289,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 40769
+    },
+    "experience": {
+      "case_id": "role_ambiguous_008",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.company_id, t1.id, t1.name, t0.id AS `__source_t0_销售订单_id`, t1.id AS `__source_t1_企业_id` FROM sales_order AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'so002' LIMIT 5",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 7,
+      "llm_calls": 6,
+      "total_tokens": 54622,
+      "prompt_tokens": 52479,
+      "completion_tokens": 2143,
+      "llm_ms": 39580,
+      "tools_ms": 1097,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3741,
+          "prompt_tokens": 5306,
+          "completion_tokens": 162,
+          "total_tokens": 5468,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6842,
+          "prompt_tokens": 6885,
+          "completion_tokens": 501,
+          "total_tokens": 7386,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4065,
+          "prompt_tokens": 8892,
+          "completion_tokens": 223,
+          "total_tokens": 9115,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5216,
+          "prompt_tokens": 9618,
+          "completion_tokens": 202,
+          "total_tokens": 9820,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 9304,
+          "prompt_tokens": 10475,
+          "completion_tokens": 480,
+          "total_tokens": 10955,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 10412,
+          "prompt_tokens": 11303,
+          "completion_tokens": 575,
+          "total_tokens": 11878,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 33,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 28,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 237,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 234,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 249,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 27,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 289,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 40769,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_001",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_001",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.company_id, t1.id, t1.name, t0.id AS `__source_t0_销售订单_id`, t1.id AS `__source_t1_企业_id` FROM sales_order AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'so001' LIMIT 10",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 6,
+      "llm_calls": 5,
+      "total_tokens": 43305,
+      "prompt_tokens": 41646,
+      "completion_tokens": 1659,
+      "llm_ms": 35853,
+      "tools_ms": 1130,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7217,
+          "prompt_tokens": 5353,
+          "completion_tokens": 142,
+          "total_tokens": 5495,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6861,
+          "prompt_tokens": 6929,
+          "completion_tokens": 477,
+          "total_tokens": 7406,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6577,
+          "prompt_tokens": 8891,
+          "completion_tokens": 249,
+          "total_tokens": 9140,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7458,
+          "prompt_tokens": 9820,
+          "completion_tokens": 302,
+          "total_tokens": 10122,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7740,
+          "prompt_tokens": 10653,
+          "completion_tokens": 489,
+          "total_tokens": 11142,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 157,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 53,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 316,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 329,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 33,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 242,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 38094
+    },
+    "experience": {
+      "case_id": "role_ambiguous_001",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-444b6850"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.company_id, t1.id, t1.name, t0.id AS `__source_t0_销售订单_id`, t1.id AS `__source_t1_企业_id` FROM sales_order AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'so002' LIMIT 10",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 8,
+      "llm_calls": 6,
+      "total_tokens": 56684,
+      "prompt_tokens": 54320,
+      "completion_tokens": 2364,
+      "llm_ms": 50080,
+      "tools_ms": 1453,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4101,
+          "prompt_tokens": 5418,
+          "completion_tokens": 121,
+          "total_tokens": 5539,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7961,
+          "prompt_tokens": 6999,
+          "completion_tokens": 471,
+          "total_tokens": 7470,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7393,
+          "prompt_tokens": 9025,
+          "completion_tokens": 312,
+          "total_tokens": 9337,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6760,
+          "prompt_tokens": 9834,
+          "completion_tokens": 218,
+          "total_tokens": 10052,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 10198,
+          "prompt_tokens": 10692,
+          "completion_tokens": 636,
+          "total_tokens": 11328,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 13667,
+          "prompt_tokens": 12352,
+          "completion_tokens": 606,
+          "total_tokens": 12958,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 16,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 28,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 236,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 192,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 260,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 24,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 305,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 392,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 51647
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_009",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_009",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.name, t1.id, t1.name, t0.id AS `__source_t0_产品_id`, t1.id AS `__source_t1_企业_id` FROM product AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'p002' LIMIT 10",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 7,
+      "llm_calls": 4,
+      "total_tokens": 35397,
+      "prompt_tokens": 33715,
+      "completion_tokens": 1682,
+      "llm_ms": 32240,
+      "tools_ms": 1172,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7652,
+          "prompt_tokens": 5300,
+          "completion_tokens": 260,
+          "total_tokens": 5560,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6424,
+          "prompt_tokens": 7718,
+          "completion_tokens": 407,
+          "total_tokens": 8125,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8266,
+          "prompt_tokens": 9490,
+          "completion_tokens": 520,
+          "total_tokens": 10010,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 9898,
+          "prompt_tokens": 11207,
+          "completion_tokens": 495,
+          "total_tokens": 11702,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 24,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 24,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 26,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 275,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 344,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 250,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 229,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 33500
+    },
+    "experience": {
+      "case_id": "role_ambiguous_009",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-444b6850"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.name, t0.company_id, t1.id, t1.name, t0.id AS `__source_t0_产品_id`, t1.id AS `__source_t1_企业_id` FROM product AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'p002' LIMIT 10",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 7,
+      "llm_calls": 4,
+      "total_tokens": 36094,
+      "prompt_tokens": 34288,
+      "completion_tokens": 1806,
+      "llm_ms": 30069,
+      "tools_ms": 1296,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5749,
+          "prompt_tokens": 5362,
+          "completion_tokens": 307,
+          "total_tokens": 5669,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8403,
+          "prompt_tokens": 7784,
+          "completion_tokens": 504,
+          "total_tokens": 8288,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8073,
+          "prompt_tokens": 9686,
+          "completion_tokens": 444,
+          "total_tokens": 10130,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7844,
+          "prompt_tokens": 11456,
+          "completion_tokens": 551,
+          "total_tokens": 12007,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 25,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 99,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 31,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 293,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 340,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 250,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 258,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 31451
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_010",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_010",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t1.id, t1.name, t0.id AS `__source_t0_产品_id`, t1.id AS `__source_t1_企业_id` FROM product AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'p001' LIMIT 10",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 6,
+      "llm_calls": 5,
+      "total_tokens": 42257,
+      "prompt_tokens": 40256,
+      "completion_tokens": 2001,
+      "llm_ms": 41358,
+      "tools_ms": 1014,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6983,
+          "prompt_tokens": 5298,
+          "completion_tokens": 267,
+          "total_tokens": 5565,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3762,
+          "prompt_tokens": 6960,
+          "completion_tokens": 167,
+          "total_tokens": 7127,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 13960,
+          "prompt_tokens": 7734,
+          "completion_tokens": 704,
+          "total_tokens": 8438,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8393,
+          "prompt_tokens": 9747,
+          "completion_tokens": 342,
+          "total_tokens": 10089,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8260,
+          "prompt_tokens": 10517,
+          "completion_tokens": 521,
+          "total_tokens": 11038,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 34,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 99,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 24,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 281,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 308,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 268,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 42456
+    },
+    "experience": {
+      "case_id": "role_ambiguous_010",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-444b6850"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.name, t1.id, t1.name, t0.id AS `__source_t0_产品_id`, t1.id AS `__source_t1_企业_id` FROM product AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'p001' LIMIT 10",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 7,
+      "llm_calls": 5,
+      "total_tokens": 47283,
+      "prompt_tokens": 45451,
+      "completion_tokens": 1832,
+      "llm_ms": 32706,
+      "tools_ms": 1152,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5084,
+          "prompt_tokens": 5357,
+          "completion_tokens": 233,
+          "total_tokens": 5590,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "list_entities",
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3280,
+          "prompt_tokens": 8431,
+          "completion_tokens": 166,
+          "total_tokens": 8597,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7418,
+          "prompt_tokens": 9203,
+          "completion_tokens": 291,
+          "total_tokens": 9494,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6390,
+          "prompt_tokens": 10421,
+          "completion_tokens": 431,
+          "total_tokens": 10852,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 10534,
+          "prompt_tokens": 12039,
+          "completion_tokens": 711,
+          "total_tokens": 12750,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "list_entities",
+          "success": true,
+          "duration_ms": 41,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 24,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 28,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 152,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 281,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 241,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 385,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 33954
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_015",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_015",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.name, t1.id, t1.name, t0.id AS `__source_t0_产品_id`, t1.id AS `__source_t1_企业_id` FROM product AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'p001'",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 8,
+      "llm_calls": 6,
+      "total_tokens": 55939,
+      "prompt_tokens": 54156,
+      "completion_tokens": 1783,
+      "llm_ms": 42454,
+      "tools_ms": 994,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4725,
+          "prompt_tokens": 5315,
+          "completion_tokens": 150,
+          "total_tokens": 5465,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7036,
+          "prompt_tokens": 6988,
+          "completion_tokens": 330,
+          "total_tokens": 7318,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "inspect_paths"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6515,
+          "prompt_tokens": 8737,
+          "completion_tokens": 222,
+          "total_tokens": 8959,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6365,
+          "prompt_tokens": 9634,
+          "completion_tokens": 340,
+          "total_tokens": 9974,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3116,
+          "prompt_tokens": 11362,
+          "completion_tokens": 143,
+          "total_tokens": 11505,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 14697,
+          "prompt_tokens": 12120,
+          "completion_tokens": 598,
+          "total_tokens": 12718,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 20,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 110,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 251,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_paths",
+          "success": true,
+          "duration_ms": 0,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 34,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 293,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 20,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 266,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 43547
+    },
+    "experience": {
+      "case_id": "role_ambiguous_015",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-444b6850"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.name, t0.company_id, t1.name, t0.id AS `__source_t0_产品_id`, t1.id AS `__source_t1_企业_id` FROM product AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'p001'",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 9,
+      "llm_calls": 6,
+      "total_tokens": 61591,
+      "prompt_tokens": 59424,
+      "completion_tokens": 2167,
+      "llm_ms": 44507,
+      "tools_ms": 1015,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 11005,
+          "prompt_tokens": 5379,
+          "completion_tokens": 565,
+          "total_tokens": 5944,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7131,
+          "prompt_tokens": 7862,
+          "completion_tokens": 312,
+          "total_tokens": 8174,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "inspect_paths"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6728,
+          "prompt_tokens": 9619,
+          "completion_tokens": 346,
+          "total_tokens": 9965,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6461,
+          "prompt_tokens": 11408,
+          "completion_tokens": 269,
+          "total_tokens": 11677,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3137,
+          "prompt_tokens": 12335,
+          "completion_tokens": 144,
+          "total_tokens": 12479,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 10045,
+          "prompt_tokens": 12821,
+          "completion_tokens": 531,
+          "total_tokens": 13352,
+          "cache_hit_tokens": 12288,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 21,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 113,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 33,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 224,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_paths",
+          "success": true,
+          "duration_ms": 0,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 62,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 24,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 225,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 313,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 45621
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_011",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_011",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.name, t0.company_id, t1.id, t1.name, t0.id AS `__source_t0_产品_id`, t1.id AS `__source_t1_企业_id` FROM product AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'p001' LIMIT 20",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 10,
+      "llm_calls": 7,
+      "total_tokens": 75216,
+      "prompt_tokens": 72216,
+      "completion_tokens": 3000,
+      "llm_ms": 61453,
+      "tools_ms": 1576,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 11193,
+          "prompt_tokens": 5311,
+          "completion_tokens": 472,
+          "total_tokens": 5783,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7125,
+          "prompt_tokens": 7818,
+          "completion_tokens": 452,
+          "total_tokens": 8270,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 11140,
+          "prompt_tokens": 9501,
+          "completion_tokens": 461,
+          "total_tokens": 9962,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6831,
+          "prompt_tokens": 11183,
+          "completion_tokens": 295,
+          "total_tokens": 11478,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8577,
+          "prompt_tokens": 12156,
+          "completion_tokens": 276,
+          "total_tokens": 12432,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3487,
+          "prompt_tokens": 12794,
+          "completion_tokens": 196,
+          "total_tokens": 12990,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 7,
+          "model": "qwen3.8-flash",
+          "duration_ms": 13100,
+          "prompt_tokens": 13453,
+          "completion_tokens": 848,
+          "total_tokens": 14301,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 33,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 30,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 22,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 368,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 261,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 30,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 105,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 276,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 248,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 203,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 63144
+    },
+    "experience": {
+      "case_id": "role_ambiguous_011",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-444b6850"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.name, t0.company_id, t1.id, t1.name, t0.id AS `__source_t0_产品_id`, t1.id AS `__source_t1_企业_id` FROM product AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'p001' LIMIT 50",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 9,
+      "llm_calls": 6,
+      "total_tokens": 61507,
+      "prompt_tokens": 57408,
+      "completion_tokens": 4099,
+      "llm_ms": 80252,
+      "tools_ms": 1348,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5112,
+          "prompt_tokens": 5370,
+          "completion_tokens": 186,
+          "total_tokens": 5556,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 11046,
+          "prompt_tokens": 7059,
+          "completion_tokens": 544,
+          "total_tokens": 7603,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "inspect_paths",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 11075,
+          "prompt_tokens": 8839,
+          "completion_tokens": 563,
+          "total_tokens": 9402,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 34581,
+          "prompt_tokens": 10740,
+          "completion_tokens": 1943,
+          "total_tokens": 12683,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3961,
+          "prompt_tokens": 12409,
+          "completion_tokens": 168,
+          "total_tokens": 12577,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 14477,
+          "prompt_tokens": 12991,
+          "completion_tokens": 695,
+          "total_tokens": 13686,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 24,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 63,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_paths",
+          "success": true,
+          "duration_ms": 0,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 28,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 286,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 338,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 84,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 252,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 273,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 81696
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_022",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_022",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.contract_no, t0.material_id, t1.id, t1.name, t0.id AS `__source_t0_供应合同_id`, t1.id AS `__source_t1_企业_id` FROM supplier_contract AS t0 INNER JOIN company AS t1 ON t0.supplier_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'ct002' LIMIT 20",
+      "answer": "",
+      "status": "deadline_exceeded",
+      "error": "ExecutionStopped: deadline_exceeded",
+      "tool_calls": 23,
+      "llm_calls": 13,
+      "total_tokens": 186758,
+      "prompt_tokens": 181705,
+      "completion_tokens": 5053,
+      "llm_ms": 105980,
+      "tools_ms": 2980,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5475,
+          "prompt_tokens": 5297,
+          "completion_tokens": 236,
+          "total_tokens": 5533,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3731,
+          "prompt_tokens": 6575,
+          "completion_tokens": 167,
+          "total_tokens": 6742,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "inspect_paths",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7972,
+          "prompt_tokens": 8644,
+          "completion_tokens": 332,
+          "total_tokens": 8976,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6998,
+          "prompt_tokens": 10357,
+          "completion_tokens": 363,
+          "total_tokens": 10720,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 12503,
+          "prompt_tokens": 12123,
+          "completion_tokens": 510,
+          "total_tokens": 12633,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8443,
+          "prompt_tokens": 13223,
+          "completion_tokens": 431,
+          "total_tokens": 13654,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 7,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4854,
+          "prompt_tokens": 14831,
+          "completion_tokens": 252,
+          "total_tokens": 15083,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "inspect_paths"
+          ]
+        },
+        {
+          "turn": 8,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4710,
+          "prompt_tokens": 15489,
+          "completion_tokens": 201,
+          "total_tokens": 15690,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 9,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6394,
+          "prompt_tokens": 16491,
+          "completion_tokens": 403,
+          "total_tokens": 16894,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 10,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8381,
+          "prompt_tokens": 17877,
+          "completion_tokens": 495,
+          "total_tokens": 18372,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 11,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8546,
+          "prompt_tokens": 19061,
+          "completion_tokens": 205,
+          "total_tokens": 19266,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 12,
+          "model": "qwen3.8-flash",
+          "duration_ms": 10720,
+          "prompt_tokens": 19661,
+          "completion_tokens": 388,
+          "total_tokens": 20049,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 13,
+          "model": "qwen3.8-flash",
+          "duration_ms": 17253,
+          "prompt_tokens": 22076,
+          "completion_tokens": 1070,
+          "total_tokens": 23146,
+          "cache_hit_tokens": 16384,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": false,
+          "duration_ms": 24,
+          "error_code": "SEMANTIC_NO_PATH"
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 95,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_paths",
+          "success": true,
+          "duration_ms": 0,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 20,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 26,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 107,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 253,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 232,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 35,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 105,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 253,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 30,
+          "error_code": ""
+        },
+        {
+          "turn": 7,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 250,
+          "error_code": ""
+        },
+        {
+          "turn": 7,
+          "tool": "inspect_paths",
+          "success": true,
+          "duration_ms": 0,
+          "error_code": ""
+        },
+        {
+          "turn": 8,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 30,
+          "error_code": ""
+        },
+        {
+          "turn": 8,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 108,
+          "error_code": ""
+        },
+        {
+          "turn": 9,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 245,
+          "error_code": ""
+        },
+        {
+          "turn": 9,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 19,
+          "error_code": ""
+        },
+        {
+          "turn": 10,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 340,
+          "error_code": ""
+        },
+        {
+          "turn": 10,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 563,
+          "error_code": ""
+        },
+        {
+          "turn": 11,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 15,
+          "error_code": ""
+        },
+        {
+          "turn": 12,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 203,
+          "error_code": ""
+        },
+        {
+          "turn": 12,
+          "tool": "query_data",
+          "success": false,
+          "duration_ms": 27,
+          "error_code": "TOOL_EXECUTION"
+        }
+      ],
+      "total_ms": 122860
+    },
+    "experience": {
+      "case_id": "role_ambiguous_022",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.contract_no, t0.material_id, t1.id, t1.name, t0.id AS `__source_t0_供应合同_id`, t1.id AS `__source_t1_企业_id` FROM supplier_contract AS t0 INNER JOIN company AS t1 ON t0.supplier_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'ct002' LIMIT 20",
+      "answer": "",
+      "status": "deadline_exceeded",
+      "error": "ExecutionStopped: deadline_exceeded",
+      "tool_calls": 23,
+      "llm_calls": 13,
+      "total_tokens": 186758,
+      "prompt_tokens": 181705,
+      "completion_tokens": 5053,
+      "llm_ms": 105980,
+      "tools_ms": 2980,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5475,
+          "prompt_tokens": 5297,
+          "completion_tokens": 236,
+          "total_tokens": 5533,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3731,
+          "prompt_tokens": 6575,
+          "completion_tokens": 167,
+          "total_tokens": 6742,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "inspect_paths",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7972,
+          "prompt_tokens": 8644,
+          "completion_tokens": 332,
+          "total_tokens": 8976,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6998,
+          "prompt_tokens": 10357,
+          "completion_tokens": 363,
+          "total_tokens": 10720,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 12503,
+          "prompt_tokens": 12123,
+          "completion_tokens": 510,
+          "total_tokens": 12633,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8443,
+          "prompt_tokens": 13223,
+          "completion_tokens": 431,
+          "total_tokens": 13654,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 7,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4854,
+          "prompt_tokens": 14831,
+          "completion_tokens": 252,
+          "total_tokens": 15083,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "inspect_paths"
+          ]
+        },
+        {
+          "turn": 8,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4710,
+          "prompt_tokens": 15489,
+          "completion_tokens": 201,
+          "total_tokens": 15690,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 9,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6394,
+          "prompt_tokens": 16491,
+          "completion_tokens": 403,
+          "total_tokens": 16894,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 10,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8381,
+          "prompt_tokens": 17877,
+          "completion_tokens": 495,
+          "total_tokens": 18372,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 11,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8546,
+          "prompt_tokens": 19061,
+          "completion_tokens": 205,
+          "total_tokens": 19266,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 12,
+          "model": "qwen3.8-flash",
+          "duration_ms": 10720,
+          "prompt_tokens": 19661,
+          "completion_tokens": 388,
+          "total_tokens": 20049,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 13,
+          "model": "qwen3.8-flash",
+          "duration_ms": 17253,
+          "prompt_tokens": 22076,
+          "completion_tokens": 1070,
+          "total_tokens": 23146,
+          "cache_hit_tokens": 16384,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": false,
+          "duration_ms": 24,
+          "error_code": "SEMANTIC_NO_PATH"
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 95,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_paths",
+          "success": true,
+          "duration_ms": 0,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 20,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 26,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 107,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 253,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 232,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 35,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 105,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 253,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 30,
+          "error_code": ""
+        },
+        {
+          "turn": 7,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 250,
+          "error_code": ""
+        },
+        {
+          "turn": 7,
+          "tool": "inspect_paths",
+          "success": true,
+          "duration_ms": 0,
+          "error_code": ""
+        },
+        {
+          "turn": 8,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 30,
+          "error_code": ""
+        },
+        {
+          "turn": 8,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 108,
+          "error_code": ""
+        },
+        {
+          "turn": 9,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 245,
+          "error_code": ""
+        },
+        {
+          "turn": 9,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 19,
+          "error_code": ""
+        },
+        {
+          "turn": 10,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 340,
+          "error_code": ""
+        },
+        {
+          "turn": 10,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 563,
+          "error_code": ""
+        },
+        {
+          "turn": 11,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 15,
+          "error_code": ""
+        },
+        {
+          "turn": 12,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 203,
+          "error_code": ""
+        },
+        {
+          "turn": 12,
+          "tool": "query_data",
+          "success": false,
+          "duration_ms": 27,
+          "error_code": "TOOL_EXECUTION"
+        }
+      ],
+      "total_ms": 122860,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_021",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_021",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t1.id, t1.name, t0.id, t0.id AS `__source_t0_销售订单_id`, t1.id AS `__source_t1_企业_id` FROM sales_order AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t1.id = 'c010' LIMIT 10",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 19,
+      "llm_calls": 12,
+      "total_tokens": 156607,
+      "prompt_tokens": 151755,
+      "completion_tokens": 4852,
+      "llm_ms": 106911,
+      "tools_ms": 4013,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 9935,
+          "prompt_tokens": 5293,
+          "completion_tokens": 373,
+          "total_tokens": 5666,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 10578,
+          "prompt_tokens": 6818,
+          "completion_tokens": 635,
+          "total_tokens": 7453,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8568,
+          "prompt_tokens": 8343,
+          "completion_tokens": 404,
+          "total_tokens": 8747,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 9360,
+          "prompt_tokens": 9835,
+          "completion_tokens": 248,
+          "total_tokens": 10083,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 9866,
+          "prompt_tokens": 11473,
+          "completion_tokens": 327,
+          "total_tokens": 11800,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7215,
+          "prompt_tokens": 12926,
+          "completion_tokens": 356,
+          "total_tokens": 13282,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 7,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8675,
+          "prompt_tokens": 14305,
+          "completion_tokens": 456,
+          "total_tokens": 14761,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 8,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5989,
+          "prompt_tokens": 15308,
+          "completion_tokens": 246,
+          "total_tokens": 15554,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 9,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4338,
+          "prompt_tokens": 15719,
+          "completion_tokens": 109,
+          "total_tokens": 15828,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "inspect_paths"
+          ]
+        },
+        {
+          "turn": 10,
+          "model": "qwen3.8-flash",
+          "duration_ms": 9274,
+          "prompt_tokens": 16630,
+          "completion_tokens": 279,
+          "total_tokens": 16909,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 11,
+          "model": "qwen3.8-flash",
+          "duration_ms": 10555,
+          "prompt_tokens": 17053,
+          "completion_tokens": 532,
+          "total_tokens": 17585,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 12,
+          "model": "qwen3.8-flash",
+          "duration_ms": 12558,
+          "prompt_tokens": 18052,
+          "completion_tokens": 887,
+          "total_tokens": 18939,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 25,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 107,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 249,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 256,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 243,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 258,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 27,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 94,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 290,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 383,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 252,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 33,
+          "error_code": ""
+        },
+        {
+          "turn": 7,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 262,
+          "error_code": ""
+        },
+        {
+          "turn": 7,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 104,
+          "error_code": ""
+        },
+        {
+          "turn": 8,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 221,
+          "error_code": ""
+        },
+        {
+          "turn": 9,
+          "tool": "inspect_paths",
+          "success": true,
+          "duration_ms": 0,
+          "error_code": ""
+        },
+        {
+          "turn": 10,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 32,
+          "error_code": ""
+        },
+        {
+          "turn": 11,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 493,
+          "error_code": ""
+        },
+        {
+          "turn": 11,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 684,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 111121
+    },
+    "experience": {
+      "case_id": "role_ambiguous_021",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-444b6850"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.name, t1.id, t1.name, t0.id AS `__source_t0_产品_id`, t1.id AS `__source_t1_企业_id` FROM product AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'p001' LIMIT 10",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 10,
+      "llm_calls": 7,
+      "total_tokens": 74082,
+      "prompt_tokens": 71583,
+      "completion_tokens": 2499,
+      "llm_ms": 52289,
+      "tools_ms": 1484,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 9528,
+          "prompt_tokens": 5354,
+          "completion_tokens": 377,
+          "total_tokens": 5731,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8770,
+          "prompt_tokens": 7061,
+          "completion_tokens": 414,
+          "total_tokens": 7475,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4838,
+          "prompt_tokens": 8780,
+          "completion_tokens": 220,
+          "total_tokens": 9000,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4177,
+          "prompt_tokens": 10612,
+          "completion_tokens": 264,
+          "total_tokens": 10876,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3249,
+          "prompt_tokens": 12553,
+          "completion_tokens": 150,
+          "total_tokens": 12703,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7802,
+          "prompt_tokens": 13293,
+          "completion_tokens": 286,
+          "total_tokens": 13579,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 7,
+          "model": "qwen3.8-flash",
+          "duration_ms": 13925,
+          "prompt_tokens": 13930,
+          "completion_tokens": 788,
+          "total_tokens": 14718,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 10,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 104,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 250,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 11,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 246,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 18,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 337,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 13,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 252,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 243,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 53892
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_023",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_023",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.company_id, t1.name, t0.id AS `__source_t0_销售订单_id`, t1.id AS `__source_t1_企业_id` FROM sales_order AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'so001'",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 13,
+      "llm_calls": 8,
+      "total_tokens": 92381,
+      "prompt_tokens": 88136,
+      "completion_tokens": 4245,
+      "llm_ms": 83630,
+      "tools_ms": 1569,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 13103,
+          "prompt_tokens": 5311,
+          "completion_tokens": 618,
+          "total_tokens": 5929,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7341,
+          "prompt_tokens": 7408,
+          "completion_tokens": 372,
+          "total_tokens": 7780,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "inspect_paths"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 10230,
+          "prompt_tokens": 9286,
+          "completion_tokens": 419,
+          "total_tokens": 9705,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5258,
+          "prompt_tokens": 10967,
+          "completion_tokens": 301,
+          "total_tokens": 11268,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6831,
+          "prompt_tokens": 12274,
+          "completion_tokens": 366,
+          "total_tokens": 12640,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8823,
+          "prompt_tokens": 13553,
+          "completion_tokens": 433,
+          "total_tokens": 13986,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 7,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4141,
+          "prompt_tokens": 14371,
+          "completion_tokens": 128,
+          "total_tokens": 14499,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 8,
+          "model": "qwen3.8-flash",
+          "duration_ms": 27903,
+          "prompt_tokens": 14966,
+          "completion_tokens": 1608,
+          "total_tokens": 16574,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 22,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 27,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": false,
+          "duration_ms": 76,
+          "error_code": "SEMANTIC_NO_PATH"
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 312,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_paths",
+          "success": true,
+          "duration_ms": 0,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 255,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 33,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 25,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 29,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 214,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 33,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 258,
+          "error_code": ""
+        },
+        {
+          "turn": 7,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 285,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 85342
+    },
+    "experience": {
+      "case_id": "role_ambiguous_023",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-444b6850"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.company_id, t1.name, t0.id AS `__source_t0_销售订单_id`, t1.id AS `__source_t1_企业_id` FROM sales_order AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'so001'",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 10,
+      "llm_calls": 7,
+      "total_tokens": 75537,
+      "prompt_tokens": 72263,
+      "completion_tokens": 3274,
+      "llm_ms": 66759,
+      "tools_ms": 1476,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 18442,
+          "prompt_tokens": 5375,
+          "completion_tokens": 723,
+          "total_tokens": 6098,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6889,
+          "prompt_tokens": 7936,
+          "completion_tokens": 422,
+          "total_tokens": 8358,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8963,
+          "prompt_tokens": 9506,
+          "completion_tokens": 336,
+          "total_tokens": 9842,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7680,
+          "prompt_tokens": 11169,
+          "completion_tokens": 367,
+          "total_tokens": 11536,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4747,
+          "prompt_tokens": 12072,
+          "completion_tokens": 234,
+          "total_tokens": 12306,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3101,
+          "prompt_tokens": 12829,
+          "completion_tokens": 132,
+          "total_tokens": 12961,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 7,
+          "model": "qwen3.8-flash",
+          "duration_ms": 16937,
+          "prompt_tokens": 13376,
+          "completion_tokens": 1060,
+          "total_tokens": 14436,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 20,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 88,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 8,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 218,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 217,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 36,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 128,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 293,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 230,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 238,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 68341
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_024",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_024",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.name, t0.id AS `__source_t0_企业_id` FROM company AS t0 WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'c010'",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 14,
+      "llm_calls": 9,
+      "total_tokens": 98594,
+      "prompt_tokens": 94375,
+      "completion_tokens": 4219,
+      "llm_ms": 75791,
+      "tools_ms": 2230,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8792,
+          "prompt_tokens": 5302,
+          "completion_tokens": 406,
+          "total_tokens": 5708,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5028,
+          "prompt_tokens": 6140,
+          "completion_tokens": 300,
+          "total_tokens": 6440,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7855,
+          "prompt_tokens": 7570,
+          "completion_tokens": 396,
+          "total_tokens": 7966,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 9313,
+          "prompt_tokens": 9419,
+          "completion_tokens": 570,
+          "total_tokens": 9989,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5505,
+          "prompt_tokens": 11056,
+          "completion_tokens": 368,
+          "total_tokens": 11424,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 11613,
+          "prompt_tokens": 12271,
+          "completion_tokens": 520,
+          "total_tokens": 12791,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 7,
+          "model": "qwen3.8-flash",
+          "duration_ms": 9074,
+          "prompt_tokens": 13266,
+          "completion_tokens": 422,
+          "total_tokens": 13688,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 8,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3431,
+          "prompt_tokens": 14535,
+          "completion_tokens": 129,
+          "total_tokens": 14664,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 9,
+          "model": "qwen3.8-flash",
+          "duration_ms": 15180,
+          "prompt_tokens": 14816,
+          "completion_tokens": 1108,
+          "total_tokens": 15924,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 45,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 248,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 23,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 252,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 25,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 282,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 92,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 231,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 239,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 8,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 108,
+          "error_code": ""
+        },
+        {
+          "turn": 7,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 213,
+          "error_code": ""
+        },
+        {
+          "turn": 7,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 249,
+          "error_code": ""
+        },
+        {
+          "turn": 8,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 215,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 78185
+    },
+    "experience": {
+      "case_id": "role_ambiguous_024",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-444b6850"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.id, t0.name, t0.id AS `__source_t0_企业_id` FROM company AS t0 WHERE t0.id NOT LIKE 'syn\\_%' AND t0.id = 'c010' LIMIT 10",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 16,
+      "llm_calls": 9,
+      "total_tokens": 108194,
+      "prompt_tokens": 104517,
+      "completion_tokens": 3677,
+      "llm_ms": 72933,
+      "tools_ms": 1936,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5693,
+          "prompt_tokens": 5362,
+          "completion_tokens": 190,
+          "total_tokens": 5552,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7395,
+          "prompt_tokens": 6971,
+          "completion_tokens": 387,
+          "total_tokens": 7358,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8614,
+          "prompt_tokens": 8451,
+          "completion_tokens": 309,
+          "total_tokens": 8760,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "inspect_paths"
+          ]
+        },
+        {
+          "turn": 4,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8740,
+          "prompt_tokens": 10268,
+          "completion_tokens": 439,
+          "total_tokens": 10707,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 5,
+          "model": "qwen3.8-flash",
+          "duration_ms": 7478,
+          "prompt_tokens": 11900,
+          "completion_tokens": 443,
+          "total_tokens": 12343,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "semantic_retrieval",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 6,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5561,
+          "prompt_tokens": 13481,
+          "completion_tokens": 356,
+          "total_tokens": 13837,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data",
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 7,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4329,
+          "prompt_tokens": 15326,
+          "completion_tokens": 204,
+          "total_tokens": 15530,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 8,
+          "model": "qwen3.8-flash",
+          "duration_ms": 9376,
+          "prompt_tokens": 16162,
+          "completion_tokens": 292,
+          "total_tokens": 16454,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 9,
+          "model": "qwen3.8-flash",
+          "duration_ms": 15747,
+          "prompt_tokens": 16596,
+          "completion_tokens": 1057,
+          "total_tokens": 17653,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 34,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 99,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 245,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 31,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 29,
+          "error_code": ""
+        },
+        {
+          "turn": 3,
+          "tool": "inspect_paths",
+          "success": true,
+          "duration_ms": 0,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 261,
+          "error_code": ""
+        },
+        {
+          "turn": 4,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 31,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 227,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 21,
+          "error_code": ""
+        },
+        {
+          "turn": 5,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 22,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 211,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 210,
+          "error_code": ""
+        },
+        {
+          "turn": 6,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 22,
+          "error_code": ""
+        },
+        {
+          "turn": 7,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 248,
+          "error_code": ""
+        },
+        {
+          "turn": 8,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 245,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 75040
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_025",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_025",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.invoice_no, t0.invoice_type, t0.company_id, t0.amount, t0.tax_amount, t0.issue_date, t0.status, t1.name, t0.id AS `__source_t0_发票_id`, t1.id AS `__source_t1_企业_id` FROM invoice AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.invoice_no = 'INV-S-20260801' LIMIT 10",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 4,
+      "llm_calls": 3,
+      "total_tokens": 23559,
+      "prompt_tokens": 22544,
+      "completion_tokens": 1015,
+      "llm_ms": 24081,
+      "tools_ms": 684,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4290,
+          "prompt_tokens": 5336,
+          "completion_tokens": 142,
+          "total_tokens": 5478,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "list_entities"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5992,
+          "prompt_tokens": 7656,
+          "completion_tokens": 396,
+          "total_tokens": 8052,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 13799,
+          "prompt_tokens": 9552,
+          "completion_tokens": 477,
+          "total_tokens": 10029,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 81,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "list_entities",
+          "success": true,
+          "duration_ms": 32,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 296,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 275,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 24834
+    },
+    "experience": {
+      "case_id": "role_ambiguous_025",
+      "experience_enabled": true,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "sql": "SELECT t0.invoice_no, t0.invoice_type, t0.company_id, t0.amount, t0.tax_amount, t0.issue_date, t0.status, t1.name, t0.id AS `__source_t0_发票_id`, t1.id AS `__source_t1_企业_id` FROM invoice AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.invoice_no = 'INV-S-20260801' LIMIT 10",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 4,
+      "llm_calls": 3,
+      "total_tokens": 23559,
+      "prompt_tokens": 22544,
+      "completion_tokens": 1015,
+      "llm_ms": 24081,
+      "tools_ms": 684,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4290,
+          "prompt_tokens": 5336,
+          "completion_tokens": 142,
+          "total_tokens": 5478,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "semantic_retrieval",
+            "list_entities"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 5992,
+          "prompt_tokens": 7656,
+          "completion_tokens": 396,
+          "total_tokens": 8052,
+          "cache_hit_tokens": 4096,
+          "tools_requested": [
+            "query_data",
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 13799,
+          "prompt_tokens": 9552,
+          "completion_tokens": 477,
+          "total_tokens": 10029,
+          "cache_hit_tokens": 4096,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 81,
+          "error_code": ""
+        },
+        {
+          "turn": 1,
+          "tool": "list_entities",
+          "success": true,
+          "duration_ms": 32,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 296,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 275,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 24834,
+      "counterfactual_skipped_no_candidate": true
+    },
+    "delta_pass": 0
+  }
+]

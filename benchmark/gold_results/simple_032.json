@@ -1,0 +1,17 @@
+{
+  "case_id": "simple_032",
+  "kind": "simple",
+  "sql_gold": "SELECT c.name, sq.unit_price FROM supplier_quote sq INNER JOIN company c ON sq.supplier_id = c.id WHERE sq.id = 'quote001' AND sq.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "unit_price"
+  ],
+  "rows": [
+    [
+      "富士康",
+      590.0
+    ]
+  ],
+  "row_count": 1
+}

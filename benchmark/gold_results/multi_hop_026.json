@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_026",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT wo.id, wc.name FROM master_production_schedule mps INNER JOIN production_schedule ps ON mps.id = ps.mps_id INNER JOIN work_order wo ON ps.work_order_id = wo.id INNER JOIN work_center wc ON ps.work_center_id = wc.id WHERE mps.id = 'mps001' AND mps.id NOT LIKE 'syn\\_%' AND ps.id NOT LIKE 'syn\\_%' AND wo.id NOT LIKE 'syn\\_%' AND wc.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id",
+    "name"
+  ],
+  "rows": [
+    [
+      "wo001",
+      "SMT 贴片车间"
+    ]
+  ],
+  "row_count": 1
+}

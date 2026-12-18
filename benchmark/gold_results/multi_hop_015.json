@@ -1,0 +1,19 @@
+{
+  "case_id": "multi_hop_015",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT p.transaction_no, c.name, p.amount FROM invoice i INNER JOIN payment p ON i.id = p.invoice_id INNER JOIN company c ON p.company_id = c.id WHERE i.invoice_no = 'INV-S-20260801' AND i.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "transaction_no",
+    "name",
+    "amount"
+  ],
+  "rows": [
+    [
+      "TXN-R-001",
+      "中国移动",
+      800000.0
+    ]
+  ],
+  "row_count": 1
+}

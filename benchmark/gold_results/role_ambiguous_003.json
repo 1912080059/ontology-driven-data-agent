@@ -1,0 +1,15 @@
+{
+  "case_id": "role_ambiguous_003",
+  "kind": "role_ambiguous",
+  "sql_gold": "SELECT c.name FROM transport_order t INNER JOIN carrier ca ON t.carrier_id = ca.id INNER JOIN company c ON ca.company_id = c.id WHERE t.status = '已签收' AND t.id NOT LIKE 'syn\\_%' AND ca.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "顺丰供应链"
+    ]
+  ],
+  "row_count": 1
+}

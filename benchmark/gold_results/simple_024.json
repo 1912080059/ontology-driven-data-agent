@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_024",
+  "kind": "simple",
+  "sql_gold": "SELECT i.invoice_no FROM payment p INNER JOIN invoice i ON p.invoice_id = i.id WHERE p.id = 'pay001' AND p.id NOT LIKE 'syn\\_%' AND i.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "invoice_no"
+  ],
+  "rows": [
+    [
+      "INV-S-20260801"
+    ]
+  ],
+  "row_count": 1
+}

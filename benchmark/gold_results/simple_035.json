@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_035",
+  "kind": "simple",
+  "sql_gold": "SELECT ca.name FROM transport_order t INNER JOIN carrier ca ON t.carrier_id = ca.id WHERE t.id = 'to001' AND t.id NOT LIKE 'syn\\_%' AND ca.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "顺丰供应链"
+    ]
+  ],
+  "row_count": 1
+}

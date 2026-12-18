@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_012",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT mo.id, cr.amount FROM budget b INNER JOIN cost_record cr ON b.id = cr.budget_id INNER JOIN maintenance_order mo ON cr.maintenance_order_id = mo.id WHERE b.id = 'bud001' AND b.id NOT LIKE 'syn\\_%' AND cr.id NOT LIKE 'syn\\_%' AND mo.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id",
+    "amount"
+  ],
+  "rows": [
+    [
+      "mo001",
+      18000.0
+    ]
+  ],
+  "row_count": 1
+}

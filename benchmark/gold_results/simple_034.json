@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_034",
+  "kind": "simple",
+  "sql_gold": "SELECT qd.defect_code FROM quality_inspection qi INNER JOIN quality_defect qd ON qi.id = qd.inspection_id WHERE qi.id = 'qi001' AND qi.id NOT LIKE 'syn\\_%' AND qd.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "defect_code"
+  ],
+  "rows": [
+    [
+      "PERF-001"
+    ]
+  ],
+  "row_count": 1
+}

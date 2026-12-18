@@ -1,0 +1,17 @@
+{
+  "case_id": "aggregation_019",
+  "kind": "aggregation",
+  "sql_gold": "SELECT e.name, SUM(dt.duration_minutes) FROM equipment e INNER JOIN downtime_event dt ON e.id = dt.equipment_id WHERE e.id NOT LIKE 'syn\\_%' AND dt.id NOT LIKE 'syn\\_%' GROUP BY e.name",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "SUM(dt.duration_minutes)"
+  ],
+  "rows": [
+    [
+      "高速贴片机 A1",
+      360.0
+    ]
+  ],
+  "row_count": 1
+}

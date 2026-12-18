@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_009",
+  "kind": "simple",
+  "sql_gold": "SELECT c.name FROM product p INNER JOIN company c ON p.company_id = c.id WHERE p.name = 'FusionServer 2288' AND p.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "超聚变"
+    ]
+  ],
+  "row_count": 1
+}

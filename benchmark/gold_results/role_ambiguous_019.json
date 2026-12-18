@@ -1,0 +1,17 @@
+{
+  "case_id": "role_ambiguous_019",
+  "kind": "role_ambiguous",
+  "sql_gold": "SELECT carrier_company.name, customer.name FROM transport_order t INNER JOIN carrier ca ON t.carrier_id = ca.id INNER JOIN company carrier_company ON ca.company_id = carrier_company.id INNER JOIN shipment sh ON t.shipment_id = sh.id INNER JOIN sales_order so ON sh.sales_order_id = so.id INNER JOIN company customer ON so.company_id = customer.id WHERE t.origin = '东莞' AND t.id NOT LIKE 'syn\\_%' AND ca.id NOT LIKE 'syn\\_%' AND carrier_company.id NOT LIKE 'syn\\_%' AND sh.id NOT LIKE 'syn\\_%' AND so.id NOT LIKE 'syn\\_%' AND customer.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "name"
+  ],
+  "rows": [
+    [
+      "顺丰供应链",
+      "中国移动"
+    ]
+  ],
+  "row_count": 1
+}

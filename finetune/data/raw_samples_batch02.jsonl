@@ -1,0 +1,156 @@
+{"question": "查询每张销售订单购买的产品明细", "entities": ["产品", "销售订单"], "pair_id": "pair::产品--销售订单", "style": "formal", "source": "claude_direct"}
+{"question": "列出各销售订单涉及的产品清单", "entities": ["产品", "销售订单"], "pair_id": "pair::产品--销售订单", "style": "formal", "source": "claude_direct"}
+{"question": "这张单子买的都是啥货", "entities": ["产品", "销售订单"], "pair_id": "pair::产品--销售订单", "style": "colloquial", "source": "claude_direct"}
+{"question": "每个订单里都下了哪些商品", "entities": ["产品", "销售订单"], "pair_id": "pair::产品--销售订单", "style": "synonym", "source": "claude_direct"}
+{"question": "哪个产品被下单的次数最多", "entities": ["产品", "销售订单"], "pair_id": "pair::产品--销售订单", "style": "implicit", "source": "claude_direct"}
+{"question": "包含手机类产品的销售订单有哪些", "entities": ["产品", "销售订单"], "pair_id": "pair::产品--销售订单", "style": "conditional", "source": "claude_direct"}
+{"question": "查询金额前十的订单分别买了什么产品", "entities": ["产品", "销售订单"], "pair_id": "pair::产品--销售订单", "style": "conditional", "source": "claude_direct"}
+{"question": "查询各采购订单采购的产品信息", "entities": ["产品", "采购订单"], "pair_id": "pair::产品--采购订单", "style": "formal", "source": "claude_direct"}
+{"question": "列出每张采购单对应的物料产品", "entities": ["产品", "采购订单"], "pair_id": "pair::产品--采购订单", "style": "formal", "source": "claude_direct"}
+{"question": "这些采购单都进的什么货", "entities": ["产品", "采购订单"], "pair_id": "pair::产品--采购订单", "style": "colloquial", "source": "claude_direct"}
+{"question": "每种物料都在哪些采购单里出现过", "entities": ["产品", "采购订单"], "pair_id": "pair::产品--采购订单", "style": "synonym", "source": "claude_direct"}
+{"question": "采购最频繁的物料是什么", "entities": ["产品", "采购订单"], "pair_id": "pair::产品--采购订单", "style": "implicit", "source": "claude_direct"}
+{"question": "查询采购了芯片的订单有哪些", "entities": ["产品", "采购订单"], "pair_id": "pair::产品--采购订单", "style": "conditional", "source": "claude_direct"}
+{"question": "查询各销售订单的发货情况", "entities": ["发货单", "销售订单"], "pair_id": "pair::发货单--销售订单", "style": "formal", "source": "claude_direct"}
+{"question": "列出销售订单及其对应的发货单", "entities": ["发货单", "销售订单"], "pair_id": "pair::发货单--销售订单", "style": "formal", "source": "claude_direct"}
+{"question": "我的订单发货了没", "entities": ["发货单", "销售订单"], "pair_id": "pair::发货单--销售订单", "style": "colloquial", "source": "claude_direct"}
+{"question": "每张单子的出货记录查一下", "entities": ["发货单", "销售订单"], "pair_id": "pair::发货单--销售订单", "style": "synonym", "source": "claude_direct"}
+{"question": "下单超过一周还没发货的订单有哪些", "entities": ["发货单", "销售订单"], "pair_id": "pair::发货单--销售订单", "style": "conditional", "source": "claude_direct"}
+{"question": "查询分多次发货的销售订单", "entities": ["发货单", "销售订单"], "pair_id": "pair::发货单--销售订单", "style": "conditional", "source": "claude_direct"}
+{"question": "查询各采购订单的收货情况", "entities": ["收货单", "采购订单"], "pair_id": "pair::收货单--采购订单", "style": "formal", "source": "claude_direct"}
+{"question": "列出采购订单与收货单的对应关系", "entities": ["收货单", "采购订单"], "pair_id": "pair::收货单--采购订单", "style": "formal", "source": "claude_direct"}
+{"question": "上次订的货到了吗", "entities": ["收货单", "采购订单"], "pair_id": "pair::收货单--采购订单", "style": "colloquial", "source": "claude_direct"}
+{"question": "每张采购单的到货记录帮我查查", "entities": ["收货单", "采购订单"], "pair_id": "pair::收货单--采购订单", "style": "synonym", "source": "claude_direct"}
+{"question": "已经全部收货完成的采购订单有几张", "entities": ["收货单", "采购订单"], "pair_id": "pair::收货单--采购订单", "style": "conditional", "source": "claude_direct"}
+{"question": "查询收货延迟超过三天的采购订单", "entities": ["收货单", "采购订单"], "pair_id": "pair::收货单--采购订单", "style": "conditional", "source": "claude_direct"}
+{"question": "查询各物料清单包含的产品物料", "entities": ["产品", "物料清单"], "pair_id": "pair::产品--物料清单", "style": "formal", "source": "claude_direct"}
+{"question": "列出每个BOM用到的物料产品", "entities": ["产品", "物料清单"], "pair_id": "pair::产品--物料清单", "style": "formal", "source": "claude_direct"}
+{"question": "这个BOM里都用了哪些料", "entities": ["产品", "物料清单"], "pair_id": "pair::产品--物料清单", "style": "colloquial", "source": "claude_direct"}
+{"question": "每张配方单里的组成物料是什么", "entities": ["产品", "物料清单"], "pair_id": "pair::产品--物料清单", "style": "synonym", "source": "claude_direct"}
+{"question": "哪个物料被最多BOM使用", "entities": ["产品", "物料清单"], "pair_id": "pair::产品--物料清单", "style": "implicit", "source": "claude_direct"}
+{"question": "查询包含稀有金属物料的物料清单", "entities": ["产品", "物料清单"], "pair_id": "pair::产品--物料清单", "style": "conditional", "source": "claude_direct"}
+{"question": "查询各生产工单生产的产品", "entities": ["产品", "生产工单"], "pair_id": "pair::产品--生产工单", "style": "formal", "source": "claude_direct"}
+{"question": "列出每张工单对应的生产产品", "entities": ["产品", "生产工单"], "pair_id": "pair::产品--生产工单", "style": "formal", "source": "claude_direct"}
+{"question": "车间现在都在做什么货", "entities": ["产品", "生产工单"], "pair_id": "pair::产品--生产工单", "style": "colloquial", "source": "claude_direct"}
+{"question": "每个品类的在产工单有多少", "entities": ["产品", "生产工单"], "pair_id": "pair::产品--生产工单", "style": "synonym", "source": "claude_direct"}
+{"question": "生产批次最多的产品是哪个", "entities": ["产品", "生产工单"], "pair_id": "pair::产品--生产工单", "style": "implicit", "source": "claude_direct"}
+{"question": "查询本月开工生产的产品有哪些", "entities": ["产品", "生产工单"], "pair_id": "pair::产品--生产工单", "style": "conditional", "source": "claude_direct"}
+{"question": "查询各企业客户的发货单记录", "entities": ["企业", "发货单"], "pair_id": "pair::企业--发货单", "style": "formal", "source": "claude_direct"}
+{"question": "列出每家企业对应的发货情况", "entities": ["企业", "发货单"], "pair_id": "pair::企业--发货单", "style": "formal", "source": "claude_direct"}
+{"question": "给这几家公司的货都发出去了吗", "entities": ["企业", "发货单"], "pair_id": "pair::企业--发货单", "style": "colloquial", "source": "claude_direct"}
+{"question": "每家公司收到过几次出货", "entities": ["企业", "发货单"], "pair_id": "pair::企业--发货单", "style": "synonym", "source": "claude_direct"}
+{"question": "发货次数最多的企业是哪家", "entities": ["企业", "发货单"], "pair_id": "pair::企业--发货单", "style": "conditional", "source": "claude_direct"}
+{"question": "查询各生产工单执行的工序步骤", "entities": ["工序", "生产工单"], "pair_id": "pair::工序--生产工单", "style": "formal", "source": "claude_direct"}
+{"question": "列出每张工单涉及的加工工序", "entities": ["工序", "生产工单"], "pair_id": "pair::工序--生产工单", "style": "formal", "source": "claude_direct"}
+{"question": "这张工单要过哪几道工序", "entities": ["工序", "生产工单"], "pair_id": "pair::工序--生产工单", "style": "colloquial", "source": "claude_direct"}
+{"question": "每个工单的加工步骤有几步", "entities": ["工序", "生产工单"], "pair_id": "pair::工序--生产工单", "style": "synonym", "source": "claude_direct"}
+{"question": "查询包含焊接工序的生产工单", "entities": ["工序", "生产工单"], "pair_id": "pair::工序--生产工单", "style": "conditional", "source": "claude_direct"}
+{"question": "查询各生产工单使用的物料清单", "entities": ["物料清单", "生产工单"], "pair_id": "pair::物料清单--生产工单", "style": "formal", "source": "claude_direct"}
+{"question": "每张工单是按哪套BOM来生产的", "entities": ["物料清单", "生产工单"], "pair_id": "pair::物料清单--生产工单", "style": "colloquial", "source": "claude_direct"}
+{"question": "列出工单和配方清单的对应关系", "entities": ["物料清单", "生产工单"], "pair_id": "pair::物料清单--生产工单", "style": "synonym", "source": "claude_direct"}
+{"question": "使用最频繁的物料清单对应哪些工单", "entities": ["物料清单", "生产工单"], "pair_id": "pair::物料清单--生产工单", "style": "conditional", "source": "claude_direct"}
+{"question": "查询销售预测与生产计划的匹配情况", "entities": ["生产计划", "销售预测"], "pair_id": "pair::生产计划--销售预测", "style": "formal", "source": "claude_direct"}
+{"question": "列出各销售预测对应的生产计划安排", "entities": ["生产计划", "销售预测"], "pair_id": "pair::生产计划--销售预测", "style": "formal", "source": "claude_direct"}
+{"question": "预测的量和排产的量对得上吗", "entities": ["生产计划", "销售预测"], "pair_id": "pair::生产计划--销售预测", "style": "colloquial", "source": "claude_direct"}
+{"question": "预估销量和生产安排的差距有多大", "entities": ["生产计划", "销售预测"], "pair_id": "pair::生产计划--销售预测", "style": "synonym", "source": "claude_direct"}
+{"question": "查询预测量高于排产量的情况", "entities": ["生产计划", "销售预测"], "pair_id": "pair::生产计划--销售预测", "style": "conditional", "source": "claude_direct"}
+{"question": "查询各产业相关的产业链事件", "entities": ["产业", "产业链事件"], "pair_id": "pair::产业--产业链事件", "style": "formal", "source": "claude_direct"}
+{"question": "列出每个行业发生的产业链事件", "entities": ["产业", "产业链事件"], "pair_id": "pair::产业--产业链事件", "style": "formal", "source": "claude_direct"}
+{"question": "半导体行业最近出了什么事", "entities": ["产业", "产业链事件"], "pair_id": "pair::产业--产业链事件", "style": "colloquial", "source": "claude_direct"}
+{"question": "各赛道上的供应链事件动态有哪些", "entities": ["产业", "产业链事件"], "pair_id": "pair::产业--产业链事件", "style": "synonym", "source": "claude_direct"}
+{"question": "事件数量最多的产业是哪个", "entities": ["产业", "产业链事件"], "pair_id": "pair::产业--产业链事件", "style": "conditional", "source": "claude_direct"}
+{"question": "查询各企业发生的公司事件", "entities": ["企业", "公司事件"], "pair_id": "pair::企业--公司事件", "style": "formal", "source": "claude_direct"}
+{"question": "列出每家企业关联的公司事件记录", "entities": ["企业", "公司事件"], "pair_id": "pair::企业--公司事件", "style": "formal", "source": "claude_direct"}
+{"question": "这家公司最近有什么动态", "entities": ["企业", "公司事件"], "pair_id": "pair::企业--公司事件", "style": "colloquial", "source": "claude_direct"}
+{"question": "各公司的大事记帮我整理一下", "entities": ["企业", "公司事件"], "pair_id": "pair::企业--公司事件", "style": "synonym", "source": "claude_direct"}
+{"question": "负面事件最多的企业是哪家", "entities": ["企业", "公司事件"], "pair_id": "pair::企业--公司事件", "style": "conditional", "source": "claude_direct"}
+{"question": "查询各产业链事件的发展趋势", "entities": ["产业链事件", "趋势"], "pair_id": "pair::产业链事件--趋势", "style": "formal", "source": "claude_direct"}
+{"question": "列出产业链事件关联的趋势信息", "entities": ["产业链事件", "趋势"], "pair_id": "pair::产业链事件--趋势", "style": "formal", "source": "claude_direct"}
+{"question": "这些事件后续会怎么发展", "entities": ["产业链事件", "趋势"], "pair_id": "pair::产业链事件--趋势", "style": "colloquial", "source": "claude_direct"}
+{"question": "各事件的走势判断是什么", "entities": ["产业链事件", "趋势"], "pair_id": "pair::产业链事件--趋势", "style": "synonym", "source": "claude_direct"}
+{"question": "查询各产业链事件影响的指标", "entities": ["产业链事件", "指标"], "pair_id": "pair::产业链事件--指标", "style": "formal", "source": "claude_direct"}
+{"question": "这个事件波及了哪些指标", "entities": ["产业链事件", "指标"], "pair_id": "pair::产业链事件--指标", "style": "colloquial", "source": "claude_direct"}
+{"question": "事件对哪些数据指标有影响", "entities": ["产业链事件", "指标"], "pair_id": "pair::产业链事件--指标", "style": "synonym", "source": "claude_direct"}
+{"question": "查询各生产工单产生的在制品", "entities": ["在制品", "生产工单"], "pair_id": "pair::在制品--生产工单", "style": "formal", "source": "claude_direct"}
+{"question": "列出每张工单当前的在制品情况", "entities": ["在制品", "生产工单"], "pair_id": "pair::在制品--生产工单", "style": "formal", "source": "claude_direct"}
+{"question": "现在线上还压着多少半成品", "entities": ["在制品", "生产工单"], "pair_id": "pair::在制品--生产工单", "style": "colloquial", "source": "claude_direct"}
+{"question": "各工单的在产数量是多少", "entities": ["在制品", "生产工单"], "pair_id": "pair::在制品--生产工单", "style": "synonym", "source": "claude_direct"}
+{"question": "在制品积压最多的工单是哪张", "entities": ["在制品", "生产工单"], "pair_id": "pair::在制品--生产工单", "style": "conditional", "source": "claude_direct"}
+{"question": "查询各生产工单的产成品入库记录", "entities": ["产成品入库", "生产工单"], "pair_id": "pair::产成品入库--生产工单", "style": "formal", "source": "claude_direct"}
+{"question": "列出工单对应的成品入库明细", "entities": ["产成品入库", "生产工单"], "pair_id": "pair::产成品入库--生产工单", "style": "formal", "source": "claude_direct"}
+{"question": "这批工单的货入库了没", "entities": ["产成品入库", "生产工单"], "pair_id": "pair::产成品入库--生产工单", "style": "colloquial", "source": "claude_direct"}
+{"question": "每张工单完工入库了多少", "entities": ["产成品入库", "生产工单"], "pair_id": "pair::产成品入库--生产工单", "style": "synonym", "source": "claude_direct"}
+{"question": "查询完工但还没入库的生产工单", "entities": ["产成品入库", "生产工单"], "pair_id": "pair::产成品入库--生产工单", "style": "conditional", "source": "claude_direct"}
+{"question": "查询各工作中心执行的工序", "entities": ["工作中心", "工序"], "pair_id": "pair::工作中心--工序", "style": "formal", "source": "claude_direct"}
+{"question": "每个车间工位都负责哪些工序", "entities": ["工作中心", "工序"], "pair_id": "pair::工作中心--工序", "style": "colloquial", "source": "claude_direct"}
+{"question": "各加工中心承担的工艺步骤有哪些", "entities": ["工作中心", "工序"], "pair_id": "pair::工作中心--工序", "style": "synonym", "source": "claude_direct"}
+{"question": "负载最高的工作中心在执行哪些工序", "entities": ["工作中心", "工序"], "pair_id": "pair::工作中心--工序", "style": "conditional", "source": "claude_direct"}
+{"question": "查询各工艺路线包含的工序明细", "entities": ["工序", "工艺路线"], "pair_id": "pair::工序--工艺路线", "style": "formal", "source": "claude_direct"}
+{"question": "这条工艺路线一共分几道工序", "entities": ["工序", "工艺路线"], "pair_id": "pair::工序--工艺路线", "style": "colloquial", "source": "claude_direct"}
+{"question": "每套工艺流程的步骤明细列一下", "entities": ["工序", "工艺路线"], "pair_id": "pair::工序--工艺路线", "style": "synonym", "source": "claude_direct"}
+{"question": "工序数量最多的工艺路线是哪条", "entities": ["工序", "工艺路线"], "pair_id": "pair::工序--工艺路线", "style": "conditional", "source": "claude_direct"}
+{"question": "查询客户名单", "entities": ["企业"], "pair_id": "hard::企业", "style": "role:客户", "source": "claude_direct"}
+{"question": "把供应商列表拉出来", "entities": ["企业"], "pair_id": "hard::企业", "style": "role:供应商", "source": "claude_direct"}
+{"question": "查询所有合作厂商", "entities": ["企业"], "pair_id": "hard::企业", "style": "role:厂商", "source": "claude_direct"}
+{"question": "有多少家供货商", "entities": ["企业"], "pair_id": "hard::企业", "style": "role:供货商", "source": "claude_direct"}
+{"question": "客户的基本资料都有什么", "entities": ["企业"], "pair_id": "hard::企业", "style": "role:客户", "source": "claude_direct"}
+{"question": "查询所有制造商信息", "entities": ["企业"], "pair_id": "hard::企业", "style": "role:制造商", "source": "claude_direct"}
+{"question": "合作伙伴的名录给我一份", "entities": ["企业"], "pair_id": "hard::企业", "style": "role:合作伙伴", "source": "claude_direct"}
+{"question": "查询各客户购买的产品", "entities": ["产品", "企业"], "pair_id": "hard::企业--产品", "style": "role:客户", "source": "claude_direct"}
+{"question": "每个供应商供应什么产品", "entities": ["产品", "企业"], "pair_id": "hard::企业--产品", "style": "role:供应商", "source": "claude_direct"}
+{"question": "各买家采购的商品种类有哪些", "entities": ["产品", "企业"], "pair_id": "hard::企业--产品", "style": "role:买家", "source": "claude_direct"}
+{"question": "客户下的单子发货了吗", "entities": ["发货单", "企业"], "pair_id": "hard::企业--发货单", "style": "role:客户", "source": "claude_direct"}
+{"question": "查询各供应商的收货单记录", "entities": ["收货单", "企业"], "pair_id": "hard::企业--收货单", "style": "role:供应商", "source": "claude_direct"}
+{"question": "从哪些卖家那里收过货", "entities": ["收货单", "企业"], "pair_id": "hard::企业--收货单", "style": "role:卖家", "source": "claude_direct"}
+{"question": "各客户的订单行明细帮我查一下", "entities": ["企业", "销售订单行"], "pair_id": "hard::企业--销售订单行", "style": "role:客户", "source": "claude_direct"}
+{"question": "供货商对应的采购明细行有哪些", "entities": ["企业", "采购订单行"], "pair_id": "hard::企业--采购订单行", "style": "role:供货商", "source": "claude_direct"}
+{"question": "查询各厂家的法人代表", "entities": ["企业", "法人"], "pair_id": "hard::企业--法人", "style": "role:厂家", "source": "claude_direct"}
+{"question": "客户公司的老板都是谁", "entities": ["企业", "法人"], "pair_id": "hard::企业--法人", "style": "role:客户", "source": "claude_direct"}
+{"question": "各客户所在的行业分布", "entities": ["产业", "企业"], "pair_id": "hard::产业--企业", "style": "role:客户", "source": "claude_direct"}
+{"question": "供应商都分布在哪些产业", "entities": ["产业", "企业"], "pair_id": "hard::产业--企业", "style": "role:供应商", "source": "claude_direct"}
+{"question": "乙方公司的供货订单执行情况", "entities": ["企业", "采购订单"], "pair_id": "hard::企业--采购订单", "style": "role:乙方", "source": "claude_direct"}
+{"question": "查询各经销商的下单记录", "entities": ["企业", "销售订单"], "pair_id": "hard::企业--销售订单", "style": "role:经销商", "source": "claude_direct"}
+{"question": "代理商们这个月拿了多少货", "entities": ["企业", "销售订单"], "pair_id": "hard::企业--销售订单", "style": "role:代理商", "source": "claude_direct"}
+{"question": "查询各品牌方经营的产品", "entities": ["产品", "企业"], "pair_id": "hard::企业--产品", "style": "role:品牌方", "source": "claude_direct"}
+{"question": "上游企业的供货情况怎么样", "entities": ["企业", "采购订单"], "pair_id": "hard::企业--采购订单", "style": "role:上游", "source": "claude_direct"}
+{"question": "下游客户的提货订单有多少", "entities": ["企业", "销售订单"], "pair_id": "hard::企业--销售订单", "style": "role:下游", "source": "claude_direct"}
+{"question": "查询仓库的库位分配情况", "entities": [], "pair_id": "reject::库位", "style": "reject", "source": "claude_direct"}
+{"question": "帮我看下车辆调度安排", "entities": [], "pair_id": "reject::车辆调度", "style": "reject", "source": "claude_direct"}
+{"question": "员工工资表在哪里查", "entities": [], "pair_id": "reject::工资", "style": "reject", "source": "claude_direct"}
+{"question": "本月的差旅报销单有多少", "entities": [], "pair_id": "reject::报销", "style": "reject", "source": "claude_direct"}
+{"question": "查询公司的财务报表数据", "entities": [], "pair_id": "reject::财务报表", "style": "reject", "source": "claude_direct"}
+{"question": "今年的部门预算执行情况", "entities": [], "pair_id": "reject::预算", "style": "reject", "source": "claude_direct"}
+{"question": "增值税发票开了几张", "entities": [], "pair_id": "reject::发票", "style": "reject", "source": "claude_direct"}
+{"question": "查一下税务申报的截止日期", "entities": [], "pair_id": "reject::税务", "style": "reject", "source": "claude_direct"}
+{"question": "会议室下午三点还有空的吗", "entities": [], "pair_id": "reject::会议室", "style": "reject", "source": "claude_direct"}
+{"question": "门禁卡权限怎么开通", "entities": [], "pair_id": "reject::门禁", "style": "reject", "source": "claude_direct"}
+{"question": "服务器的运行状态正常吗", "entities": [], "pair_id": "reject::服务器", "style": "reject", "source": "claude_direct"}
+{"question": "网络故障的报修工单查一下", "entities": [], "pair_id": "reject::IT工单", "style": "reject", "source": "claude_direct"}
+{"question": "打印机的耗材还有库存吗", "entities": [], "pair_id": "reject::打印机耗材", "style": "reject", "source": "claude_direct"}
+{"question": "食堂这周的菜单是什么", "entities": [], "pair_id": "reject::食堂", "style": "reject", "source": "claude_direct"}
+{"question": "班车的发车时刻表看一下", "entities": [], "pair_id": "reject::班车", "style": "reject", "source": "claude_direct"}
+{"question": "年会的节目单出来了吗", "entities": [], "pair_id": "reject::年会", "style": "reject", "source": "claude_direct"}
+{"question": "查询办公用品的领用记录", "entities": [], "pair_id": "reject::办公用品", "style": "reject", "source": "claude_direct"}
+{"question": "客服工单的响应时长统计", "entities": [], "pair_id": "reject::客服工单", "style": "reject", "source": "claude_direct"}
+{"question": "售后维修的进度到哪一步了", "entities": [], "pair_id": "reject::售后维修", "style": "reject", "source": "claude_direct"}
+{"question": "查询退货单的处理状态", "entities": [], "pair_id": "reject::退货单", "style": "reject", "source": "claude_direct"}
+{"question": "运费对账单这个月核对了吗", "entities": [], "pair_id": "reject::运费", "style": "reject", "source": "claude_direct"}
+{"question": "集装箱的舱位预订情况", "entities": [], "pair_id": "reject::舱位", "style": "reject", "source": "claude_direct"}
+{"question": "海关的查验通知有更新吗", "entities": [], "pair_id": "reject::海关", "style": "reject", "source": "claude_direct"}
+{"question": "查询原油期货今天的价格", "entities": [], "pair_id": "reject::期货", "style": "reject", "source": "claude_direct"}
+{"question": "明天的天气适合户外作业吗", "entities": [], "pair_id": "reject::天气", "style": "reject", "source": "claude_direct"}
+{"question": "帮我订一张明天去上海的机票", "entities": [], "pair_id": "reject::机票", "style": "reject", "source": "claude_direct"}
+{"question": "新员工的入职培训安排好了吗", "entities": [], "pair_id": "reject::培训", "style": "reject", "source": "claude_direct"}
+{"question": "实验室的检测设备校准记录", "entities": [], "pair_id": "reject::设备校准", "style": "reject", "source": "claude_direct"}
+{"question": "查询专利申请的受理进度", "entities": [], "pair_id": "reject::专利", "style": "reject", "source": "claude_direct"}
+{"question": "商标续展什么时候到期", "entities": [], "pair_id": "reject::商标", "style": "reject", "source": "claude_direct"}
+{"question": "合同的电子签章流程怎么走", "entities": [], "pair_id": "reject::合同签章", "style": "reject", "source": "claude_direct"}
+{"question": "法务的合规审查意见出了吗", "entities": [], "pair_id": "reject::合规审查", "style": "reject", "source": "claude_direct"}
+{"question": "市场投放的广告效果数据", "entities": [], "pair_id": "reject::广告", "style": "reject", "source": "claude_direct"}
+{"question": "公众号上周的阅读量是多少", "entities": [], "pair_id": "reject::公众号", "style": "reject", "source": "claude_direct"}
+{"question": "竞品的价格监控报告在哪", "entities": [], "pair_id": "reject::竞品监控", "style": "reject", "source": "claude_direct"}
+{"question": "帮我写一份周报模板", "entities": [], "pair_id": "reject::周报", "style": "reject", "source": "claude_direct"}
+{"question": "今天有什么新闻热点", "entities": [], "pair_id": "reject::新闻热点", "style": "reject", "source": "claude_direct"}
+{"question": "推荐几家附近的餐厅", "entities": [], "pair_id": "reject::餐厅", "style": "reject", "source": "claude_direct"}
+{"question": "查询碳排放配额的使用情况", "entities": [], "pair_id": "reject::碳排放", "style": "reject", "source": "claude_direct"}
+{"question": "环保验收的整改清单有哪些", "entities": [], "pair_id": "reject::环保验收", "style": "reject", "source": "claude_direct"}

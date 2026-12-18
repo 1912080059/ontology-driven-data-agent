@@ -1,0 +1,19 @@
+{
+  "case_id": "multi_hop_007",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT m.name, pol.quantity, pol.received_qty FROM purchase_order po INNER JOIN purchase_order_line pol ON po.id = pol.purchase_order_id INNER JOIN material m ON pol.material_id = m.id WHERE po.id = 'po001' AND po.id NOT LIKE 'syn\\_%' AND pol.id NOT LIKE 'syn\\_%' AND m.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "quantity",
+    "received_qty"
+  ],
+  "rows": [
+    [
+      "服务器主板",
+      500.0,
+      500.0
+    ]
+  ],
+  "row_count": 1
+}

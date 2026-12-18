@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_020",
+  "kind": "simple",
+  "sql_gold": "SELECT so.id FROM sales_order_line sol INNER JOIN sales_order so ON sol.sales_order_id = so.id WHERE sol.id = 'sol001' AND sol.id NOT LIKE 'syn\\_%' AND so.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id"
+  ],
+  "rows": [
+    [
+      "so001"
+    ]
+  ],
+  "row_count": 1
+}

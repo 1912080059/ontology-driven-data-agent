@@ -1,0 +1,25 @@
+{
+  "case_id": "aggregation_008",
+  "kind": "aggregation",
+  "sql_gold": "SELECT so.status, COUNT(*) FROM sales_order so WHERE so.id NOT LIKE 'syn\\_%' GROUP BY so.status",
+  "order_sensitive": false,
+  "columns": [
+    "status",
+    "COUNT(*)"
+  ],
+  "rows": [
+    [
+      "已发货",
+      1
+    ],
+    [
+      "运输中",
+      1
+    ],
+    [
+      "备货中",
+      1
+    ]
+  ],
+  "row_count": 3
+}

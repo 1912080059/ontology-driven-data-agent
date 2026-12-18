@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_033",
+  "kind": "simple",
+  "sql_gold": "SELECT p.name FROM customer_complaint cc INNER JOIN product p ON cc.product_id = p.id WHERE cc.complaint_no = 'CMP-2026-001' AND cc.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "FusionServer 2288"
+    ]
+  ],
+  "row_count": 1
+}

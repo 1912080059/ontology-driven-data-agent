@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_037",
+  "kind": "simple",
+  "sql_gold": "SELECT m.name FROM risk_event re INNER JOIN material m ON re.material_id = m.id WHERE re.name = '主板供应延迟风险' AND re.id NOT LIKE 'syn\\_%' AND m.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "服务器主板"
+    ]
+  ],
+  "row_count": 1
+}

@@ -1,0 +1,56 @@
+{
+  "raw": 3022,
+  "bad": 0,
+  "dup": 0,
+  "kept": 3022,
+  "unseen_pair_ids": [
+    "pair::BOM明细--工作中心",
+    "pair::BOM明细--指标",
+    "pair::BOM明细--收货单",
+    "pair::S&OP产销协同会议--法人",
+    "pair::S&OP产销协同会议--生产工单",
+    "pair::S&OP产销协同会议--采购订单行",
+    "pair::产业--产业链事件分类",
+    "pair::产业--法人",
+    "pair::产业链事件分类--产能计划",
+    "pair::产业链事件分类--公司事件分类",
+    "pair::产业链事件分类--工艺路线",
+    "pair::产业链事件分类--生产工单",
+    "pair::产品--在制品",
+    "pair::企业--生产计划",
+    "pair::发货单--销售订单行",
+    "pair::工作中心--法人",
+    "pair::工序--销售订单行",
+    "pair::指标--物料需求",
+    "pair::法人--销售订单行",
+    "pair::物料清单--物料需求"
+  ],
+  "train": {
+    "count": 2548,
+    "sources": {
+      "template": 2291,
+      "claude_direct": 257
+    }
+  },
+  "val": {
+    "count": 173,
+    "sources": {
+      "template": 149,
+      "claude_direct": 24
+    }
+  },
+  "test_seen": {
+    "count": 175,
+    "sources": {
+      "template": 158,
+      "claude_direct": 17
+    }
+  },
+  "test_unseen": {
+    "count": 126,
+    "sources": {
+      "claude_direct": 6,
+      "template": 120
+    }
+  }
+}

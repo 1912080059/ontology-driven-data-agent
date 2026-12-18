@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_011",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT mo.id, ei.result FROM equipment e INNER JOIN equipment_inspection ei ON e.id = ei.equipment_id INNER JOIN maintenance_order mo ON ei.maintenance_order_id = mo.id WHERE e.name = '高速贴片机 A1' AND e.id NOT LIKE 'syn\\_%' AND ei.id NOT LIKE 'syn\\_%' AND mo.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id",
+    "result"
+  ],
+  "rows": [
+    [
+      "mo001",
+      "异常"
+    ]
+  ],
+  "row_count": 1
+}

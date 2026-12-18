@@ -1,0 +1,24 @@
+{
+  "case_id": "multi_hop_019",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT t.id, te.location, te.status_code FROM carrier ca INNER JOIN transport_order t ON ca.id = t.carrier_id INNER JOIN tracking_event te ON t.id = te.transport_order_id WHERE ca.name = '顺丰供应链' AND ca.id NOT LIKE 'syn\\_%' AND t.id NOT LIKE 'syn\\_%' AND te.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id",
+    "location",
+    "status_code"
+  ],
+  "rows": [
+    [
+      "to001",
+      "深圳",
+      "PICKED"
+    ],
+    [
+      "to001",
+      "北京",
+      "DELIVERED"
+    ]
+  ],
+  "row_count": 2
+}

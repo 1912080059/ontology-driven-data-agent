@@ -1,0 +1,17 @@
+{
+  "case_id": "aggregation_018",
+  "kind": "aggregation",
+  "sql_gold": "SELECT qd.severity, COUNT(*) FROM quality_defect qd WHERE qd.id NOT LIKE 'syn\\_%' GROUP BY qd.severity",
+  "order_sensitive": false,
+  "columns": [
+    "severity",
+    "COUNT(*)"
+  ],
+  "rows": [
+    [
+      "主要",
+      1
+    ]
+  ],
+  "row_count": 1
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_012",
+  "kind": "simple",
+  "sql_gold": "SELECT e.name FROM maintenance_order mo INNER JOIN equipment e ON mo.equipment_id = e.id WHERE mo.id = 'mo001' AND mo.id NOT LIKE 'syn\\_%' AND e.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "高速贴片机 A1"
+    ]
+  ],
+  "row_count": 1
+}

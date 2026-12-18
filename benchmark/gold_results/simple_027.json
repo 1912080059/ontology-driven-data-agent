@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_027",
+  "kind": "simple",
+  "sql_gold": "SELECT c.name FROM purchase_order po INNER JOIN company c ON po.supplier_id = c.id WHERE po.id = 'po001' AND po.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "富士康"
+    ]
+  ],
+  "row_count": 1
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "aggregation_005",
+  "kind": "aggregation",
+  "sql_gold": "SELECT MAX(m.standard_cost) FROM material m WHERE m.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "MAX(m.standard_cost)"
+  ],
+  "rows": [
+    [
+      850.0
+    ]
+  ],
+  "row_count": 1
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "simple_040",
+  "kind": "simple",
+  "sql_gold": "SELECT p.name, wo.planned_qty FROM work_order wo INNER JOIN product p ON wo.product_id = p.id WHERE wo.id = 'wo001' AND wo.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "planned_qty"
+  ],
+  "rows": [
+    [
+      "FusionServer 2288",
+      30.0
+    ]
+  ],
+  "row_count": 1
+}

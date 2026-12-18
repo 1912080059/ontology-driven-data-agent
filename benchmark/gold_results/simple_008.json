@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_008",
+  "kind": "simple",
+  "sql_gold": "SELECT p.name FROM company c INNER JOIN person p ON c.legal_person_id = p.id WHERE c.name = '超聚变' AND c.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "张伟"
+    ]
+  ],
+  "row_count": 1
+}

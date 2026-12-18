@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_004",
+  "kind": "simple",
+  "sql_gold": "SELECT sl.location_code FROM warehouse w INNER JOIN storage_location sl ON w.id = sl.warehouse_id WHERE w.name = '深圳原材料中心仓' AND w.id NOT LIKE 'syn\\_%' AND sl.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "location_code"
+  ],
+  "rows": [
+    [
+      "A-01-01"
+    ]
+  ],
+  "row_count": 1
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "role_ambiguous_008",
+  "kind": "role_ambiguous",
+  "sql_gold": "SELECT producer.name, customer.name FROM product p INNER JOIN company producer ON p.company_id = producer.id INNER JOIN sales_order_line sol ON p.id = sol.product_id INNER JOIN sales_order so ON sol.sales_order_id = so.id INNER JOIN company customer ON so.company_id = customer.id WHERE p.name = 'OceanStor 5300' AND p.id NOT LIKE 'syn\\_%' AND producer.id NOT LIKE 'syn\\_%' AND sol.id NOT LIKE 'syn\\_%' AND so.id NOT LIKE 'syn\\_%' AND customer.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "name"
+  ],
+  "rows": [
+    [
+      "超聚变",
+      "中国移动"
+    ],
+    [
+      "超聚变",
+      "中国移动"
+    ]
+  ],
+  "row_count": 2
+}

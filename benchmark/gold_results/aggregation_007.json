@@ -1,0 +1,21 @@
+{
+  "case_id": "aggregation_007",
+  "kind": "aggregation",
+  "sql_gold": "SELECT c.name, AVG(sq.unit_price) FROM company c INNER JOIN supplier_quote sq ON c.id = sq.supplier_id WHERE c.id NOT LIKE 'syn\\_%' AND sq.id NOT LIKE 'syn\\_%' GROUP BY c.name",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "AVG(sq.unit_price)"
+  ],
+  "rows": [
+    [
+      "富士康",
+      590.0
+    ],
+    [
+      "华星电子元器件",
+      575.0
+    ]
+  ],
+  "row_count": 2
+}

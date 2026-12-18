@@ -1,0 +1,17 @@
+{
+  "case_id": "role_ambiguous_006",
+  "kind": "role_ambiguous",
+  "sql_gold": "SELECT supplier.name, owner.name FROM risk_event re INNER JOIN company supplier ON re.supplier_id = supplier.id INNER JOIN company owner ON re.company_id = owner.id WHERE re.name = '电源模块批次质量波动' AND re.id NOT LIKE 'syn\\_%' AND supplier.id NOT LIKE 'syn\\_%' AND owner.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "name"
+  ],
+  "rows": [
+    [
+      "华星电子元器件",
+      "超聚变"
+    ]
+  ],
+  "row_count": 1
+}

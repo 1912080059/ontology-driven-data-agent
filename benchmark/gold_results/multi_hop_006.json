@@ -1,0 +1,19 @@
+{
+  "case_id": "multi_hop_006",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT c.name, cp.name, cp.recovery_time_hours FROM risk_event re INNER JOIN continuity_plan cp ON re.id = cp.risk_event_id INNER JOIN company c ON cp.company_id = c.id WHERE re.name = '主板供应延迟风险' AND re.id NOT LIKE 'syn\\_%' AND cp.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "name",
+    "recovery_time_hours"
+  ],
+  "rows": [
+    [
+      "超聚变",
+      "关键主板断供应急预案",
+      72
+    ]
+  ],
+  "row_count": 1
+}

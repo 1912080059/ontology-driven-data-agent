@@ -1,0 +1,21 @@
+{
+  "case_id": "aggregation_013",
+  "kind": "aggregation",
+  "sql_gold": "SELECT i.name, COUNT(p.id) FROM industry i INNER JOIN product p ON i.id = p.industry_id WHERE i.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%' GROUP BY i.name",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "COUNT(p.id)"
+  ],
+  "rows": [
+    [
+      "服务器",
+      2
+    ],
+    [
+      "存储",
+      1
+    ]
+  ],
+  "row_count": 2
+}

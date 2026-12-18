@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_002",
+  "kind": "simple",
+  "sql_gold": "SELECT sc.contract_no FROM material m INNER JOIN supplier_contract sc ON m.id = sc.material_id WHERE m.name = '服务器主板' AND m.id NOT LIKE 'syn\\_%' AND sc.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "contract_no"
+  ],
+  "rows": [
+    [
+      "SC-2026-001"
+    ]
+  ],
+  "row_count": 1
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_036",
+  "kind": "simple",
+  "sql_gold": "SELECT t.id FROM tracking_event te INNER JOIN transport_order t ON te.transport_order_id = t.id WHERE te.id = 'te001' AND te.id NOT LIKE 'syn\\_%' AND t.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id"
+  ],
+  "rows": [
+    [
+      "to001"
+    ]
+  ],
+  "row_count": 1
+}

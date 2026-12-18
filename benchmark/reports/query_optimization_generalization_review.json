@@ -1,0 +1,107 @@
+{
+  "raw_report": "query_optimization_generalization.json",
+  "reviews": [
+    {
+      "case_id": "company_list",
+      "mode": "control",
+      "business_result": "pass",
+      "note": "两组查询均取得78家；对照组最终正文仅列6家明细，优化组通过query_result提供完整78行。"
+    },
+    {
+      "case_id": "company_list",
+      "mode": "optimized",
+      "business_result": "pass",
+      "note": "两组查询均取得78家；对照组最终正文仅列6家明细，优化组通过query_result提供完整78行。"
+    },
+    {
+      "case_id": "role_ambiguous_009",
+      "mode": "optimized",
+      "business_result": "pass",
+      "note": "人工沿订单、产品和企业ID串联多次查询核对：两款产品的生产企业均为超聚变，下单客户均为中国移动。单行子集coverage为0属于跨查询匹配的局限。"
+    },
+    {
+      "case_id": "role_ambiguous_009",
+      "mode": "control",
+      "business_result": "pass",
+      "note": "人工沿订单、产品和企业ID串联多次查询核对：两款产品的生产企业均为超聚变，下单客户均为中国移动。单行子集coverage为0属于跨查询匹配的局限。"
+    },
+    {
+      "case_id": "aggregation_011",
+      "mode": "control",
+      "business_result": "pass",
+      "note": "两组销项3977002800.00、进项132138000.00与独立SQL一致。"
+    },
+    {
+      "case_id": "aggregation_011",
+      "mode": "optimized",
+      "business_result": "pass",
+      "note": "两组销项3977002800.00、进项132138000.00与独立SQL一致。"
+    },
+    {
+      "case_id": "role_ambiguous_024",
+      "mode": "optimized",
+      "business_result": "failed",
+      "note": "两组错误回答无数据；独立物料/BOM/产品/销售订单链可查得供应商富士康、客户中国移动。"
+    },
+    {
+      "case_id": "role_ambiguous_024",
+      "mode": "control",
+      "business_result": "failed",
+      "note": "两组错误回答无数据；独立物料/BOM/产品/销售订单链可查得供应商富士康、客户中国移动。"
+    },
+    {
+      "case_id": "company_orders",
+      "mode": "control",
+      "business_result": "pass",
+      "note": "两组24条订单的ID、金额、状态集合与独立SQL完全一致；优化组完整表格24行。"
+    },
+    {
+      "case_id": "filtered_followup",
+      "mode": "control",
+      "business_result": "pass",
+      "note": "两组21条订单的ID、金额、状态集合一致，均保留超聚变条件、仅已完成、金额降序。"
+    },
+    {
+      "case_id": "company_orders",
+      "mode": "optimized",
+      "business_result": "pass",
+      "note": "两组24条订单的ID、金额、状态集合与独立SQL完全一致；优化组完整表格24行。"
+    },
+    {
+      "case_id": "filtered_followup",
+      "mode": "optimized",
+      "business_result": "pass",
+      "note": "两组21条订单的ID、金额、状态集合一致，均保留超聚变条件、仅已完成、金额降序。"
+    }
+  ],
+  "deterministic_checks": [
+    {
+      "case_id": "company_orders",
+      "mode": "control",
+      "exact_order_rows_match": true,
+      "count": 24,
+      "filter_and_sort_checked": false
+    },
+    {
+      "case_id": "filtered_followup",
+      "mode": "control",
+      "exact_order_rows_match": true,
+      "count": 21,
+      "filter_and_sort_checked": true
+    },
+    {
+      "case_id": "company_orders",
+      "mode": "optimized",
+      "exact_order_rows_match": true,
+      "count": 24,
+      "filter_and_sort_checked": false
+    },
+    {
+      "case_id": "filtered_followup",
+      "mode": "optimized",
+      "exact_order_rows_match": true,
+      "count": 21,
+      "filter_and_sort_checked": true
+    }
+  ]
+}

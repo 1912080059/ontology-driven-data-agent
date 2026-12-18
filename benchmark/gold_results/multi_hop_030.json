@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_030",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT nc.document_no, ca.action_plan FROM quality_defect qd INNER JOIN nonconformance nc ON qd.id = nc.defect_id INNER JOIN corrective_action ca ON nc.id = ca.nonconformance_id WHERE qd.id = 'qd001' AND qd.id NOT LIKE 'syn\\_%' AND nc.id NOT LIKE 'syn\\_%' AND ca.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "document_no",
+    "action_plan"
+  ],
+  "rows": [
+    [
+      "NCR-2026-001",
+      "加严来料抽检并增加老化测试"
+    ]
+  ],
+  "row_count": 1
+}

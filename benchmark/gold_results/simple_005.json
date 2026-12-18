@@ -1,0 +1,17 @@
+{
+  "case_id": "simple_005",
+  "kind": "simple",
+  "sql_gold": "SELECT sh.carrier, sh.tracking_no FROM sales_order so INNER JOIN shipment sh ON so.id = sh.sales_order_id WHERE so.status = '已发货' AND so.id NOT LIKE 'syn\\_%' AND sh.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "carrier",
+    "tracking_no"
+  ],
+  "rows": [
+    [
+      "顺丰",
+      "SF1001"
+    ]
+  ],
+  "row_count": 1
+}

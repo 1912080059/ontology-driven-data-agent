@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_022",
+  "kind": "simple",
+  "sql_gold": "SELECT so.id FROM shipment sh INNER JOIN sales_order so ON sh.sales_order_id = so.id WHERE sh.id = 'sh001' AND sh.id NOT LIKE 'syn\\_%' AND so.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id"
+  ],
+  "rows": [
+    [
+      "so001"
+    ]
+  ],
+  "row_count": 1
+}

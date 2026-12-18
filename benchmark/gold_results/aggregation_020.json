@@ -1,0 +1,17 @@
+{
+  "case_id": "aggregation_020",
+  "kind": "aggregation",
+  "sql_gold": "SELECT c.name, AVG(mo.cost) FROM company c INNER JOIN maintenance_order mo ON c.id = mo.supplier_id WHERE c.id NOT LIKE 'syn\\_%' AND mo.id NOT LIKE 'syn\\_%' GROUP BY c.name",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "AVG(mo.cost)"
+  ],
+  "rows": [
+    [
+      "精工设备服务",
+      10750.0
+    ]
+  ],
+  "row_count": 1
+}

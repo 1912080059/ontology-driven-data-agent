@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_017",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT i.invoice_no, ap.outstanding_amount FROM purchase_order po INNER JOIN invoice i ON po.id = i.purchase_order_id INNER JOIN account_payable ap ON i.id = ap.invoice_id WHERE po.id = 'po001' AND po.id NOT LIKE 'syn\\_%' AND i.id NOT LIKE 'syn\\_%' AND ap.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "invoice_no",
+    "outstanding_amount"
+  ],
+  "rows": [
+    [
+      "INV-P-20260802",
+      189000.0
+    ]
+  ],
+  "row_count": 1
+}

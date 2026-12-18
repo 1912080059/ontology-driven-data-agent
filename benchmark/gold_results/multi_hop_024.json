@@ -1,0 +1,19 @@
+{
+  "case_id": "multi_hop_024",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT p.name, sf.id, cr.quantity FROM customer_requirement cr INNER JOIN product p ON cr.product_id = p.id INNER JOIN sales_forecast sf ON cr.forecast_id = sf.id WHERE cr.id = 'cr001' AND cr.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%' AND sf.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "id",
+    "quantity"
+  ],
+  "rows": [
+    [
+      "FusionServer 2288",
+      "sf001",
+      80.0
+    ]
+  ],
+  "row_count": 1
+}

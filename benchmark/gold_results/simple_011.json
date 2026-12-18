@@ -1,0 +1,17 @@
+{
+  "case_id": "simple_011",
+  "kind": "simple",
+  "sql_gold": "SELECT m.name, bi.quantity FROM bom_item bi INNER JOIN material m ON bi.material_id = m.id WHERE bi.id = 'bi001' AND bi.id NOT LIKE 'syn\\_%' AND m.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "quantity"
+  ],
+  "rows": [
+    [
+      "服务器主板",
+      1.0
+    ]
+  ],
+  "row_count": 1
+}

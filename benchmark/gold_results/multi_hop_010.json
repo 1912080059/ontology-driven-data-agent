@@ -1,0 +1,19 @@
+{
+  "case_id": "multi_hop_010",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT dt.reason_code, e.name, dt.duration_minutes FROM work_order wo INNER JOIN downtime_event dt ON wo.id = dt.work_order_id INNER JOIN equipment e ON dt.equipment_id = e.id WHERE wo.id = 'wo001' AND wo.id NOT LIKE 'syn\\_%' AND dt.id NOT LIKE 'syn\\_%' AND e.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "reason_code",
+    "name",
+    "duration_minutes"
+  ],
+  "rows": [
+    [
+      "设备故障",
+      "高速贴片机 A1",
+      360
+    ]
+  ],
+  "row_count": 1
+}

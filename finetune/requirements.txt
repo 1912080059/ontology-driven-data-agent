@@ -1,0 +1,9 @@
+# RTX 5080 (Blackwell) 注意: torch 需单独装 cu128 版
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+# trl 锁 0.12.x: 0.16+ 重构了 SFTTrainer API(max_seq_length 改名/collator 变更), 本脚本按 0.12 写
+transformers==4.46.3
+trl==0.12.2
+peft==0.13.2
+bitsandbytes==0.45.5
+datasets==3.1.0
+accelerate==1.1.1

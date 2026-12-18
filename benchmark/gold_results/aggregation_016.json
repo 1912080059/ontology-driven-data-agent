@@ -1,0 +1,21 @@
+{
+  "case_id": "aggregation_016",
+  "kind": "aggregation",
+  "sql_gold": "SELECT p.name, AVG(sf.probability) FROM product p INNER JOIN sales_forecast sf ON p.id = sf.product_id WHERE p.id NOT LIKE 'syn\\_%' AND sf.id NOT LIKE 'syn\\_%' GROUP BY p.name",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "AVG(sf.probability)"
+  ],
+  "rows": [
+    [
+      "FusionServer 2288",
+      0.82
+    ],
+    [
+      "OceanStor 5300",
+      0.7
+    ]
+  ],
+  "row_count": 2
+}

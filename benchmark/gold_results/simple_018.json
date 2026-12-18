@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_018",
+  "kind": "simple",
+  "sql_gold": "SELECT c.name FROM material_lot ml INNER JOIN company c ON ml.supplier_id = c.id WHERE ml.batch_no = 'MB-202608-01' AND ml.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "富士康"
+    ]
+  ],
+  "row_count": 1
+}

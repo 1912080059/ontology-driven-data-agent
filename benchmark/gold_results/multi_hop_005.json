@@ -1,0 +1,24 @@
+{
+  "case_id": "multi_hop_005",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT m.name, c.name, sq.unit_price FROM request_for_quotation rfq INNER JOIN material m ON rfq.material_id = m.id INNER JOIN supplier_quote sq ON rfq.id = sq.rfq_id INNER JOIN company c ON sq.supplier_id = c.id WHERE rfq.document_no = 'RFQ-2026-001' AND rfq.id NOT LIKE 'syn\\_%' AND m.id NOT LIKE 'syn\\_%' AND sq.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "name",
+    "unit_price"
+  ],
+  "rows": [
+    [
+      "服务器主板",
+      "富士康",
+      590.0
+    ],
+    [
+      "服务器主板",
+      "华星电子元器件",
+      575.0
+    ]
+  ],
+  "row_count": 2
+}

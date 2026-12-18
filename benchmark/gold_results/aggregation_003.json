@@ -1,0 +1,21 @@
+{
+  "case_id": "aggregation_003",
+  "kind": "aggregation",
+  "sql_gold": "SELECT sp.risk_level, COUNT(*) FROM supplier_performance sp WHERE sp.id NOT LIKE 'syn\\_%' GROUP BY sp.risk_level",
+  "order_sensitive": false,
+  "columns": [
+    "risk_level",
+    "COUNT(*)"
+  ],
+  "rows": [
+    [
+      "中",
+      1
+    ],
+    [
+      "高",
+      1
+    ]
+  ],
+  "row_count": 2
+}

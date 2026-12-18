@@ -1,0 +1,165 @@
+[
+  {
+    "case_id": "simple_009",
+    "kind": "simple",
+    "baseline": {
+      "case_id": "simple_009",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name"
+        ]
+      },
+      "sql": "SELECT t0.id, t0.name, t1.id, t1.name, t0.id AS `__source_t0_产品_id`, t1.id AS `__source_t1_企业_id` FROM product AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.name like '%FusionServer 2288%' LIMIT 20",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18964,
+      "prompt_tokens": 18351,
+      "completion_tokens": 613,
+      "llm_ms": 16446,
+      "tools_ms": 143,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 4736,
+          "prompt_tokens": 5291,
+          "completion_tokens": 93,
+          "total_tokens": 5384,
+          "cache_hit_tokens": 4992,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 3158,
+          "prompt_tokens": 6107,
+          "completion_tokens": 158,
+          "total_tokens": 6265,
+          "cache_hit_tokens": 4992,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 8552,
+          "prompt_tokens": 6953,
+          "completion_tokens": 362,
+          "total_tokens": 7315,
+          "cache_hit_tokens": 4992,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 10,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 133,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 16659
+    },
+    "experience": {
+      "case_id": "simple_009",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-5e662142"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name"
+        ]
+      },
+      "sql": "SELECT t0.name, t1.name, t0.company_id, t0.id AS `__source_t0_产品_id`, t1.id AS `__source_t1_企业_id` FROM product AS t0 INNER JOIN company AS t1 ON t0.company_id = t1.id AND t1.id NOT LIKE 'syn\\_%' WHERE t0.id NOT LIKE 'syn\\_%' AND t0.name = 'FusionServer 2288'",
+      "answer": "",
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18942,
+      "prompt_tokens": 18373,
+      "completion_tokens": 569,
+      "llm_ms": 11894,
+      "tools_ms": 191,
+      "llm_turns": [
+        {
+          "turn": 1,
+          "model": "qwen3.8-flash",
+          "duration_ms": 2440,
+          "prompt_tokens": 5331,
+          "completion_tokens": 65,
+          "total_tokens": 5396,
+          "cache_hit_tokens": 4992,
+          "tools_requested": [
+            "semantic_retrieval"
+          ]
+        },
+        {
+          "turn": 2,
+          "model": "qwen3.8-flash",
+          "duration_ms": 2554,
+          "prompt_tokens": 6146,
+          "completion_tokens": 134,
+          "total_tokens": 6280,
+          "cache_hit_tokens": 4992,
+          "tools_requested": [
+            "query_data"
+          ]
+        },
+        {
+          "turn": 3,
+          "model": "qwen3.8-flash",
+          "duration_ms": 6900,
+          "prompt_tokens": 6896,
+          "completion_tokens": 370,
+          "total_tokens": 7266,
+          "cache_hit_tokens": 4992,
+          "tools_requested": []
+        }
+      ],
+      "tool_steps": [
+        {
+          "turn": 1,
+          "tool": "semantic_retrieval",
+          "success": true,
+          "duration_ms": 10,
+          "error_code": ""
+        },
+        {
+          "turn": 2,
+          "tool": "query_data",
+          "success": true,
+          "duration_ms": 181,
+          "error_code": ""
+        }
+      ],
+      "total_ms": 12151
+    },
+    "delta_pass": 0
+  }
+]

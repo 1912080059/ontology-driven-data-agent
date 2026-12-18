@@ -1,0 +1,49 @@
+[
+  {
+    "case_id": "simple_001",
+    "kind": "simple",
+    "baseline": {
+      "case_id": "simple_001",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18733,
+      "total_ms": 24651
+    },
+    "experience": {
+      "case_id": "simple_001",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-f18a0b05"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19552,
+      "total_ms": 18721
+    },
+    "delta_pass": 0
+  }
+]

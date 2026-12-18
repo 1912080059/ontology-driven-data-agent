@@ -1,0 +1,27 @@
+{
+  "before": {
+    "runs": 12,
+    "passes": 6,
+    "total_tokens": 71771,
+    "llm_calls": 12,
+    "tool_calls": 0,
+    "elapsed_ms": 94128,
+    "duplicates": 0,
+    "external_attempts": 0
+  },
+  "after": {
+    "runs": 12,
+    "passes": 11,
+    "total_tokens": 140817,
+    "llm_calls": 20,
+    "tool_calls": 8,
+    "elapsed_ms": 134113,
+    "duplicates": 0,
+    "external_attempts": 0
+  },
+  "pairs": {
+    "count": 12,
+    "wins": 5,
+    "losses": 0
+  }
+}

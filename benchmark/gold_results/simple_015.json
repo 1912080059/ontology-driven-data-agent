@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_015",
+  "kind": "simple",
+  "sql_gold": "SELECT w.name FROM inventory i INNER JOIN warehouse w ON i.warehouse_id = w.id WHERE i.id = 'inv001' AND i.id NOT LIKE 'syn\\_%' AND w.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "深圳原材料中心仓"
+    ]
+  ],
+  "row_count": 1
+}

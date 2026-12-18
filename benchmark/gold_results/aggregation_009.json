@@ -1,0 +1,21 @@
+{
+  "case_id": "aggregation_009",
+  "kind": "aggregation",
+  "sql_gold": "SELECT mo.maintenance_type, COUNT(*) FROM maintenance_order mo WHERE mo.id NOT LIKE 'syn\\_%' GROUP BY mo.maintenance_type",
+  "order_sensitive": false,
+  "columns": [
+    "maintenance_type",
+    "COUNT(*)"
+  ],
+  "rows": [
+    [
+      "故障维修",
+      1
+    ],
+    [
+      "预防保养",
+      1
+    ]
+  ],
+  "row_count": 2
+}

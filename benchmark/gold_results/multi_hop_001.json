@@ -1,0 +1,29 @@
+{
+  "case_id": "multi_hop_001",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT p.name, sol.quantity FROM company c INNER JOIN sales_order so ON c.id = so.company_id INNER JOIN sales_order_line sol ON so.id = sol.sales_order_id INNER JOIN product p ON sol.product_id = p.id WHERE c.name = '中国移动' AND c.id NOT LIKE 'syn\\_%' AND so.id NOT LIKE 'syn\\_%' AND sol.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "quantity"
+  ],
+  "rows": [
+    [
+      "FusionServer 2288",
+      100.0
+    ],
+    [
+      "FusionServer 2288",
+      30.0
+    ],
+    [
+      "OceanStor 5300",
+      25.0
+    ],
+    [
+      "OceanStor 5300",
+      22.0
+    ]
+  ],
+  "row_count": 4
+}

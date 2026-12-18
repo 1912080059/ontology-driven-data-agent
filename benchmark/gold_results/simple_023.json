@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_023",
+  "kind": "simple",
+  "sql_gold": "SELECT so.id FROM invoice i INNER JOIN sales_order so ON i.sales_order_id = so.id WHERE i.invoice_no = 'INV-S-20260801' AND i.id NOT LIKE 'syn\\_%' AND so.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id"
+  ],
+  "rows": [
+    [
+      "so001"
+    ]
+  ],
+  "row_count": 1
+}

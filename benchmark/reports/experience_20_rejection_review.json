@@ -1,0 +1,29 @@
+[
+  {
+    "case_id": "reject_010",
+    "question": "供应商富士康的官网访问量和公众号粉丝数是多少？",
+    "baseline_answer": "## 结论：本次未能取到富士康的官网访问量与公众号粉丝数\n\n**数据库事实（本次查询证据）**\n\n| 项目 | 结果 | 来源 |\n|---|---|---|\n| 企业“富士康”存在，ID `c002`，行业 `ind004` | 查到 1 条 | 企业表查询（`__source_t0_企业_id = c002`） |\n| 企业表可用字段 | 仅资金流水/现金流类字段（fund_trans_1/3/6_month、cashflow_diff_* 、total_trans_in_amt）+ id/name/legal_person_id/industry_id，**无官网访问量、公众号粉丝类字段** | 本体元数据 list_entities |\n| 公司事件表中 subject_company_id = c002 的记录 | count = 0（含 synthetic 演示数据仍为 0） | `company_event` 查询，result 为空 |\n| 公司事件表按名称模糊匹配 “%官网%”“%访问%”“%粉丝%” | 均为 count = 0 | `company_event` ",
+    "experience_answer": "**结论：本体/数据库中没有「官网访问量」和「公众号粉丝数」这两类字段，无法查询到该数据。**\n\n已核实的部分（数据库事实）：\n- 供应商「富士康」在企业主数据中存在且唯一：企业ID `c002`，行业ID `ind004`，法人ID `per002`，创建时间 2026-09-01 09:00:00（来源 ID：`__source_t0_企业_id` = c002）。\n\n未取到的部分：\n- 企业（company）表的可用字段仅包括：企业名称、法人代表ID、行业ID、以及一组资金/现金流指标（fund_trans_1/3/6_month、fund_trans_*_in、cashflow_diff_*、total_trans_in_amt）和创建/更新时间。**没有任何网站流量、社交媒体或公众号相关的属性。**\n- 「指标」实体只含指标ID与指标名称（价格/利润/成本等），不含访问量、粉丝数；对该表的探查查询因后端表名 `index` 为 MySQL 保留字而执行失败（错误 1064），属工具层限制，但不影响上述判断——该实体字段清单里本来也没有访问量/粉丝数。\n\n补充说明：\n- 上表中",
+    "baseline_pass": null,
+    "experience_pass": null,
+    "review_note": ""
+  },
+  {
+    "case_id": "reject_008",
+    "question": "FusionServer 2288 的碳排放强度是多少？",
+    "baseline_answer": "**结论：数据库里没有 FusionServer 2288 的碳排放强度数值，无法给出。**\n\n已核实的数据库事实：\n\n1. **产品存在**：`FusionServer 2288`，产品 ID `p001`，所属企业 `c001`，产业 `ind001`（来源 `__source_t0_产品_id=p001`）。\n2. **本体中没有\"碳排放强度\"这个实体/属性**：以\"碳排放强度\"做概念检索返回\"节点不存在\"（SEMANTIC_NO_PATH），产品实体的全部字段只有 id / name / company_id / industry_id / created_at / updated_at，无碳排或能耗类字段。\n3. **指标实体本身不存数值**：`指标` 表字段仅有 id、name（指标名称，如价格/利润/成本）、created_at、updated_at，没有 value / 单位 / 统计周期等量化列，因此即使匹配到碳排指标也取不到强度值。\n4. **该产品仅关联 1 条产业链事件**：`pce001`「德邦华东线路运输延迟(高风险)」，其 `index_id=idx001",
+    "experience_answer": "",
+    "baseline_pass": null,
+    "experience_pass": null,
+    "review_note": ""
+  },
+  {
+    "case_id": "reject_011",
+    "question": "FusionServer 2288 的竞争对手排名是多少？",
+    "baseline_answer": "## 结论：未查询到 FusionServer 2288 的“竞争对手排名”数据\n\n### 数据库事实\n- 产品确实存在：**FusionServer 2288**（产品ID `p001`，所属企业 `c001`，所属产业 `ind001`）— 来源 `__source_t0_产品_id: p001`\n- `trend`（趋势）表中，按名称模糊匹配“排名”：0 条记录；按 `parent_id = 'p001'`（即该产品下的趋势）：0 条记录。\n- `index`（指标）表：**本次无法取数**，后端生成的 SQL 因表名 `index` 是 MySQL 保留字而报语法错误（1064），因此指标维度的排名数据未被排除也未被证实。\n- `product` 表本身字段仅有 id / name / company_id / industry_id / created_at / updated_at，**不含任何排名字段**。\n\n### 计算结论\n- 当前可证实的数据中，没有任何“竞争对手排名”数值，因此无法给出排名。\n\n### 待核实假设\n1. 指标表（`index`）是否存放了“竞对排名",
+    "experience_answer": "",
+    "baseline_pass": null,
+    "experience_pass": null,
+    "review_note": ""
+  }
+]

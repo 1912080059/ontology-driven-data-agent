@@ -1,0 +1,24 @@
+{
+  "case_id": "role_ambiguous_005",
+  "kind": "role_ambiguous",
+  "sql_gold": "SELECT mo.id, c.name, mo.maintenance_type FROM maintenance_order mo INNER JOIN company c ON mo.supplier_id = c.id WHERE mo.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id",
+    "name",
+    "maintenance_type"
+  ],
+  "rows": [
+    [
+      "mo001",
+      "精工设备服务",
+      "故障维修"
+    ],
+    [
+      "mo002",
+      "精工设备服务",
+      "预防保养"
+    ]
+  ],
+  "row_count": 2
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "case_id": "simple_009",
+    "pass": true,
+    "reason": "gold_projection_match",
+    "status": "cache_hit",
+    "cache_kind": "verified_plan",
+    "llm_calls": 0,
+    "tool_calls": 1,
+    "tokens": 0,
+    "total_ms": 143,
+    "answer": "共 1 条结果：\n1. name=FusionServer 2288，t1.name=超聚变，company_id=c001，__source_t0_产品_id=p001，__source_t1_企业_id=c001"
+  }
+]

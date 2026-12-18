@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="70" time="0.919" timestamp="2026-09-08T14:22:54.652996+08:00" hostname="DESKTOP-OK86VPJ"><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_row_order_is_ignored_without_order_by" time="0.001" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_row_order_matters_when_gold_has_order_by" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_column_order_is_ignored" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_column_count_mismatch_fails" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_float_compared_by_precision" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_null_and_empty_string_are_different" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_evidence_columns_are_stripped_before_compare" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_order_by_detection_ignores_string_literals" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_normalize_cell_keeps_types_json_safe" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_strip_evidence_columns_is_noop_without_evidence" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_eval_llm_replays_identical_requests_with_equivalent_cost" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_select_only_accepts_queries[SELECT 1]" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_select_only_accepts_queries[  select a from t  ]" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_select_only_accepts_queries[WITH x AS (SELECT 1) SELECT * FROM x]" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_select_only_accepts_queries[SELECT name FROM company WHERE name = '\u66f4\u65b0\u8bf4\u660e' ]" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_select_only_rejects_non_queries[]" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_select_only_rejects_non_queries[DELETE FROM company]" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_select_only_rejects_non_queries[SELECT 1; DROP TABLE company]" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_select_only_rejects_non_queries[UPDATE company SET name = 'x']" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_select_only_rejects_non_queries[SELECT * INTO OUTFILE '/tmp/a' FROM company]" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_select_only_rejects_non_queries[-- only a comment]" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_trailing_semicolon_is_stripped" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_valid_case_loads" time="0.004" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_duplicate_ids_are_rejected" time="0.002" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_unknown_kind_is_rejected" time="0.002" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_reject_kind_requires_blank_fields" time="0.002" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_id_prefix_must_match_kind" time="0.002" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_malformed_json_line_is_not_silently_skipped" time="0.002" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_underfilled_kinds_reports_gap" time="0.002" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_entity_scores_exact_and_f1" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_gold_table_counts_detects_self_join" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_role_diagnosis_flags_collapsed_enterprise" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_classify_error_orders_by_earliest_layer" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_classify_error_reject_kind" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_aggregate_reports_both_scopes_and_reject_metrics" time="0.000" /><testcase classname="tests.unit.benchmark.test_eval_harness" name="test_cost_summary_flags_high_turn_cases" time="0.000" /><testcase classname="tests.unit.agent.test_confirmation" name="test_valid_confirmation_executes_once_and_invalidates_caches" time="0.001" /><testcase classname="tests.unit.agent.test_confirmation" name="test_invalid_confirmation_rejects_without_executing" time="0.000" /><testcase classname="tests.unit.agent.test_confirmation" name="test_expired_confirmation_cancels_without_executing" time="0.000" /><testcase classname="tests.unit.agent.test_confirmation" name="test_failed_write_does_not_invalidate_caches" time="0.000" /><testcase classname="tests.unit.agent.test_result_handles" name="test_cache_entry_is_removed_after_ttl" time="0.000" /><testcase classname="tests.unit.agent.test_result_handles" name="test_query_data_path_handle_expands_without_mutating_input" time="0.000" /><testcase classname="tests.unit.agent.test_result_handles" name="test_missing_path_handle_returns_actionable_error" time="0.000" /><testcase classname="tests.unit.agent.test_result_handles" name="test_sql_result_keeps_full_rows_in_cache_and_returns_preview" time="0.000" /><testcase classname="tests.unit.agent.test_result_handles" name="test_semantic_paths_build_stable_duplicate_node_references" time="0.000" /><testcase classname="tests.unit.agent.test_result_handles" name="test_inspect_paths_covers_full_filter_and_missing_branches[params0-True-valid_paths]" time="0.000" /><testcase classname="tests.unit.agent.test_result_handles" name="test_inspect_paths_covers_full_filter_and_missing_branches[params1-True-nodes]" time="0.000" /><testcase classname="tests.unit.agent.test_result_handles" name="test_inspect_paths_covers_full_filter_and_missing_branches[params2-False-error]" time="0.000" /><testcase classname="tests.unit.agent.test_result_handles" name="test_inspect_paths_covers_full_filter_and_missing_branches[params3-False-error_code]" time="0.000" /><testcase classname="tests.unit.agent.test_tool_calls" name="test_handle_error_short_circuits_without_executing" time="0.000" /><testcase classname="tests.unit.agent.test_tool_calls" name="test_duplicate_read_reuses_existing_result_without_executing" time="0.000" /><testcase classname="tests.unit.agent.test_tool_calls" name="test_successful_read_is_cached_for_deduplication" time="0.000" /><testcase classname="tests.unit.agent.test_tool_calls" name="test_semantic_no_path_is_failed_cached_and_emitted_without_success" time="0.000" /><testcase classname="tests.unit.agent.test_tool_calls" name="test_semantic_no_path_skips_reflection_and_failure_counter" time="0.000" /><testcase classname="tests.unit.agent.test_tool_calls" name="test_successful_write_is_never_added_to_deduplication_cache" time="0.000" /><testcase classname="tests.unit.agent.test_tool_calls" name="test_query_data_registers_full_result_and_emits_deferred_end" time="0.000" /><testcase classname="tests.unit.agent.test_tool_calls" name="test_query_data_failure_invalidates_upstream_dedup" time="0.000" /><testcase classname="tests.unit.agent.test_tool_calls" name="test_repeated_identical_failures_inject_stop_retry_hint" time="0.000" /><testcase classname="tests.unit.storage.test_semantic_cache" name="test_read_entry_hits_and_reports_direct_threshold" time="0.000" /><testcase classname="tests.unit.storage.test_semantic_cache" name="test_write_entries_are_not_cached_and_cross_intent_hit_is_blocked" time="0.000" /><testcase classname="tests.unit.storage.test_semantic_cache" name="test_threshold_and_signatures_prevent_false_hits" time="0.000" /><testcase classname="tests.unit.storage.test_semantic_cache" name="test_expired_entries_are_pruned" time="0.000" /><testcase classname="tests.unit.storage.test_semantic_cache" name="test_capacity_evicts_oldest_and_clear_session_invalidates_all" time="0.000" /><testcase classname="tests.integration.test_api_basics" name="test_api_key_guard_allows_health_and_rejects_protected_route" time="0.006" /><testcase classname="tests.integration.test_api_basics" name="test_health_reports_in_memory_cache_totals" time="0.003" /><testcase classname="tests.integration.test_api_basics" name="test_visible_session_messages_filters_internal_content" time="0.000" /><testcase classname="tests.integration.test_api_basics" name="test_get_session_projects_memory_messages" time="0.003"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000022D7A8782D0&gt;
+
+    def test_get_session_projects_memory_messages(client: TestClient) -&gt; None:
+        agent = FakeAgent()
+        agent.messages.extend(
+            [
+                {"role": "user", "content": "查询企业"},
+                {"role": "assistant", "content": "企业信息"},
+            ]
+        )
+        api._sessions["session-1"] = agent
+        api._session_meta["session-1"] = {
+            "title": "企业查询",
+            "created_at": "2026-08-19T10:00:00",
+        }
+    
+        response = client.get(
+            "/api/session/session-1", headers={"X-API-Key": "test-key"}
+        )
+    
+&gt;       assert response.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+..\bentiagent-副本\tests\integration\test_api_basics.py:196: AssertionError</failure></testcase><testcase classname="tests.integration.test_api_basics" name="test_chat_sse_emits_ordered_ids_and_single_done" time="0.003"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000022D7A87C510&gt;
+isolate_api_state = &lt;test_api_basics.FakeSessionStore object at 0x0000022D7A1EBE10&gt;
+
+    def test_chat_sse_emits_ordered_ids_and_single_done(
+        client: TestClient, isolate_api_state: FakeSessionStore
+    ) -&gt; None:
+        with client.stream(
+            "POST",
+            "/api/chat",
+            headers={"X-API-Key": "test-key"},
+            json={"message": "查询企业", "session_id": "session-fixed"},
+        ) as response:
+&gt;           assert response.status_code == 200
+E           assert 401 == 200
+E            +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+..\bentiagent-副本\tests\integration\test_api_basics.py:217: AssertionError</failure></testcase><testcase classname="tests.integration.test_api_basics" name="test_chat_reuses_agent_and_forwards_confirmation_token" time="0.004"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000022D7A87D220&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000022D7A7DF950&gt;
+
+    def test_chat_reuses_agent_and_forwards_confirmation_token(
+        client: TestClient, monkeypatch
+    ) -&gt; None:
+        class ConfirmingAgent(FakeAgent):
+            def __init__(self) -&gt; None:
+                super().__init__()
+                self.calls: list[tuple[str, str]] = []
+    
+            def run(
+                self,
+                message: str,
+                event_callback,
+                request_id: str,
+                session_id: str,
+                confirm_token: str,
+            ) -&gt; str:
+                self.calls.append((message, confirm_token))
+                if not confirm_token:
+                    self.last_run_status = "pending_confirmation"
+                    event_callback({
+                        "type": "pending_confirmation",
+                        "confirm_token": "confirm-fixed",
+                        "plan": "修改企业",
+                        "tool": "execute_action",
+                    })
+                    return "等待确认"
+                self.last_run_status = "ok"
+                return "写入完成"
+    
+        monkeypatch.setattr(api, "AgentLoop", ConfirmingAgent)
+    
+        first = client.post(
+            "/api/chat",
+            headers={"X-API-Key": "test-key"},
+            json={"message": "修改企业", "session_id": "confirm-session"},
+        )
+        second = client.post(
+            "/api/chat",
+            headers={"X-API-Key": "test-key"},
+            json={
+                "message": "确认执行",
+                "session_id": "confirm-session",
+                "confirm_token": "confirm-fixed",
+            },
+        )
+    
+&gt;       assert first.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+..\bentiagent-副本\tests\integration\test_api_basics.py:279: AssertionError</failure></testcase><testcase classname="tests.integration.test_api_basics" name="test_same_session_requests_are_queued_without_overlapping_execution" time="0.003" /></testsuite></testsuites>

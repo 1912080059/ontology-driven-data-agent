@@ -1,0 +1,21 @@
+{
+  "case_id": "aggregation_024",
+  "kind": "aggregation",
+  "sql_gold": "SELECT re.severity, SUM(re.impact_amount) FROM risk_event re WHERE re.id NOT LIKE 'syn\\_%' GROUP BY re.severity",
+  "order_sensitive": false,
+  "columns": [
+    "severity",
+    "SUM(re.impact_amount)"
+  ],
+  "rows": [
+    [
+      "高",
+      850000.0
+    ],
+    [
+      "中",
+      220000.0
+    ]
+  ],
+  "row_count": 2
+}

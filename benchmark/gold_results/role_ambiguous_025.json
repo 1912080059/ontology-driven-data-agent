@@ -1,0 +1,17 @@
+{
+  "case_id": "role_ambiguous_025",
+  "kind": "role_ambiguous",
+  "sql_gold": "SELECT supplier.name, customer.name FROM invoice purchase_invoice INNER JOIN company supplier ON purchase_invoice.company_id = supplier.id INNER JOIN invoice sales_invoice ON sales_invoice.invoice_type = '销项' INNER JOIN company customer ON sales_invoice.company_id = customer.id WHERE purchase_invoice.invoice_no = 'INV-P-20260802' AND sales_invoice.invoice_no = 'INV-S-20260801' AND purchase_invoice.id NOT LIKE 'syn\\_%' AND supplier.id NOT LIKE 'syn\\_%' AND sales_invoice.id NOT LIKE 'syn\\_%' AND customer.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "name"
+  ],
+  "rows": [
+    [
+      "富士康",
+      "中国移动"
+    ]
+  ],
+  "row_count": 1
+}

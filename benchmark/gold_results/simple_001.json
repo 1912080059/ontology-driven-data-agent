@@ -1,0 +1,21 @@
+{
+  "case_id": "simple_001",
+  "kind": "simple",
+  "sql_gold": "SELECT p.name FROM company c INNER JOIN product p ON c.id = p.company_id WHERE c.name = '超聚变' AND c.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "FusionServer 2288"
+    ],
+    [
+      "OceanStor 5300"
+    ],
+    [
+      "FusionPoD 液冷机柜"
+    ]
+  ],
+  "row_count": 3
+}

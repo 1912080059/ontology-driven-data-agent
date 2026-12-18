@@ -1,0 +1,17 @@
+{
+  "case_id": "role_ambiguous_015",
+  "kind": "role_ambiguous",
+  "sql_gold": "SELECT supplier.name, producer.name FROM supplier_contract sc INNER JOIN company supplier ON sc.supplier_id = supplier.id INNER JOIN material m ON sc.material_id = m.id INNER JOIN bom_item bi ON m.id = bi.material_id INNER JOIN bill_of_material bom ON bi.bom_id = bom.id INNER JOIN product p ON bom.product_id = p.id INNER JOIN company producer ON p.company_id = producer.id WHERE sc.contract_no = 'SC-2026-002' AND sc.id NOT LIKE 'syn\\_%' AND supplier.id NOT LIKE 'syn\\_%' AND m.id NOT LIKE 'syn\\_%' AND bi.id NOT LIKE 'syn\\_%' AND bom.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%' AND producer.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "name"
+  ],
+  "rows": [
+    [
+      "华星电子元器件",
+      "超聚变"
+    ]
+  ],
+  "row_count": 1
+}

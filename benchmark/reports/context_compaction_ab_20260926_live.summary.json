@@ -1,0 +1,54 @@
+{
+  "live_business": {
+    "old": {
+      "n": 9,
+      "passed": 3,
+      "compacted_runs": 1,
+      "total_tokens": 261690,
+      "mean_tokens": 29076.7,
+      "mean_ms": 31872.6,
+      "median_ms": 26425,
+      "llm_calls": 32,
+      "duplicate_calls": 0,
+      "cache_hit_tokens": 166912
+    },
+    "new": {
+      "n": 9,
+      "passed": 3,
+      "compacted_runs": 0,
+      "total_tokens": 309759,
+      "mean_tokens": 34417.7,
+      "mean_ms": 30305.9,
+      "median_ms": 27461,
+      "llm_calls": 37,
+      "duplicate_calls": 0,
+      "cache_hit_tokens": 189440
+    }
+  },
+  "synthetic_live_continuation": {
+    "old": {
+      "n": 3,
+      "passed": 1,
+      "compacted_runs": 3,
+      "total_tokens": 399847,
+      "mean_tokens": 133282.3,
+      "mean_ms": 59107.7,
+      "median_ms": 36246,
+      "llm_calls": 10,
+      "duplicate_calls": 9,
+      "cache_hit_tokens": 94208
+    },
+    "new": {
+      "n": 3,
+      "passed": 3,
+      "compacted_runs": 0,
+      "total_tokens": 211797,
+      "mean_tokens": 70599,
+      "mean_ms": 5635.3,
+      "median_ms": 6442,
+      "llm_calls": 3,
+      "duplicate_calls": 0,
+      "cache_hit_tokens": 69888
+    }
+  }
+}

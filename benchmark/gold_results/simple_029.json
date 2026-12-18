@@ -1,0 +1,17 @@
+{
+  "case_id": "simple_029",
+  "kind": "simple",
+  "sql_gold": "SELECT po.id, r.quantity FROM receipt r INNER JOIN purchase_order po ON r.purchase_order_id = po.id WHERE r.id = 'rc001' AND r.id NOT LIKE 'syn\\_%' AND po.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id",
+    "quantity"
+  ],
+  "rows": [
+    [
+      "po001",
+      500.0
+    ]
+  ],
+  "row_count": 1
+}

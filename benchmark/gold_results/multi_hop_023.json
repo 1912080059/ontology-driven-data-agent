@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_023",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT sf.id, dp.net_demand FROM product p INNER JOIN demand_plan dp ON p.id = dp.product_id INNER JOIN sales_forecast sf ON dp.forecast_id = sf.id WHERE p.name = 'FusionServer 2288' AND p.id NOT LIKE 'syn\\_%' AND dp.id NOT LIKE 'syn\\_%' AND sf.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id",
+    "net_demand"
+  ],
+  "rows": [
+    [
+      "sf001",
+      120.0
+    ]
+  ],
+  "row_count": 1
+}

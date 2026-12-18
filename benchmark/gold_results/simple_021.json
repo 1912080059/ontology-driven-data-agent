@@ -1,0 +1,17 @@
+{
+  "case_id": "simple_021",
+  "kind": "simple",
+  "sql_gold": "SELECT p.name, sol.quantity FROM sales_order_line sol INNER JOIN product p ON sol.product_id = p.id WHERE sol.id = 'sol001' AND sol.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "quantity"
+  ],
+  "rows": [
+    [
+      "FusionServer 2288",
+      100.0
+    ]
+  ],
+  "row_count": 1
+}

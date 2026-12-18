@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_021",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT it.transaction_type, it.quantity FROM material m INNER JOIN inventory i ON m.id = i.material_id INNER JOIN inventory_transaction it ON i.id = it.inventory_id WHERE m.name = '服务器主板' AND m.id NOT LIKE 'syn\\_%' AND i.id NOT LIKE 'syn\\_%' AND it.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "transaction_type",
+    "quantity"
+  ],
+  "rows": [
+    [
+      "采购收货",
+      500.0
+    ]
+  ],
+  "row_count": 1
+}

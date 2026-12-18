@@ -1,0 +1,21 @@
+{
+  "case_id": "aggregation_006",
+  "kind": "aggregation",
+  "sql_gold": "SELECT w.name, SUM(i.quantity) FROM warehouse w INNER JOIN inventory i ON w.id = i.warehouse_id WHERE w.id NOT LIKE 'syn\\_%' AND i.id NOT LIKE 'syn\\_%' GROUP BY w.name",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "SUM(i.quantity)"
+  ],
+  "rows": [
+    [
+      "深圳原材料中心仓",
+      500.0
+    ],
+    [
+      "东莞成品仓",
+      30.0
+    ]
+  ],
+  "row_count": 2
+}

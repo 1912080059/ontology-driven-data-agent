@@ -1,0 +1,229 @@
+{
+  "track": "agent_behavior",
+  "context": {
+    "generated_at": "2026-09-23T14:02:00",
+    "track": "agent_behavior",
+    "cases_file": "D:\\FUProjects\\秋招\\9999\\benchmark\\cases.jsonl",
+    "case_count": 1,
+    "case_counts_by_kind": {
+      "simple": 1
+    },
+    "case_counts_by_set": {
+      "capability": 1,
+      "regression": 0,
+      "production_challenge": 0
+    },
+    "underfilled_kinds": {
+      "simple": {
+        "actual": 1,
+        "target": 40
+      },
+      "multi_hop": {
+        "actual": 0,
+        "target": 35
+      },
+      "role_ambiguous": {
+        "actual": 0,
+        "target": 35
+      },
+      "aggregation": {
+        "actual": 0,
+        "target": 25
+      },
+      "reject": {
+        "actual": 0,
+        "target": 15
+      }
+    },
+    "excluded_cases": {},
+    "data_fingerprint": {
+      "match": false,
+      "drift": true,
+      "reason": "checksum_mismatch",
+      "recorded_checksum": "3d1339d22a7b528fef4c8feabf687182aedde2b188c6ec84064e7cd219207bfb",
+      "actual_checksum": "81abf080c08ebe622ab9fc9543fc29f5c629deeff4541576eab0bca0c86e5a47",
+      "changed_tables": [
+        {
+          "table": "company",
+          "recorded_rows": 6,
+          "actual_rows": 6
+        },
+        {
+          "table": "industry",
+          "recorded_rows": 2,
+          "actual_rows": 6
+        },
+        {
+          "table": "person",
+          "recorded_rows": 1,
+          "actual_rows": 6
+        }
+      ]
+    },
+    "llm": {
+      "model": "qwen3.8-flash",
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "provider": "openai",
+      "api_mode": "responses",
+      "deterministic_replay": true
+    },
+    "pipelines": [
+      "system"
+    ],
+    "l4_mode": "agent",
+    "trials": 1,
+    "llm_error_rate_threshold": 0.2,
+    "invalid_pipelines": {
+      "system": {
+        "count": 1,
+        "total": 1,
+        "rate": 1.0
+      }
+    },
+    "reliability": {
+      "k": 3,
+      "resamples": 2000,
+      "seed": 20260901,
+      "primary_trial": 1,
+      "note": "分层指标表固定取第 1 个 trial，与历史单次报告同口径；跨 trial 可靠性见「独立采样可靠性」一节，二者不可互相替代。"
+    }
+  },
+  "metrics": {
+    "system": {
+      "__all__": {
+        "count": 1,
+        "L1_cascade": {
+          "total": 1,
+          "passed": 0,
+          "accuracy": 0.0
+        },
+        "L2_cascade": {
+          "total": 1,
+          "passed": 0,
+          "accuracy": 0.0
+        },
+        "L2_isolated": {
+          "total": 1,
+          "passed": 1,
+          "accuracy": 1.0
+        },
+        "L3_cascade": {
+          "total": 1,
+          "passed": 0,
+          "accuracy": 0.0
+        },
+        "L3_isolated": {
+          "total": 1,
+          "passed": 1,
+          "accuracy": 1.0
+        },
+        "L4_cascade": {
+          "total": 1,
+          "passed": 0,
+          "accuracy": 0.0
+        },
+        "L1_f1": 0.0,
+        "L2_non_empty_path_rate": 0.0,
+        "L2_role_accuracy": 0.0,
+        "false_refusal_rate": 1.0
+      },
+      "simple": {
+        "count": 1,
+        "L1_cascade": {
+          "total": 1,
+          "passed": 0,
+          "accuracy": 0.0
+        },
+        "L2_cascade": {
+          "total": 1,
+          "passed": 0,
+          "accuracy": 0.0
+        },
+        "L2_isolated": {
+          "total": 1,
+          "passed": 1,
+          "accuracy": 1.0
+        },
+        "L3_cascade": {
+          "total": 1,
+          "passed": 0,
+          "accuracy": 0.0
+        },
+        "L3_isolated": {
+          "total": 1,
+          "passed": 1,
+          "accuracy": 1.0
+        },
+        "L4_cascade": {
+          "total": 1,
+          "passed": 0,
+          "accuracy": 0.0
+        },
+        "L1_f1": 0.0,
+        "L2_non_empty_path_rate": 0.0,
+        "L2_role_accuracy": 0.0,
+        "false_refusal_rate": 1.0
+      },
+      "set:capability": {
+        "count": 1,
+        "L1_cascade": {
+          "total": 1,
+          "passed": 0,
+          "accuracy": 0.0
+        },
+        "L2_cascade": {
+          "total": 1,
+          "passed": 0,
+          "accuracy": 0.0
+        },
+        "L2_isolated": {
+          "total": 1,
+          "passed": 1,
+          "accuracy": 1.0
+        },
+        "L3_cascade": {
+          "total": 1,
+          "passed": 0,
+          "accuracy": 0.0
+        },
+        "L3_isolated": {
+          "total": 1,
+          "passed": 1,
+          "accuracy": 1.0
+        },
+        "L4_cascade": {
+          "total": 1,
+          "passed": 0,
+          "accuracy": 0.0
+        },
+        "L1_f1": 0.0,
+        "L2_non_empty_path_rate": 0.0,
+        "L2_role_accuracy": 0.0,
+        "false_refusal_rate": 1.0
+      },
+      "errors": {
+        "total_failures": 1,
+        "by_type": {
+          "false_refusal": {
+            "count": 1,
+            "ratio": 1.0
+          }
+        }
+      },
+      "cost": {
+        "avg_turns": 2,
+        "avg_effective_tokens_per_query": 12236,
+        "avg_total_tokens_per_query": 12236,
+        "p95_latency_ms": 41370,
+        "high_turn_threshold": 8,
+        "high_turn_cases": []
+      },
+      "llm_errors": {
+        "count": 1,
+        "total": 1,
+        "rate": 1.0
+      }
+    }
+  }
+}

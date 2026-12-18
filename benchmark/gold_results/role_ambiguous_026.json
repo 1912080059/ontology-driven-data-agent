@@ -1,0 +1,17 @@
+{
+  "case_id": "role_ambiguous_026",
+  "kind": "role_ambiguous",
+  "sql_gold": "SELECT service_company.name, producer.name FROM maintenance_order mo INNER JOIN company service_company ON mo.supplier_id = service_company.id INNER JOIN equipment e ON mo.equipment_id = e.id INNER JOIN production_report pr ON e.id = pr.equipment_id INNER JOIN work_order wo ON pr.work_order_id = wo.id INNER JOIN product p ON wo.product_id = p.id INNER JOIN company producer ON p.company_id = producer.id WHERE e.name = '高速贴片机 A1' AND mo.id NOT LIKE 'syn\\_%' AND service_company.id NOT LIKE 'syn\\_%' AND e.id NOT LIKE 'syn\\_%' AND pr.id NOT LIKE 'syn\\_%' AND wo.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%' AND producer.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "name"
+  ],
+  "rows": [
+    [
+      "精工设备服务",
+      "超聚变"
+    ]
+  ],
+  "row_count": 1
+}

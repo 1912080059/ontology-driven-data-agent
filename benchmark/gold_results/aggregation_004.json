@@ -1,0 +1,15 @@
+{
+  "case_id": "aggregation_004",
+  "kind": "aggregation",
+  "sql_gold": "SELECT AVG(e.oee) FROM equipment e WHERE e.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "AVG(e.oee)"
+  ],
+  "rows": [
+    [
+      82.35
+    ]
+  ],
+  "row_count": 1
+}

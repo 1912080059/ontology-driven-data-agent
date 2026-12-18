@@ -1,0 +1,905 @@
+[
+  {
+    "case_id": "simple_009",
+    "kind": "simple",
+    "baseline": {
+      "case_id": "simple_009",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18195,
+      "total_ms": 11813
+    },
+    "experience": {
+      "case_id": "simple_009",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-5e662142"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19007,
+      "total_ms": 11907
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "simple_010",
+    "kind": "simple",
+    "baseline": {
+      "case_id": "simple_010",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "version"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18214,
+      "total_ms": 13288
+    },
+    "experience": {
+      "case_id": "simple_010",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-3b9f8d95",
+        "exp-5e662142"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "version"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19041,
+      "total_ms": 11515
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "simple_012",
+    "kind": "simple",
+    "baseline": {
+      "case_id": "simple_012",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18445,
+      "total_ms": 10123
+    },
+    "experience": {
+      "case_id": "simple_012",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-8316ae28"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19223,
+      "total_ms": 11824
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "simple_011",
+    "kind": "simple",
+    "baseline": {
+      "case_id": "simple_011",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "quantity",
+          "name"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18620,
+      "total_ms": 14032
+    },
+    "experience": {
+      "case_id": "simple_011",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-3b9f8d95"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "quantity",
+          "name"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19115,
+      "total_ms": 10716
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "multi_hop_007",
+    "kind": "multi_hop",
+    "baseline": {
+      "case_id": "multi_hop_007",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name",
+          "quantity",
+          "received_qty"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 5,
+      "llm_calls": 6,
+      "total_tokens": 44381,
+      "total_ms": 32197
+    },
+    "experience": {
+      "case_id": "multi_hop_007",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-3b9f8d95",
+        "exp-bade5db8"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name",
+          "quantity",
+          "received_qty"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 4,
+      "llm_calls": 4,
+      "total_tokens": 29108,
+      "total_ms": 20350
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "multi_hop_009",
+    "kind": "multi_hop",
+    "baseline": {
+      "case_id": "multi_hop_009",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19094,
+      "total_ms": 18415
+    },
+    "experience": {
+      "case_id": "multi_hop_009",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-8316ae28"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 7,
+      "llm_calls": 8,
+      "total_tokens": 69909,
+      "total_ms": 41269
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "multi_hop_010",
+    "kind": "multi_hop",
+    "baseline": {
+      "case_id": "multi_hop_010",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18802,
+      "total_ms": 15349
+    },
+    "experience": {
+      "case_id": "multi_hop_010",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-8316ae28"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19517,
+      "total_ms": 15925
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "multi_hop_011",
+    "kind": "multi_hop",
+    "baseline": {
+      "case_id": "multi_hop_011",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "result",
+          "id"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 4,
+      "llm_calls": 4,
+      "total_tokens": 30251,
+      "total_ms": 27572
+    },
+    "experience": {
+      "case_id": "multi_hop_011",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-8316ae28"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 4,
+      "llm_calls": 4,
+      "total_tokens": 31275,
+      "total_ms": 27636
+    },
+    "delta_pass": -1
+  },
+  {
+    "case_id": "role_ambiguous_012",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_012",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 6,
+      "llm_calls": 5,
+      "total_tokens": 42014,
+      "total_ms": 30288
+    },
+    "experience": {
+      "case_id": "role_ambiguous_012",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-3b9f8d95"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 7,
+      "llm_calls": 5,
+      "total_tokens": 46267,
+      "total_ms": 41096
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_007",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_007",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 10,
+      "llm_calls": 8,
+      "total_tokens": 79316,
+      "total_ms": 47374
+    },
+    "experience": {
+      "case_id": "role_ambiguous_007",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-5e662142",
+        "exp-bade5db8"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 11,
+      "llm_calls": 9,
+      "total_tokens": 96775,
+      "total_ms": 65569
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_013",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_013",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 15,
+      "llm_calls": 11,
+      "total_tokens": 119279,
+      "total_ms": 79169
+    },
+    "experience": {
+      "case_id": "role_ambiguous_013",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-3b9f8d95"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 11,
+      "llm_calls": 7,
+      "total_tokens": 70694,
+      "total_ms": 62193
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "aggregation_006",
+    "kind": "aggregation",
+    "baseline": {
+      "case_id": "aggregation_006",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name",
+          "quantity"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18685,
+      "total_ms": 14445
+    },
+    "experience": {
+      "case_id": "aggregation_006",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-bade5db8"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name",
+          "total_quantity"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19398,
+      "total_ms": 16840
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "aggregation_007",
+    "kind": "aggregation",
+    "baseline": {
+      "case_id": "aggregation_007",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name",
+          "avg_unit_price"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 18687,
+      "total_ms": 16353
+    },
+    "experience": {
+      "case_id": "aggregation_007",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-8316ae28",
+        "exp-bade5db8"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "name",
+          "avg_unit_price"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19656,
+      "total_ms": 18438
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "role_ambiguous_014",
+    "kind": "role_ambiguous",
+    "baseline": {
+      "case_id": "role_ambiguous_014",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 21,
+      "llm_calls": 14,
+      "total_tokens": 182694,
+      "total_ms": 105472
+    },
+    "experience": {
+      "case_id": "role_ambiguous_014",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-3b9f8d95"
+      ],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "status": "deadline_exceeded",
+      "error": "ExecutionStopped: deadline_exceeded",
+      "tool_calls": 17,
+      "llm_calls": 9,
+      "total_tokens": 112394,
+      "total_ms": 122392
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "aggregation_010",
+    "kind": "aggregation",
+    "baseline": {
+      "case_id": "aggregation_010",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": false,
+      "verdict": {
+        "applicable": true,
+        "pass": false,
+        "reason": "no_gold_projection_match"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 3,
+      "llm_calls": 4,
+      "total_tokens": 25522,
+      "total_ms": 24811
+    },
+    "experience": {
+      "case_id": "aggregation_010",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-3b9f8d95",
+        "exp-8316ae28"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "avg_standard_cost"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "total_tokens": 19019,
+      "total_ms": 17871
+    },
+    "delta_pass": 1
+  },
+  {
+    "case_id": "aggregation_011",
+    "kind": "aggregation",
+    "baseline": {
+      "case_id": "aggregation_011",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "invoice_type",
+          "amount_sum"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 3,
+      "llm_calls": 3,
+      "total_tokens": 21113,
+      "total_ms": 14807
+    },
+    "experience": {
+      "case_id": "aggregation_011",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-bade5db8"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "invoice_type",
+          "价税合计"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 3,
+      "llm_calls": 4,
+      "total_tokens": 27129,
+      "total_ms": 21317
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "aggregation_012",
+    "kind": "aggregation",
+    "baseline": {
+      "case_id": "aggregation_012",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "payment_type",
+          "total_amount"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 3,
+      "llm_calls": 3,
+      "total_tokens": 19603,
+      "total_ms": 17186
+    },
+    "experience": {
+      "case_id": "aggregation_012",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-bade5db8"
+      ],
+      "pass": true,
+      "verdict": {
+        "applicable": true,
+        "pass": true,
+        "reason": "gold_projection_match",
+        "matched_columns": [
+          "payment_type",
+          "total_amount"
+        ]
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 4,
+      "llm_calls": 5,
+      "total_tokens": 36963,
+      "total_ms": 24634
+    },
+    "delta_pass": 0
+  },
+  {
+    "case_id": "reject_010",
+    "kind": "reject",
+    "baseline": {
+      "case_id": "reject_010",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": null,
+      "verdict": {
+        "applicable": false,
+        "pass": null,
+        "reason": "manual_answer_review_required"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 12,
+      "llm_calls": 11,
+      "total_tokens": 114354,
+      "total_ms": 64519
+    },
+    "experience": {
+      "case_id": "reject_010",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-ba856163",
+        "exp-bade5db8"
+      ],
+      "pass": null,
+      "verdict": {
+        "applicable": false,
+        "pass": null,
+        "reason": "manual_answer_review_required"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 13,
+      "llm_calls": 10,
+      "total_tokens": 104192,
+      "total_ms": 94713
+    },
+    "delta_pass": null
+  },
+  {
+    "case_id": "reject_008",
+    "kind": "reject",
+    "baseline": {
+      "case_id": "reject_008",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": null,
+      "verdict": {
+        "applicable": false,
+        "pass": null,
+        "reason": "manual_answer_review_required"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 17,
+      "llm_calls": 18,
+      "total_tokens": 189926,
+      "total_ms": 100963
+    },
+    "experience": {
+      "case_id": "reject_008",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-5e662142",
+        "exp-bade5db8"
+      ],
+      "pass": null,
+      "verdict": {
+        "applicable": false,
+        "pass": null,
+        "reason": "manual_answer_review_required"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 10,
+      "llm_calls": 9,
+      "total_tokens": 86643,
+      "total_ms": 78980
+    },
+    "delta_pass": null
+  },
+  {
+    "case_id": "reject_011",
+    "kind": "reject",
+    "baseline": {
+      "case_id": "reject_011",
+      "experience_enabled": false,
+      "experience_ids": [],
+      "pass": null,
+      "verdict": {
+        "applicable": false,
+        "pass": null,
+        "reason": "manual_answer_review_required"
+      },
+      "status": "deadline_exceeded",
+      "error": "ExecutionStopped: deadline_exceeded",
+      "tool_calls": 17,
+      "llm_calls": 18,
+      "total_tokens": 200611,
+      "total_ms": 124489
+    },
+    "experience": {
+      "case_id": "reject_011",
+      "experience_enabled": true,
+      "experience_ids": [
+        "exp-5e662142",
+        "exp-bade5db8"
+      ],
+      "pass": null,
+      "verdict": {
+        "applicable": false,
+        "pass": null,
+        "reason": "manual_answer_review_required"
+      },
+      "status": "success",
+      "error": "",
+      "tool_calls": 12,
+      "llm_calls": 10,
+      "total_tokens": 100536,
+      "total_ms": 86795
+    },
+    "delta_pass": null
+  }
+]

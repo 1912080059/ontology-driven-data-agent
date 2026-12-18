@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_014",
+  "kind": "simple",
+  "sql_gold": "SELECT c.name FROM warehouse w INNER JOIN company c ON w.company_id = c.id WHERE w.name = '深圳原材料中心仓' AND w.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "超聚变"
+    ]
+  ],
+  "row_count": 1
+}

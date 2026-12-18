@@ -1,0 +1,17 @@
+{
+  "case_id": "aggregation_023",
+  "kind": "aggregation",
+  "sql_gold": "SELECT c.name, AVG(ca.score) FROM company c INNER JOIN compliance_assessment ca ON c.id = ca.company_id WHERE c.id NOT LIKE 'syn\\_%' AND ca.id NOT LIKE 'syn\\_%' GROUP BY c.name",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "AVG(ca.score)"
+  ],
+  "rows": [
+    [
+      "超聚变",
+      86.5
+    ]
+  ],
+  "row_count": 1
+}

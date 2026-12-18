@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_029",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT nc.document_no, qd.defect_code FROM material_lot ml INNER JOIN nonconformance nc ON ml.id = nc.lot_id INNER JOIN quality_defect qd ON nc.defect_id = qd.id WHERE ml.id = 'lot002' AND ml.id NOT LIKE 'syn\\_%' AND nc.id NOT LIKE 'syn\\_%' AND qd.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "document_no",
+    "defect_code"
+  ],
+  "rows": [
+    [
+      "NCR-2026-001",
+      "PERF-001"
+    ]
+  ],
+  "row_count": 1
+}

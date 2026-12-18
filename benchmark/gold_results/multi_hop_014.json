@@ -1,0 +1,19 @@
+{
+  "case_id": "multi_hop_014",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT so.id, so.service_type, p.name FROM customer_complaint cc INNER JOIN service_order so ON cc.id = so.complaint_id INNER JOIN product p ON so.product_id = p.id WHERE cc.complaint_no = 'CMP-2026-001' AND cc.id NOT LIKE 'syn\\_%' AND so.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id",
+    "service_type",
+    "name"
+  ],
+  "rows": [
+    [
+      "srv001",
+      "现场维修",
+      "FusionServer 2288"
+    ]
+  ],
+  "row_count": 1
+}

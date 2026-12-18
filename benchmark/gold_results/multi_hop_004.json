@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_004",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT p.name, ro.reason FROM customer_complaint cc INNER JOIN return_order ro ON cc.return_order_id = ro.id INNER JOIN product p ON ro.product_id = p.id WHERE cc.id NOT LIKE 'syn\\_%' AND ro.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "reason"
+  ],
+  "rows": [
+    [
+      "FusionServer 2288",
+      "性能异常"
+    ]
+  ],
+  "row_count": 1
+}

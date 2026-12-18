@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_031",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT sca.request_no, c.name FROM corrective_action ca INNER JOIN supplier_corrective_action sca ON ca.id = sca.capa_id INNER JOIN company c ON sca.supplier_id = c.id WHERE ca.id = 'capa001' AND ca.id NOT LIKE 'syn\\_%' AND sca.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "request_no",
+    "name"
+  ],
+  "rows": [
+    [
+      "SCAR-2026-001",
+      "富士康"
+    ]
+  ],
+  "row_count": 1
+}

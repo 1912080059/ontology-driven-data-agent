@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_006",
+  "kind": "simple",
+  "sql_gold": "SELECT p.name FROM industry i INNER JOIN product p ON i.id = p.industry_id WHERE i.name = '存储' AND i.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "OceanStor 5300"
+    ]
+  ],
+  "row_count": 1
+}

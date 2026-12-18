@@ -1,0 +1,21 @@
+{
+  "case_id": "aggregation_012",
+  "kind": "aggregation",
+  "sql_gold": "SELECT p.payment_type, SUM(p.amount) FROM payment p WHERE p.id NOT LIKE 'syn\\_%' GROUP BY p.payment_type",
+  "order_sensitive": false,
+  "columns": [
+    "payment_type",
+    "SUM(p.amount)"
+  ],
+  "rows": [
+    [
+      "收款",
+      800000.0
+    ],
+    [
+      "付款",
+      150000.0
+    ]
+  ],
+  "row_count": 2
+}

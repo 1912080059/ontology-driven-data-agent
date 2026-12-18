@@ -1,0 +1,17 @@
+{
+  "case_id": "role_ambiguous_029",
+  "kind": "role_ambiguous",
+  "sql_gold": "SELECT service_company.name, producer.name FROM equipment_inspection ei INNER JOIN equipment e ON ei.equipment_id = e.id INNER JOIN maintenance_order mo ON ei.maintenance_order_id = mo.id INNER JOIN company service_company ON mo.supplier_id = service_company.id INNER JOIN production_report pr ON e.id = pr.equipment_id INNER JOIN work_order wo ON pr.work_order_id = wo.id INNER JOIN product p ON wo.product_id = p.id INNER JOIN company producer ON p.company_id = producer.id WHERE ei.result = '异常' AND ei.id NOT LIKE 'syn\\_%' AND e.id NOT LIKE 'syn\\_%' AND mo.id NOT LIKE 'syn\\_%' AND service_company.id NOT LIKE 'syn\\_%' AND pr.id NOT LIKE 'syn\\_%' AND wo.id NOT LIKE 'syn\\_%' AND p.id NOT LIKE 'syn\\_%' AND producer.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "name"
+  ],
+  "rows": [
+    [
+      "精工设备服务",
+      "超聚变"
+    ]
+  ],
+  "row_count": 1
+}

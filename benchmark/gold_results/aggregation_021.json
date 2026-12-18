@@ -1,0 +1,17 @@
+{
+  "case_id": "aggregation_021",
+  "kind": "aggregation",
+  "sql_gold": "SELECT t.id, COUNT(te.id) FROM transport_order t INNER JOIN tracking_event te ON t.id = te.transport_order_id WHERE t.id NOT LIKE 'syn\\_%' AND te.id NOT LIKE 'syn\\_%' GROUP BY t.id",
+  "order_sensitive": false,
+  "columns": [
+    "id",
+    "COUNT(te.id)"
+  ],
+  "rows": [
+    [
+      "to001",
+      2
+    ]
+  ],
+  "row_count": 1
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "multi_hop_009",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT pr.id, e.name, pr.reported_qty FROM work_order wo INNER JOIN production_report pr ON wo.id = pr.work_order_id INNER JOIN equipment e ON pr.equipment_id = e.id WHERE wo.id = 'wo001' AND wo.id NOT LIKE 'syn\\_%' AND pr.id NOT LIKE 'syn\\_%' AND e.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "id",
+    "name",
+    "reported_qty"
+  ],
+  "rows": [
+    [
+      "rep001",
+      "高速贴片机 A1",
+      28.0
+    ]
+  ],
+  "row_count": 1
+}

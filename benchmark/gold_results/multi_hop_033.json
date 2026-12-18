@@ -1,0 +1,17 @@
+{
+  "case_id": "multi_hop_033",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT c.name, ca.score FROM compliance_requirement cr INNER JOIN compliance_assessment ca ON cr.id = ca.requirement_id INNER JOIN company c ON ca.company_id = c.id WHERE cr.name = '供应链安全管理体系' AND cr.id NOT LIKE 'syn\\_%' AND ca.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "score"
+  ],
+  "rows": [
+    [
+      "超聚变",
+      86.5
+    ]
+  ],
+  "row_count": 1
+}

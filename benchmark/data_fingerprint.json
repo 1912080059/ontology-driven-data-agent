@@ -1,0 +1,1257 @@
+{
+  "generated_at": "2026-09-07T15:41:17",
+  "database": "yuyi",
+  "seed": {
+    "seed": 20260901,
+    "anchor_date": "2026-09-01",
+    "anchor_datetime": "2026-09-01T09:00:00"
+  },
+  "table_count": 80,
+  "empty_tables": [
+    "capacity_plan",
+    "company_event",
+    "tax_of_company_event"
+  ],
+  "missing_tables": [],
+  "overall_checksum": "3d1339d22a7b528fef4c8feabf687182aedde2b188c6ec84064e7cd219207bfb",
+  "tables": {
+    "account_payable": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "invoice_id",
+        "supplier_id",
+        "original_amount",
+        "outstanding_amount",
+        "due_date",
+        "aging_days",
+        "payment_priority",
+        "status"
+      ],
+      "checksum": "da595a568a6a89f53e447943ae3059bf12c5b90d4de13e3e5b425e5917e7f276"
+    },
+    "account_receivable": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "invoice_id",
+        "customer_id",
+        "original_amount",
+        "outstanding_amount",
+        "due_date",
+        "aging_days",
+        "risk_level",
+        "status"
+      ],
+      "checksum": "40fb23beeb1576aa8ac28002af3c89cd25c3fa2efe328ca162ac4474b541f08c"
+    },
+    "bill_of_material": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "created_at",
+        "product_id",
+        "id",
+        "updated_at",
+        "version",
+        "bom_type",
+        "effective_date",
+        "expiry_date"
+      ],
+      "checksum": "52afaf2bb885cd9d5ce8890a56f16cdd87c00ba666c058916c38f1fa351183cf"
+    },
+    "bom_item": {
+      "exists": true,
+      "rows": 3,
+      "columns": [
+        "id",
+        "created_at",
+        "material_id",
+        "bom_id",
+        "level",
+        "operation_id",
+        "updated_at",
+        "quantity",
+        "uom"
+      ],
+      "checksum": "431181a03f5ccf99abe7f9a76bc2a6ef07d05e5a43c623bed48d0c9f1b879c57"
+    },
+    "budget": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "company_id",
+        "budget_type",
+        "fiscal_year",
+        "period",
+        "budget_amount",
+        "committed_amount",
+        "actual_amount",
+        "status"
+      ],
+      "checksum": "03c6375b989e420624f7354a6c5e4ee16a326cb8b394541829f8872f0097e8b4"
+    },
+    "capacity_plan": {
+      "exists": true,
+      "rows": 0,
+      "columns": [
+        "id",
+        "updated_at",
+        "utilized_hours",
+        "work_center_id",
+        "created_at",
+        "available_hours",
+        "plan_date"
+      ],
+      "checksum": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "carrier": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "company_id",
+        "name",
+        "service_level",
+        "on_time_rate",
+        "damage_rate",
+        "status"
+      ],
+      "checksum": "09187f88218f2c31ae482f1fb577dd632edc93473646527da695df096534c067"
+    },
+    "company": {
+      "exists": true,
+      "rows": 6,
+      "columns": [
+        "fund_trans_3_month",
+        "fund_trans_6_month_in",
+        "total_trans_in_amt",
+        "id",
+        "fund_trans_3_month_in",
+        "fund_trans_1_month_in",
+        "cashflow_diff_3_month",
+        "fund_trans_1_month",
+        "cashflow_diff_6_month",
+        "cashflow_diff_1_month",
+        "name",
+        "fund_trans_6_month",
+        "legal_person_id",
+        "industry_id",
+        "created_at",
+        "updated_at"
+      ],
+      "checksum": "c7e30dd960ac8b1a5558fcac009004e495aae60190cbc262f8437c1729474066"
+    },
+    "company_event": {
+      "exists": true,
+      "rows": 0,
+      "columns": [
+        "tax_of_company_event_id",
+        "index_id",
+        "trend_id",
+        "name",
+        "id",
+        "subject_company_id"
+      ],
+      "checksum": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compliance_assessment": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "requirement_id",
+        "company_id",
+        "assessment_date",
+        "assessor",
+        "score",
+        "finding_count",
+        "result",
+        "next_review_date",
+        "status"
+      ],
+      "checksum": "38afeeef1c599bf77b89299575f9a428365d6b580a1c97f7517982d20bf90303"
+    },
+    "compliance_requirement": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "industry_id",
+        "code",
+        "name",
+        "requirement_type",
+        "jurisdiction",
+        "effective_date",
+        "mandatory",
+        "status"
+      ],
+      "checksum": "dd47cc9e636f3c53d9ec5a937465d8ce760b29b824149ae404711661b2e58cd8"
+    },
+    "continuity_plan": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "company_id",
+        "risk_event_id",
+        "code",
+        "name",
+        "scenario",
+        "recovery_time_hours",
+        "minimum_capacity_rate",
+        "last_drill_date",
+        "owner",
+        "status"
+      ],
+      "checksum": "95d370efe658d9d1f92c6a19e6274365dda867030a72fc7b5e3e16ac3ab6a0aa"
+    },
+    "corrective_action": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "nonconformance_id",
+        "inspection_id",
+        "action_type",
+        "root_cause",
+        "action_plan",
+        "owner",
+        "due_date",
+        "effectiveness",
+        "status"
+      ],
+      "checksum": "8d6766779995d8a53a7d046fa9e1f1cc3d3b3d75f97dfe78865b50f75aaac137"
+    },
+    "cost_record": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "budget_id",
+        "work_order_id",
+        "maintenance_order_id",
+        "cost_type",
+        "amount",
+        "occurred_date",
+        "cost_center",
+        "source_document"
+      ],
+      "checksum": "ee5f5cc696ee2ba03492df4b1d959f567bca85c6ddc5e87175e1b11293c08d44"
+    },
+    "customer_complaint": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "customer_id",
+        "product_id",
+        "return_order_id",
+        "complaint_no",
+        "complaint_type",
+        "severity",
+        "description",
+        "received_at",
+        "status"
+      ],
+      "checksum": "91ec77d15201aca43a686dcdfc5aae7e44d96438b27c527f0a280238534be93d"
+    },
+    "customer_requirement": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "customer_id",
+        "product_id",
+        "forecast_id",
+        "required_date",
+        "quantity",
+        "priority",
+        "confidence",
+        "status"
+      ],
+      "checksum": "8fd11a48d75da9489b899c916ccce082bf6e692275fe3f0fd380ee41c7e3c021"
+    },
+    "cycle_count": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "warehouse_id",
+        "location_id",
+        "count_type",
+        "planned_date",
+        "book_qty",
+        "counted_qty",
+        "variance_qty",
+        "status"
+      ],
+      "checksum": "940a45f9c33984ad3d56bc21aee4c51f915fc3651458425d38f9fd07680bdfcf"
+    },
+    "demand_plan": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "product_id",
+        "forecast_id",
+        "period",
+        "gross_demand",
+        "confirmed_demand",
+        "net_demand",
+        "status"
+      ],
+      "checksum": "2e9ba08a630239dbe3195e4d59bb071ad834d621a36d8d88a0d9dfa979bad443"
+    },
+    "downtime_event": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "equipment_id",
+        "work_order_id",
+        "reason_code",
+        "started_at",
+        "ended_at",
+        "duration_minutes",
+        "production_loss",
+        "status"
+      ],
+      "checksum": "509ac2fd00367071528ba8e78760f3fce0f5ffd155bb2345083a6380f9055203"
+    },
+    "equipment": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "work_center_id",
+        "name",
+        "model",
+        "serial_no",
+        "status",
+        "oee",
+        "install_date",
+        "next_maintenance_date"
+      ],
+      "checksum": "acd1a58c8f2d625ba18916806a061a209e238a1df392b7feaf5ff37b3cee96b6"
+    },
+    "equipment_inspection": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "equipment_id",
+        "maintenance_order_id",
+        "inspection_type",
+        "inspected_at",
+        "inspector",
+        "result",
+        "meter_reading",
+        "remarks"
+      ],
+      "checksum": "3241a497df928798e1fafe40a75b42273e05c67ee3edcada023ff099f68c7739"
+    },
+    "finished_goods": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "quality_report_id",
+        "work_order_id",
+        "id",
+        "created_at",
+        "quantity",
+        "updated_at",
+        "product_id",
+        "warehousing_date"
+      ],
+      "checksum": "a74335b7c41da7a7bb70e2ee3ec418149f1cb9c1b5813691a8aed36b4b63377e"
+    },
+    "inbound_appointment": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "purchase_order_id",
+        "warehouse_id",
+        "vehicle_no",
+        "driver_name",
+        "appointment_time",
+        "dock_no",
+        "status"
+      ],
+      "checksum": "e957bcafbac7172b88d24ef30ccd75c08ccdcece8bc28682692b45f865717b45"
+    },
+    "index": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "created_at",
+        "updated_at",
+        "name",
+        "id"
+      ],
+      "checksum": "813a3ba3938c43dddc4afefd4efd4bece443aa3f97638a91ef135876ab479994"
+    },
+    "industry": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "parent_id",
+        "name",
+        "id",
+        "updated_at",
+        "created_at"
+      ],
+      "checksum": "acd8b0f5f7d06b38fd51b2c34b180cae3edd71467153bf6d864fc317deb39857"
+    },
+    "inventory": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "warehouse_id",
+        "location_id",
+        "material_id",
+        "product_id",
+        "lot_id",
+        "quantity",
+        "available_qty",
+        "reserved_qty",
+        "frozen_qty",
+        "updated_at"
+      ],
+      "checksum": "0b5a360ade210a0d68ddce56d682e073104e33f05c1feb28b014af734965ae06"
+    },
+    "inventory_reservation": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "inventory_id",
+        "sales_order_line_id",
+        "work_order_id",
+        "quantity",
+        "reserved_at",
+        "expires_at",
+        "status"
+      ],
+      "checksum": "45e19c738a00a36e6cbcef29e7b732f833699b5de353eacbed3520130fee3ff4"
+    },
+    "inventory_transaction": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "inventory_id",
+        "transaction_type",
+        "quantity",
+        "before_qty",
+        "after_qty",
+        "reference_type",
+        "reference_id",
+        "occurred_at"
+      ],
+      "checksum": "85e83d86d5c3d353a55fa73155b2c52fdde9713b8341951190076adc3b54f539"
+    },
+    "invoice": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "invoice_no",
+        "invoice_type",
+        "sales_order_id",
+        "purchase_order_id",
+        "company_id",
+        "amount",
+        "tax_amount",
+        "issue_date",
+        "due_date",
+        "status"
+      ],
+      "checksum": "8d4aa4a23c92541b5a8743383239c8920d459e4905f82ea8ffcac0ab70776b56"
+    },
+    "maintenance_order": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "equipment_id",
+        "supplier_id",
+        "maintenance_type",
+        "fault_level",
+        "description",
+        "opened_at",
+        "closed_at",
+        "downtime_hours",
+        "cost",
+        "status"
+      ],
+      "checksum": "1cf614965d83903432b44d3f6a04cd02b8fa70e713af1b785234c2f4cb0ea27c"
+    },
+    "master_production_schedule": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "demand_plan_id",
+        "production_plan_id",
+        "period",
+        "planned_qty",
+        "available_to_promise",
+        "frozen_until",
+        "status"
+      ],
+      "checksum": "9135602696b842b053fc724c26ab8bf13e310b4ae38efd56ab8030019f044719"
+    },
+    "material": {
+      "exists": true,
+      "rows": 3,
+      "columns": [
+        "id",
+        "name",
+        "material_code",
+        "category",
+        "specification",
+        "uom",
+        "standard_cost",
+        "lead_time_days",
+        "safety_stock",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "checksum": "663b2e8e2eea9b278823a8d23d59a7ae265da6e64b4b92da04978063075a95fe"
+    },
+    "material_lot": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "batch_no",
+        "material_id",
+        "product_id",
+        "supplier_id",
+        "production_date",
+        "expiry_date",
+        "quality_status",
+        "trace_code"
+      ],
+      "checksum": "1197ebf3c27a111eb5b19baa7314686aded88573f9e9bec2768fafe05a860e14"
+    },
+    "material_requirement": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "required_date",
+        "plan_id",
+        "created_at",
+        "source_order_id",
+        "updated_at",
+        "id",
+        "material_id",
+        "required_qty",
+        "requirement_type"
+      ],
+      "checksum": "b8d0185a23506c1e60f7962aa401511dd59643c0562265aa1393ee2699df4be4"
+    },
+    "nonconformance": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "defect_id",
+        "lot_id",
+        "document_no",
+        "quantity",
+        "disposition",
+        "responsible_dept",
+        "created_at",
+        "status"
+      ],
+      "checksum": "e8883a3c99af4c117a3b5810289b7e6e5e7418f1473dc367d851e210d89cc1f7"
+    },
+    "operation": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "runtime",
+        "setup_time",
+        "created_at",
+        "id",
+        "sequence",
+        "description",
+        "updated_at",
+        "routing_id",
+        "work_center_id"
+      ],
+      "checksum": "b1f2668edf1eae986bb76690053088559fe7b038c558bb659783587f39fa3ede"
+    },
+    "payment": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "invoice_id",
+        "company_id",
+        "payment_type",
+        "amount",
+        "paid_at",
+        "method",
+        "transaction_no",
+        "status"
+      ],
+      "checksum": "3e13cef51a22f2ea268753487b0f9d6afd41b203c62b7835bf0b53302d08a685"
+    },
+    "person": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "name",
+        "age",
+        "id",
+        "cert_no"
+      ],
+      "checksum": "d2764987dfe9a096bc67b2ce934005d7c40d92e15440c723dae319cc4f1ef251"
+    },
+    "product": {
+      "exists": true,
+      "rows": 3,
+      "columns": [
+        "id",
+        "name",
+        "updated_at",
+        "company_id",
+        "created_at",
+        "industry_id"
+      ],
+      "checksum": "21f76c180bae3555428002aa5db7a6dd1cc820c82c9bc08f72a183d2033a7f7d"
+    },
+    "product_chain_event": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "name",
+        "subject_product_id",
+        "id",
+        "tax_of_prod_event_id",
+        "trend_id",
+        "index_id"
+      ],
+      "checksum": "850ecea2b267f2ffef1f91c5eec27d0ec34ce2389ea6923639520773673fbe37"
+    },
+    "production_plan": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "created_at",
+        "status",
+        "updated_at",
+        "end_date",
+        "start_date",
+        "plan_type",
+        "id"
+      ],
+      "checksum": "0d72bf985393674bd897ae8406b47b76f8e3b2bb150bcabe8b3d2c563c475a5c"
+    },
+    "production_report": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "work_order_id",
+        "operation_id",
+        "equipment_id",
+        "reported_qty",
+        "scrap_qty",
+        "labor_hours",
+        "machine_hours",
+        "reported_at",
+        "operator"
+      ],
+      "checksum": "e439b33a8d11c6897d651719445af611777b31d806d3805971561729cb8d38ed"
+    },
+    "production_schedule": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "mps_id",
+        "work_order_id",
+        "work_center_id",
+        "scheduled_start",
+        "scheduled_end",
+        "sequence",
+        "status"
+      ],
+      "checksum": "2cf1b4e12a1467c1bf80e6d340f9c9f7c77deb8709a2b9ced85a5d1f39118cc7"
+    },
+    "purchase_order": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "total_amount",
+        "id",
+        "required_date",
+        "updated_at",
+        "supplier_id",
+        "order_date",
+        "status",
+        "created_at"
+      ],
+      "checksum": "7c5133f3cd46ed1dfcb2a35c12b1361d2350dec98260b139d7d29e5caca9abf2"
+    },
+    "purchase_order_line": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "purchase_order_id",
+        "quantity",
+        "created_at",
+        "received_qty",
+        "material_id",
+        "id",
+        "unit_price",
+        "status",
+        "updated_at"
+      ],
+      "checksum": "c396ba0d189f414928c9bb5ae3cf7433d9542abd0595f1a6ef6d3d11cadb3cec"
+    },
+    "purchase_requisition": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "document_no",
+        "plan_id",
+        "material_id",
+        "quantity",
+        "required_date",
+        "requester",
+        "priority",
+        "status"
+      ],
+      "checksum": "cdb6034a916f907a9dd4b547f78bfa2212e8c703be72cbb598682ad3b9961c88"
+    },
+    "quality_defect": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "inspection_id",
+        "lot_id",
+        "defect_code",
+        "defect_type",
+        "severity",
+        "quantity",
+        "root_cause",
+        "disposition",
+        "status"
+      ],
+      "checksum": "252215e89037f6372ab320d40a83e655c72a7ec3cc3ec321015123fb895edd69"
+    },
+    "quality_inspection": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "result",
+        "work_order_id",
+        "updated_at",
+        "defect_rate",
+        "inspection_date",
+        "id",
+        "created_at",
+        "operation_id"
+      ],
+      "checksum": "e3ee2d8ea41a267c3e7ea2141aaa9c2c7ee2b778f07ad3732bc281cb7dfd5dcb"
+    },
+    "receipt": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "updated_at",
+        "created_at",
+        "quality_status",
+        "receipt_date",
+        "id",
+        "quantity",
+        "purchase_order_id"
+      ],
+      "checksum": "e2a89ac9dadddf5792ce1e9b6925cc7c12811bedac06ddd9bd10326adff404fa"
+    },
+    "request_for_quotation": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "document_no",
+        "buyer_company_id",
+        "material_id",
+        "quantity",
+        "required_date",
+        "deadline",
+        "status"
+      ],
+      "checksum": "5e01c6c4e31f7629e41970b6c945d429f8868cdd762b65bc0a3cf1a477d99579"
+    },
+    "return_order": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "return_no",
+        "sales_order_id",
+        "customer_id",
+        "product_id",
+        "quantity",
+        "reason",
+        "received_date",
+        "disposition",
+        "refund_amount",
+        "status"
+      ],
+      "checksum": "214b787ea4c8775e98739a50c331362e7f7b650785f9a1463fc93ecdc9c99c85"
+    },
+    "risk_event": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "name",
+        "company_id",
+        "supplier_id",
+        "material_id",
+        "event_type",
+        "severity",
+        "probability",
+        "impact_amount",
+        "occurred_at",
+        "mitigation",
+        "status"
+      ],
+      "checksum": "06a9d601ac6f2600e6d90dfac16d29207ad842a2652a866f0da37f750a1b1eb1"
+    },
+    "routing": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "product_id",
+        "created_at",
+        "id",
+        "updated_at",
+        "version"
+      ],
+      "checksum": "f3d6eaf10d38f6ec302e79303d843660b0519887c8e93725d489ccc8289f900d"
+    },
+    "sales_forecast": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "source",
+        "product_id",
+        "created_at",
+        "quantity",
+        "updated_at",
+        "probability",
+        "forecast_date",
+        "id"
+      ],
+      "checksum": "f1347246c34c383a842d4bb9b5c6a08b9029f8fd2165f7e2f160a4e725be6d91"
+    },
+    "sales_order": {
+      "exists": true,
+      "rows": 3,
+      "columns": [
+        "id",
+        "order_date",
+        "promised_date",
+        "created_at",
+        "updated_at",
+        "priority",
+        "total_amount",
+        "status",
+        "company_id",
+        "required_date"
+      ],
+      "checksum": "43165c1ace13abd4e9bf09aa128b36355a4520760554f451ed5ab7e491dff586"
+    },
+    "sales_order_line": {
+      "exists": true,
+      "rows": 4,
+      "columns": [
+        "amount",
+        "quantity",
+        "status",
+        "product_id",
+        "updated_at",
+        "sales_order_id",
+        "created_at",
+        "unit_price",
+        "id"
+      ],
+      "checksum": "24bfd2f4afe75df66a342c8f02a8f9be1f6cbba73917a49d72b01c2c73ad26ae"
+    },
+    "service_order": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "complaint_id",
+        "product_id",
+        "service_type",
+        "assigned_to",
+        "opened_at",
+        "resolved_at",
+        "sla_hours",
+        "customer_rating",
+        "status"
+      ],
+      "checksum": "623fa510b71f5bf91d95a65568f49000f0b5ee70e124debd28e1099bcf9a614c"
+    },
+    "shipment": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "sales_order_id",
+        "status",
+        "updated_at",
+        "carrier",
+        "tracking_no",
+        "ship_date",
+        "created_at",
+        "id"
+      ],
+      "checksum": "fa24b60aba2e6cdd57a3f3e029eb088a85ffcd159322a21dd1d2a5a4a0ef94fb"
+    },
+    "sop_meeting": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "meeting_date",
+        "id",
+        "updated_at",
+        "status",
+        "participants",
+        "decisions",
+        "created_at"
+      ],
+      "checksum": "d7cdda4b32393071c473e0b7f40366c193cc6ddcee1cf3ce9cc8b9449386744f"
+    },
+    "spare_part": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "name",
+        "material_id",
+        "equipment_id",
+        "part_number",
+        "criticality",
+        "unit_cost",
+        "lead_time_days",
+        "status"
+      ],
+      "checksum": "604327bac00fa5b799c2be8dd35015e5943aa34d56ce87e0ff32de586d12f094"
+    },
+    "spare_part_inventory": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "spare_part_id",
+        "warehouse_id",
+        "quantity",
+        "reserved_qty",
+        "reorder_point",
+        "max_stock",
+        "updated_at"
+      ],
+      "checksum": "b5c677d8fa788f36e5adc8a9e2ecd30bd2428d04a9e53a59cd7eb6bc1fa17a81"
+    },
+    "stock_transfer": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "document_no",
+        "source_warehouse_id",
+        "target_location_id",
+        "material_id",
+        "quantity",
+        "planned_date",
+        "status"
+      ],
+      "checksum": "8d4f4d1236240c1ac34c12a33e7cc51fee7c153cbb0a94941e1625f9ac88fcbb"
+    },
+    "storage_location": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "warehouse_id",
+        "location_code",
+        "zone",
+        "capacity",
+        "temperature_zone",
+        "status"
+      ],
+      "checksum": "11d8a2c43915a0b1a77c6514490812cf6c9c5ffb87a0dccb1f3ca564257087d3"
+    },
+    "supplier_contract": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "contract_no",
+        "supplier_id",
+        "material_id",
+        "start_date",
+        "end_date",
+        "unit_price",
+        "committed_qty",
+        "payment_terms",
+        "status"
+      ],
+      "checksum": "18c40bc505d4dd6ed354a3fd9c273b81e2a8296ae4fbcd7617cce9cadd5666af"
+    },
+    "supplier_corrective_action": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "capa_id",
+        "supplier_id",
+        "request_no",
+        "problem_statement",
+        "response_due",
+        "response",
+        "verified_at",
+        "status"
+      ],
+      "checksum": "e3f39f0ba71cd3d81baa1e650f3999dda4da8a161d2efa6978d00674453a759b"
+    },
+    "supplier_performance": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "supplier_id",
+        "period",
+        "on_time_rate",
+        "defect_rate",
+        "response_score",
+        "total_score",
+        "risk_level",
+        "evaluated_at"
+      ],
+      "checksum": "2f509491a46e7a90a1c3eeaabdb23d92b5401090f33584702565863262c9a3b3"
+    },
+    "supplier_qualification": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "supplier_id",
+        "qualification_type",
+        "certificate_no",
+        "issuer",
+        "valid_from",
+        "valid_to",
+        "status"
+      ],
+      "checksum": "1508dbad262a697e2dc671a20ab9fa3a495c982e4d63b08d1f107221c632a79a"
+    },
+    "supplier_quote": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "rfq_id",
+        "supplier_id",
+        "unit_price",
+        "lead_time_days",
+        "minimum_order_qty",
+        "valid_to",
+        "score",
+        "status"
+      ],
+      "checksum": "b4c71d59a015a682fede291e3365d945ea20218d1177d509e9fcb6347ec16746"
+    },
+    "tax_of_company_event": {
+      "exists": true,
+      "rows": 0,
+      "columns": [
+        "name",
+        "id",
+        "parent_id"
+      ],
+      "checksum": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tax_of_prod_event": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "parent_id",
+        "id",
+        "name"
+      ],
+      "checksum": "298628f4f9e4360842816cb8ff875d2a0f1d85d1b14116af10c4eeb601a460cf"
+    },
+    "tracking_event": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "transport_order_id",
+        "event_type",
+        "location",
+        "event_time",
+        "status_code",
+        "temperature",
+        "exception_code",
+        "description"
+      ],
+      "checksum": "38d8785904615af70fe6485a950e1bdd1b52084b93974330c8e6e6f64db21d1f"
+    },
+    "transport_order": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "shipment_id",
+        "carrier_id",
+        "origin",
+        "destination",
+        "planned_arrival",
+        "actual_arrival",
+        "distance_km",
+        "freight_cost",
+        "status"
+      ],
+      "checksum": "04f15ea6faa3d18438f171cbd525b94ae90321daf5dc09fddb0a10390d7596a3"
+    },
+    "transport_route": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "transport_order_id",
+        "carrier_id",
+        "route_code",
+        "origin",
+        "destination",
+        "distance_km",
+        "standard_hours",
+        "risk_level",
+        "status"
+      ],
+      "checksum": "4ee887e42371c7b2fbd4f2a66086640aabab0d2ac5f84de4c9b1e69a6ea5d941"
+    },
+    "trend": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "name",
+        "parent_id",
+        "id"
+      ],
+      "checksum": "8d3d04aab197ce4c271fa2194342fabd0c56ca032a661d558e71384eebd1a032"
+    },
+    "warehouse": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "name",
+        "company_id",
+        "warehouse_type",
+        "location",
+        "capacity",
+        "used_capacity",
+        "status"
+      ],
+      "checksum": "f361aaf91c50b49ed48b29443316c634c52679fd983a5fea1d547b223a412062"
+    },
+    "warehouse_issue": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "document_no",
+        "shipment_id",
+        "warehouse_id",
+        "issued_at",
+        "picker",
+        "package_count",
+        "status"
+      ],
+      "checksum": "f45dce0125c069df73c0b15d9db424d6ce3f570d774fbb458dca860cf654c57e"
+    },
+    "warehouse_receipt": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "id",
+        "document_no",
+        "appointment_id",
+        "receipt_id",
+        "warehouse_id",
+        "received_at",
+        "operator",
+        "status"
+      ],
+      "checksum": "6943184b3cde8f31d571b2816ae2bffc122a5ecc746db9c25eac6bfa6555814b"
+    },
+    "wip": {
+      "exists": true,
+      "rows": 1,
+      "columns": [
+        "current_operation",
+        "created_at",
+        "quality_status",
+        "id",
+        "updated_at",
+        "quantity",
+        "work_order_id",
+        "material_id"
+      ],
+      "checksum": "87b29cdc97e6017adcb3d3323086530b333c7da6c6f1b1879e2ee4a21977f5fb"
+    },
+    "work_center": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "id",
+        "calendar",
+        "name",
+        "capacity",
+        "updated_at",
+        "cost_center",
+        "created_at"
+      ],
+      "checksum": "1747b071f1721abd445be6448e4536f0aba84fd34a9b99419ccdca2f69c68262"
+    },
+    "work_order": {
+      "exists": true,
+      "rows": 2,
+      "columns": [
+        "status",
+        "id",
+        "planned_qty",
+        "product_id",
+        "start_date",
+        "priority",
+        "routing_id",
+        "sales_order_line_id",
+        "completed_qty",
+        "updated_at",
+        "created_at",
+        "end_date"
+      ],
+      "checksum": "f2c811141b45a5b415ee9a66bb2a18bc6345f6b092d9ca483d7a6200a58e06a3"
+    }
+  }
+}

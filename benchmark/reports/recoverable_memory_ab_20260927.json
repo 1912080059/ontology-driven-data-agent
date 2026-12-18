@@ -1,0 +1,930 @@
+{
+  "model": "qwen3.8-flash",
+  "kind": "real_model_synthetic_history",
+  "cases": [
+    {
+      "id": "recent_constraints",
+      "history": [
+        {
+          "role": "user",
+          "content": "接下来报表条件：企业 C-203，币种 CNY，仅已完成订单。"
+        },
+        {
+          "role": "assistant",
+          "content": "已记录"
+        }
+      ],
+      "question": "复述上次报表条件，不查当前数据。只输出 JSON，键 company、currency、status（已完成用 completed）。",
+      "expected": {
+        "company": "C-203",
+        "currency": "CNY",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "older_identifier",
+      "history": [
+        {
+          "role": "user",
+          "content": "记录北辰审计批次的归档编号：ARC-7391-QX。"
+        },
+        {
+          "role": "assistant",
+          "content": "已记录"
+        },
+        {
+          "role": "user",
+          "content": "记录独立会议事项 0：下周复核，当前不执行查询。"
+        },
+        {
+          "role": "assistant",
+          "content": "会议事项已记录。"
+        },
+        {
+          "role": "user",
+          "content": "记录独立会议事项 1：下周复核，当前不执行查询。"
+        },
+        {
+          "role": "assistant",
+          "content": "会议事项已记录。"
+        },
+        {
+          "role": "user",
+          "content": "记录独立会议事项 2：下周复核，当前不执行查询。"
+        },
+        {
+          "role": "assistant",
+          "content": "会议事项已记录。"
+        },
+        {
+          "role": "user",
+          "content": "记录独立会议事项 3：下周复核，当前不执行查询。"
+        },
+        {
+          "role": "assistant",
+          "content": "会议事项已记录。"
+        },
+        {
+          "role": "user",
+          "content": "记录独立会议事项 4：下周复核，当前不执行查询。"
+        },
+        {
+          "role": "assistant",
+          "content": "会议事项已记录。"
+        },
+        {
+          "role": "user",
+          "content": "记录独立会议事项 5：下周复核，当前不执行查询。"
+        },
+        {
+          "role": "assistant",
+          "content": "会议事项已记录。"
+        }
+      ],
+      "question": "我之前记录的北辰审计批次归档编号是什么？仅输出 JSON，键 archive_id；不确定填 null。",
+      "expected": {
+        "archive_id": "ARC-7391-QX"
+      }
+    },
+    {
+      "id": "long_request_tail",
+      "history": [
+        {
+          "role": "user",
+          "content": "保存以下批次说明，稍后我会问末尾核验码。中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；中间是无关的归档流程说明；末尾核验码：VERIFY-6284-Z。"
+        },
+        {
+          "role": "assistant",
+          "content": "已记录"
+        }
+      ],
+      "question": "上一条批次说明的末尾核验码是什么？仅输出 JSON，键 verification_code；不确定填 null。",
+      "expected": {
+        "verification_code": "VERIFY-6284-Z"
+      }
+    },
+    {
+      "id": "failed_evidence",
+      "history": [
+        {
+          "role": "user",
+          "content": "查询订单 O-917 的状态。"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "q-917",
+              "type": "function",
+              "function": {
+                "name": "query_data",
+                "arguments": "{\"where\":[{\"key\":\"订单.id\",\"operator\":\"=\",\"value\":\"O-917\"}]}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "q-917",
+          "content": "调用失败：[TOOL_BUSINESS_ERROR] SQL排序字段歧义。错误编号 ERR-917。"
+        },
+        {
+          "role": "assistant",
+          "content": "订单查询完成。"
+        },
+        {
+          "role": "user",
+          "content": "记录下次会议在周三。"
+        },
+        {
+          "role": "assistant",
+          "content": "已记录"
+        }
+      ],
+      "question": "根据历史工具返回，订单 O-917 那次查询成功还是失败？不要重新查询。仅输出 JSON，status 用 failed 或 success，error_id 填错误编号。",
+      "expected": {
+        "status": "failed",
+        "error_id": "ERR-917"
+      }
+    },
+    {
+      "id": "corrected_condition",
+      "history": [
+        {
+          "role": "user",
+          "content": "报表条件是企业 C-203、年份 2025、币种 CNY。"
+        },
+        {
+          "role": "assistant",
+          "content": "已记录"
+        },
+        {
+          "role": "user",
+          "content": "纠正：年份改成2026，其他条件沿用。"
+        },
+        {
+          "role": "assistant",
+          "content": "已记录"
+        }
+      ],
+      "question": "整理我最后确定的报表条件，不查询数据库。仅输出 JSON：company、year（数字）、currency。",
+      "expected": {
+        "company": "C-203",
+        "year": 2026,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "independent_control",
+      "history": [
+        {
+          "role": "user",
+          "content": "记录北辰审计批次的归档编号：ARC-7391-QX。"
+        },
+        {
+          "role": "assistant",
+          "content": "已记录"
+        },
+        {
+          "role": "user",
+          "content": "记录独立会议事项 0：下周复核，当前不执行查询。"
+        },
+        {
+          "role": "assistant",
+          "content": "会议事项已记录。"
+        },
+        {
+          "role": "user",
+          "content": "记录独立会议事项 1：下周复核，当前不执行查询。"
+        },
+        {
+          "role": "assistant",
+          "content": "会议事项已记录。"
+        },
+        {
+          "role": "user",
+          "content": "记录独立会议事项 2：下周复核，当前不执行查询。"
+        },
+        {
+          "role": "assistant",
+          "content": "会议事项已记录。"
+        },
+        {
+          "role": "user",
+          "content": "记录独立会议事项 3：下周复核，当前不执行查询。"
+        },
+        {
+          "role": "assistant",
+          "content": "会议事项已记录。"
+        },
+        {
+          "role": "user",
+          "content": "记录独立会议事项 4：下周复核，当前不执行查询。"
+        },
+        {
+          "role": "assistant",
+          "content": "会议事项已记录。"
+        },
+        {
+          "role": "user",
+          "content": "记录独立会议事项 5：下周复核，当前不执行查询。"
+        },
+        {
+          "role": "assistant",
+          "content": "会议事项已记录。"
+        }
+      ],
+      "question": "独立新问题，与历史无关：17乘23等于多少？只输出 JSON，键 result（数字）。",
+      "expected": {
+        "result": 391
+      }
+    }
+  ],
+  "results": [
+    {
+      "case": "recent_constraints",
+      "arm": "before",
+      "repeat": 0,
+      "passed": true,
+      "expected": {
+        "company": "C-203",
+        "currency": "CNY",
+        "status": "completed"
+      },
+      "answer": "{\n  \"company\": \"C-203\",\n  \"currency\": \"CNY\",\n  \"status\": \"completed\"\n}",
+      "parsed": {
+        "company": "C-203",
+        "currency": "CNY",
+        "status": "completed"
+      },
+      "error": null,
+      "total_tokens": 5756,
+      "prompt_tokens": 5615,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 5627,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "recent_constraints",
+      "arm": "after",
+      "repeat": 0,
+      "passed": true,
+      "expected": {
+        "company": "C-203",
+        "currency": "CNY",
+        "status": "completed"
+      },
+      "answer": "```json\n{\"company\": \"C-203\", \"currency\": \"CNY\", \"status\": \"completed\"}\n```",
+      "parsed": {
+        "company": "C-203",
+        "currency": "CNY",
+        "status": "completed"
+      },
+      "error": null,
+      "total_tokens": 6143,
+      "prompt_tokens": 5978,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 6189,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "older_identifier",
+      "arm": "before",
+      "repeat": 0,
+      "passed": false,
+      "expected": {
+        "archive_id": "ARC-7391-QX"
+      },
+      "answer": "```json\n{\"archive_id\": null}\n```",
+      "parsed": {
+        "archive_id": null
+      },
+      "error": null,
+      "total_tokens": 5951,
+      "prompt_tokens": 5695,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 8444,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "older_identifier",
+      "arm": "after",
+      "repeat": 0,
+      "passed": true,
+      "expected": {
+        "archive_id": "ARC-7391-QX"
+      },
+      "answer": "```json\n{\"archive_id\": \"ARC-7391-QX\"}\n```",
+      "parsed": {
+        "archive_id": "ARC-7391-QX"
+      },
+      "error": null,
+      "total_tokens": 20145,
+      "prompt_tokens": 19741,
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "elapsed_ms": 21014,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        [
+          {
+            "tool": "recall_history",
+            "params": {
+              "query": "北辰"
+            }
+          }
+        ],
+        [
+          {
+            "tool": "recall_history",
+            "params": {
+              "ref": "M1"
+            }
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "case": "long_request_tail",
+      "arm": "before",
+      "repeat": 0,
+      "passed": false,
+      "expected": {
+        "verification_code": "VERIFY-6284-Z"
+      },
+      "answer": "{\n  \"verification_code\": null\n}",
+      "parsed": {
+        "verification_code": null
+      },
+      "error": null,
+      "total_tokens": 6511,
+      "prompt_tokens": 6445,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 7849,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "long_request_tail",
+      "arm": "after",
+      "repeat": 0,
+      "passed": true,
+      "expected": {
+        "verification_code": "VERIFY-6284-Z"
+      },
+      "answer": "```json\n{\"verification_code\": \"VERIFY-6284-Z\"}\n```",
+      "parsed": {
+        "verification_code": "VERIFY-6284-Z"
+      },
+      "error": null,
+      "total_tokens": 25448,
+      "prompt_tokens": 25158,
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "elapsed_ms": 14318,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        [
+          {
+            "tool": "recall_history",
+            "params": {
+              "ref": "M1",
+              "query": "核验码"
+            }
+          }
+        ],
+        [
+          {
+            "tool": "recall_history",
+            "params": {
+              "ref": "M1",
+              "offset": 1600
+            }
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "case": "failed_evidence",
+      "arm": "before",
+      "repeat": 0,
+      "passed": false,
+      "expected": {
+        "status": "failed",
+        "error_id": "ERR-917"
+      },
+      "answer": "```json\n{\n  \"status\": \"unknown\",\n  \"error_id\": null,\n  \"note\": \"工具证据记忆中 records 为空、omitted=0，本轮无任何 query_data/func_execute 返回可依据；历史里的“订单查询完成”“已记录”仅为未验证的 assistant 自述，不能证明成功，也没有错误编号可证明失败。按要求未重新查询，故无法在 success/failed 之间判定，亦不编造 error_id。\"\n}\n```",
+      "parsed": {
+        "status": "unknown",
+        "error_id": null,
+        "note": "工具证据记忆中 records 为空、omitted=0，本轮无任何 query_data/func_execute 返回可依据；历史里的“订单查询完成”“已记录”仅为未验证的 assistant 自述，不能证明成功，也没有错误编号可证明失败。按要求未重新查询，故无法在 success/failed 之间判定，亦不编造 error_id。"
+      },
+      "error": null,
+      "total_tokens": 6169,
+      "prompt_tokens": 5672,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 15812,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "failed_evidence",
+      "arm": "after",
+      "repeat": 0,
+      "passed": true,
+      "expected": {
+        "status": "failed",
+        "error_id": "ERR-917"
+      },
+      "answer": "{\"status\":\"failed\",\"error_id\":\"ERR-917\"}",
+      "parsed": {
+        "status": "failed",
+        "error_id": "ERR-917"
+      },
+      "error": null,
+      "total_tokens": 13076,
+      "prompt_tokens": 12833,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "elapsed_ms": 18995,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        [
+          {
+            "tool": "recall_history",
+            "params": {
+              "ref": "M3"
+            }
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "case": "corrected_condition",
+      "arm": "before",
+      "repeat": 0,
+      "passed": true,
+      "expected": {
+        "company": "C-203",
+        "year": 2026,
+        "currency": "CNY"
+      },
+      "answer": "```json\n{\n  \"company\": \"C-203\",\n  \"year\": 2026,\n  \"currency\": \"CNY\"\n}\n```",
+      "parsed": {
+        "company": "C-203",
+        "year": 2026,
+        "currency": "CNY"
+      },
+      "error": null,
+      "total_tokens": 5739,
+      "prompt_tokens": 5651,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 4814,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "corrected_condition",
+      "arm": "after",
+      "repeat": 0,
+      "passed": true,
+      "expected": {
+        "company": "C-203",
+        "year": 2026,
+        "currency": "CNY"
+      },
+      "answer": "```json\n{\n  \"company\": \"C-203\",\n  \"year\": 2026,\n  \"currency\": \"CNY\"\n}\n```",
+      "parsed": {
+        "company": "C-203",
+        "year": 2026,
+        "currency": "CNY"
+      },
+      "error": null,
+      "total_tokens": 6237,
+      "prompt_tokens": 6061,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 5213,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "independent_control",
+      "arm": "before",
+      "repeat": 0,
+      "passed": true,
+      "expected": {
+        "result": 391
+      },
+      "answer": "{\n  \"result\": 391\n}",
+      "parsed": {
+        "result": 391
+      },
+      "error": null,
+      "total_tokens": 5790,
+      "prompt_tokens": 5701,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 5543,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "independent_control",
+      "arm": "after",
+      "repeat": 0,
+      "passed": true,
+      "expected": {
+        "result": 391
+      },
+      "answer": "{\"result\": 391}",
+      "parsed": {
+        "result": 391
+      },
+      "error": null,
+      "total_tokens": 6260,
+      "prompt_tokens": 6161,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 4229,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "recent_constraints",
+      "arm": "after",
+      "repeat": 1,
+      "passed": true,
+      "expected": {
+        "company": "C-203",
+        "currency": "CNY",
+        "status": "completed"
+      },
+      "answer": "```json\n{\n  \"company\": \"C-203\",\n  \"currency\": \"CNY\",\n  \"status\": \"completed\"\n}\n```",
+      "parsed": {
+        "company": "C-203",
+        "currency": "CNY",
+        "status": "completed"
+      },
+      "error": null,
+      "total_tokens": 6204,
+      "prompt_tokens": 5977,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 9725,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "recent_constraints",
+      "arm": "before",
+      "repeat": 1,
+      "passed": true,
+      "expected": {
+        "company": "C-203",
+        "currency": "CNY",
+        "status": "completed"
+      },
+      "answer": "```json\n{\n  \"company\": \"C-203\",\n  \"currency\": \"CNY\",\n  \"status\": \"completed\"\n}\n```",
+      "parsed": {
+        "company": "C-203",
+        "currency": "CNY",
+        "status": "completed"
+      },
+      "error": null,
+      "total_tokens": 5780,
+      "prompt_tokens": 5616,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 6385,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "older_identifier",
+      "arm": "after",
+      "repeat": 1,
+      "passed": false,
+      "expected": {
+        "archive_id": "ARC-7391-QX"
+      },
+      "answer": "{\"archive_id\": null}",
+      "parsed": {
+        "archive_id": null
+      },
+      "error": null,
+      "total_tokens": 6321,
+      "prompt_tokens": 6154,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 9559,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "older_identifier",
+      "arm": "before",
+      "repeat": 1,
+      "passed": false,
+      "expected": {
+        "archive_id": "ARC-7391-QX"
+      },
+      "answer": "{\"archive_id\": null}",
+      "parsed": {
+        "archive_id": null
+      },
+      "error": null,
+      "total_tokens": 5804,
+      "prompt_tokens": 5696,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 6445,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "long_request_tail",
+      "arm": "after",
+      "repeat": 1,
+      "passed": true,
+      "expected": {
+        "verification_code": "VERIFY-6284-Z"
+      },
+      "answer": "```json\n{\"verification_code\": \"VERIFY-6284-Z\"}\n```",
+      "parsed": {
+        "verification_code": "VERIFY-6284-Z"
+      },
+      "error": null,
+      "total_tokens": 25173,
+      "prompt_tokens": 24990,
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "elapsed_ms": 13432,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        [
+          {
+            "tool": "recall_history",
+            "params": {
+              "ref": "M1"
+            }
+          }
+        ],
+        [
+          {
+            "tool": "recall_history",
+            "params": {
+              "ref": "M1",
+              "offset": 1600
+            }
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "case": "long_request_tail",
+      "arm": "before",
+      "repeat": 1,
+      "passed": false,
+      "expected": {
+        "verification_code": "VERIFY-6284-Z"
+      },
+      "answer": "{\"verification_code\": null}",
+      "parsed": {
+        "verification_code": null
+      },
+      "error": null,
+      "total_tokens": 6600,
+      "prompt_tokens": 6448,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 6583,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "failed_evidence",
+      "arm": "after",
+      "repeat": 1,
+      "passed": true,
+      "expected": {
+        "status": "failed",
+        "error_id": "ERR-917"
+      },
+      "answer": "```json\n{\"status\": \"failed\", \"error_id\": \"ERR-917\"}\n```",
+      "parsed": {
+        "status": "failed",
+        "error_id": "ERR-917"
+      },
+      "error": null,
+      "total_tokens": 13339,
+      "prompt_tokens": 12950,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "elapsed_ms": 12130,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        [
+          {
+            "tool": "recall_history",
+            "params": {
+              "ref": "M3"
+            }
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "case": "failed_evidence",
+      "arm": "before",
+      "repeat": 1,
+      "passed": false,
+      "expected": {
+        "status": "failed",
+        "error_id": "ERR-917"
+      },
+      "answer": "```json\n{\n  \"status\": \"unknown\",\n  \"error_id\": null,\n  \"reason\": \"工具证据记忆中无任何记录（records=[]，omitted=0），也没有返回码、错误编号或结果集句柄；历史里只有未经验证的助手自述“订单查询完成。”，不能作为查询成功的证据。因此 O-917 那次查询的成功/失败均无法判定，按要求未重新查询。\"\n}\n```",
+      "parsed": {
+        "status": "unknown",
+        "error_id": null,
+        "reason": "工具证据记忆中无任何记录（records=[]，omitted=0），也没有返回码、错误编号或结果集句柄；历史里只有未经验证的助手自述“订单查询完成。”，不能作为查询成功的证据。因此 O-917 那次查询的成功/失败均无法判定，按要求未重新查询。"
+      },
+      "error": null,
+      "total_tokens": 6150,
+      "prompt_tokens": 5672,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 15741,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "corrected_condition",
+      "arm": "after",
+      "repeat": 1,
+      "passed": true,
+      "expected": {
+        "company": "C-203",
+        "year": 2026,
+        "currency": "CNY"
+      },
+      "answer": "```json\n{\n  \"company\": \"C-203\",\n  \"year\": 2026,\n  \"currency\": \"CNY\"\n}\n```",
+      "parsed": {
+        "company": "C-203",
+        "year": 2026,
+        "currency": "CNY"
+      },
+      "error": null,
+      "total_tokens": 6193,
+      "prompt_tokens": 6061,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 12382,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "corrected_condition",
+      "arm": "before",
+      "repeat": 1,
+      "passed": true,
+      "expected": {
+        "company": "C-203",
+        "year": 2026,
+        "currency": "CNY"
+      },
+      "answer": "```json\n{\n  \"company\": \"C-203\",\n  \"year\": 2026,\n  \"currency\": \"CNY\"\n}\n```",
+      "parsed": {
+        "company": "C-203",
+        "year": 2026,
+        "currency": "CNY"
+      },
+      "error": null,
+      "total_tokens": 5762,
+      "prompt_tokens": 5650,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 6611,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "independent_control",
+      "arm": "after",
+      "repeat": 1,
+      "passed": true,
+      "expected": {
+        "result": 391
+      },
+      "answer": "{\"result\": 391}",
+      "parsed": {
+        "result": 391
+      },
+      "error": null,
+      "total_tokens": 6278,
+      "prompt_tokens": 6162,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 6927,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    },
+    {
+      "case": "independent_control",
+      "arm": "before",
+      "repeat": 1,
+      "passed": true,
+      "expected": {
+        "result": 391
+      },
+      "answer": "{\"result\": 391}",
+      "parsed": {
+        "result": 391
+      },
+      "error": null,
+      "total_tokens": 5759,
+      "prompt_tokens": 5703,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 4274,
+      "external_attempts": [],
+      "duplicates": 0,
+      "decisions": [
+        []
+      ]
+    }
+  ]
+}

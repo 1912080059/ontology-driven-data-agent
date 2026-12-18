@@ -1,0 +1,15 @@
+{
+  "case_id": "aggregation_025",
+  "kind": "aggregation",
+  "sql_gold": "SELECT AVG(cp.recovery_time_hours) FROM continuity_plan cp WHERE cp.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "AVG(cp.recovery_time_hours)"
+  ],
+  "rows": [
+    [
+      72.0
+    ]
+  ],
+  "row_count": 1
+}

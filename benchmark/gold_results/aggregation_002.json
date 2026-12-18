@@ -1,0 +1,21 @@
+{
+  "case_id": "aggregation_002",
+  "kind": "aggregation",
+  "sql_gold": "SELECT p.name, SUM(sol.quantity) FROM product p INNER JOIN sales_order_line sol ON p.id = sol.product_id WHERE p.id NOT LIKE 'syn\\_%' AND sol.id NOT LIKE 'syn\\_%' GROUP BY p.name",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "SUM(sol.quantity)"
+  ],
+  "rows": [
+    [
+      "FusionServer 2288",
+      130.0
+    ],
+    [
+      "OceanStor 5300",
+      47.0
+    ]
+  ],
+  "row_count": 2
+}

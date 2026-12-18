@@ -1,0 +1,956 @@
+{
+  "started_at": "2026-09-26T13:29:56.173805+00:00",
+  "model": "qwen3.8-flash",
+  "trials": 3,
+  "new_policy": {
+    "enabled": true,
+    "history_enabled": true,
+    "context_window_tokens": "0",
+    "model_context_windows": {},
+    "output_reserve_tokens": 8192,
+    "safety_margin_tokens": 4096,
+    "trigger_ratio": 0.9,
+    "keep_recent_rounds": 2,
+    "tool_result_max_lines": 2000,
+    "tool_result_max_bytes": 51200,
+    "tool_result_max_chars": 4000,
+    "sql_max_rows": 30,
+    "tool_result_preview_rows": 5,
+    "retrieval_top_paths": 5
+  },
+  "method": "Independent live calls; alternating arm order; only compaction differs. Caches/learning disabled; provider prefix cache not controlled. Business grader compares final SQL gold projection, not answer prose. Synthetic results are diagnostic only.",
+  "gold": {
+    "multi_hop_001": {
+      "columns": [
+        "name",
+        "quantity"
+      ],
+      "rows": [
+        [
+          "智联FusionServer 2288（演示）",
+          37.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          42.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          47.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          40.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          45.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          50.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          43.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          48.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          53.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          46.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          51.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          56.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          49.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          54.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          59.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          52.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          57.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          2.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          55.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          60.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          5.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          58.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          3.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          8.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          61.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          6.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          11.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          4.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          9.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          14.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          7.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          12.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          17.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          10.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          15.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          20.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          13.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          18.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          23.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          16.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          21.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          26.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          19.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          24.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          29.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          22.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          27.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          32.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          25.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          30.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          35.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          28.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          33.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          38.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          31.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          36.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          41.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          34.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          39.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          44.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          37.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          42.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          47.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          40.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          45.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          50.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          43.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          48.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          53.0
+        ],
+        [
+          "智联FusionServer 2288（演示）",
+          46.0
+        ],
+        [
+          "智联OceanStor 5300（演示）",
+          51.0
+        ],
+        [
+          "智联FusionPoD 液冷机柜（演示）",
+          56.0
+        ],
+        [
+          "FusionServer 2288",
+          100.0
+        ],
+        [
+          "FusionServer 2288",
+          30.0
+        ],
+        [
+          "OceanStor 5300",
+          25.0
+        ],
+        [
+          "OceanStor 5300",
+          22.0
+        ]
+      ],
+      "row_count": 76,
+      "order_sensitive": false
+    },
+    "role_ambiguous_024": {
+      "columns": [
+        "name",
+        "name"
+      ],
+      "rows": [
+        [
+          "富士康",
+          "中国移动"
+        ],
+        [
+          "富士康",
+          "中国移动"
+        ]
+      ],
+      "row_count": 2,
+      "order_sensitive": false
+    },
+    "aggregation_011": {
+      "columns": [
+        "invoice_type",
+        "SUM(i.amount)"
+      ],
+      "rows": [
+        [
+          "销项",
+          3977002800.0
+        ],
+        [
+          "进项",
+          132138000.0
+        ]
+      ],
+      "row_count": 2,
+      "order_sensitive": false
+    }
+  },
+  "runs": [
+    {
+      "track": "live_business",
+      "case_id": "multi_hop_001",
+      "trial": 1,
+      "mode": "old",
+      "question": "中国移动的每条销售订单行对应的产品名称和数量分别是多少？",
+      "answer": "**当前无法回答该问题：数据服务不可用。**\n\n我尝试了以下调用，全部因后端连接被拒绝而失败（`127.0.0.1:8000` 主动拒绝连接，WinError 10061）：\n\n- `semantic_retrieval`：企业 ↔ 销售订单行、销售订单行 ↔ 产品、企业 ↔ 产品\n- `list_entities`（确认本体可用性）\n\n失败原因不是参数问题，而是本体/取数服务未启动或端口不可达，因此无法取得任何路径与字段索引，也就无法编译查询、无法按\"中国移动\"筛选销售订单行及其产品名称和数量。\n\n**结果：中国移动的销售订单行-产品名称-数量清单 → 待核实（本次未取到任何数据，不代表业务上不存在）。**\n\n建议处理方式：\n1. 启动/恢复 ontology 后端服务（默认 8000 端口）及数据库连接；\n2. 恢复后我会用一条链 `企业 → 销售订单 → 销售订单行 → 产品` 检索，按企业.name like '中国移动' 过滤，一次性输出订单行、产品名称、数量（并附订单行标识，避免同名产品混淆）。\n\n如果你希望，我也可以在你确认服务恢复后立即重试。",
+      "error": null,
+      "outcome_pass": false,
+      "verdict": {
+        "pass": false,
+        "reason": "no_final_sql"
+      },
+      "status": "success",
+      "total_tokens": 22449,
+      "prompt_tokens": 21428,
+      "cache_hit_tokens": 10240,
+      "llm_calls": 3,
+      "tool_calls": 4,
+      "duplicate_calls": 0,
+      "compactions": 0,
+      "elapsed_ms": 33710,
+      "summary": {
+        "type": "request_summary",
+        "event": "request_summary",
+        "request_id": "context_ab_1e301af24ed0",
+        "session_id": "context_ab_1e301af24ed0",
+        "status": "success",
+        "model_used": "qwen3.8-flash",
+        "total_duration_ms": 33709,
+        "total_ms": 33709,
+        "llm_ms": 25457,
+        "tools_ms": 8119,
+        "turns": 3,
+        "llm_calls": 3,
+        "tool_calls": 4,
+        "total_prompt_tokens": 21428,
+        "total_completion_tokens": 1021,
+        "total_tokens": 22449,
+        "cache_hit_tokens": 10240,
+        "cache_miss_tokens": 11188,
+        "estimated_cost_usd": 0.0,
+        "cache_hit": false,
+        "cache_kind": "",
+        "semantic_cache_similarity": null,
+        "semantic_cache_direct": false,
+        "budget_status": "ok",
+        "budget_total_tokens": 12549,
+        "budget_limits": {
+          "soft": 100000,
+          "hard": 200000,
+          "max": 300000
+        },
+        "fallback_activated": false,
+        "fallback_attempts": [],
+        "error_count": 4,
+        "timeline": [
+          {
+            "offset_ms": 1,
+            "event": "user_input"
+          },
+          {
+            "offset_ms": 9339,
+            "event": "llm_call",
+            "turn": 1,
+            "tools": [
+              "semantic_retrieval",
+              "semantic_retrieval"
+            ],
+            "duration_ms": 9334
+          },
+          {
+            "offset_ms": 11478,
+            "event": "tool_execute",
+            "turn": 1,
+            "tool": "semantic_retrieval",
+            "duration_ms": 2035,
+            "success": false,
+            "error_code": "TOOL_EXECUTION"
+          },
+          {
+            "offset_ms": 13502,
+            "event": "tool_execute",
+            "turn": 1,
+            "tool": "semantic_retrieval",
+            "duration_ms": 2021,
+            "success": false,
+            "error_code": "TOOL_EXECUTION"
+          },
+          {
+            "offset_ms": 18633,
+            "event": "llm_call",
+            "turn": 2,
+            "tools": [
+              "list_entities",
+              "semantic_retrieval"
+            ],
+            "duration_ms": 5128
+          },
+          {
+            "offset_ms": 20674,
+            "event": "tool_execute",
+            "turn": 2,
+            "tool": "list_entities",
+            "duration_ms": 2029,
+            "success": false,
+            "error_code": "TOOL_EXECUTION"
+          },
+          {
+            "offset_ms": 22710,
+            "event": "tool_execute",
+            "turn": 2,
+            "tool": "semantic_retrieval",
+            "duration_ms": 2034,
+            "success": false,
+            "error_code": "TOOL_EXECUTION"
+          },
+          {
+            "offset_ms": 33709,
+            "event": "llm_call",
+            "turn": 3,
+            "tools": [],
+            "duration_ms": 10995
+          }
+        ],
+        "llm_turns": [
+          {
+            "turn": 1,
+            "model": "qwen3.8-flash",
+            "duration_ms": 9334,
+            "prompt_tokens": 5309,
+            "completion_tokens": 390,
+            "total_tokens": 5699,
+            "cache_hit_tokens": 0,
+            "tools_requested": [
+              "semantic_retrieval",
+              "semantic_retrieval"
+            ]
+          },
+          {
+            "turn": 2,
+            "model": "qwen3.8-flash",
+            "duration_ms": 5128,
+            "prompt_tokens": 7274,
+            "completion_tokens": 99,
+            "total_tokens": 7373,
+            "cache_hit_tokens": 5120,
+            "tools_requested": [
+              "list_entities",
+              "semantic_retrieval"
+            ]
+          },
+          {
+            "turn": 3,
+            "model": "qwen3.8-flash",
+            "duration_ms": 10995,
+            "prompt_tokens": 8845,
+            "completion_tokens": 532,
+            "total_tokens": 9377,
+            "cache_hit_tokens": 5120,
+            "tools_requested": []
+          }
+        ],
+        "tool_steps": [
+          {
+            "turn": 1,
+            "tool": "semantic_retrieval",
+            "success": false,
+            "duration_ms": 2035,
+            "error_code": "TOOL_EXECUTION"
+          },
+          {
+            "turn": 1,
+            "tool": "semantic_retrieval",
+            "success": false,
+            "duration_ms": 2021,
+            "error_code": "TOOL_EXECUTION"
+          },
+          {
+            "turn": 2,
+            "tool": "list_entities",
+            "success": false,
+            "duration_ms": 2029,
+            "error_code": "TOOL_EXECUTION"
+          },
+          {
+            "turn": 2,
+            "tool": "semantic_retrieval",
+            "success": false,
+            "duration_ms": 2034,
+            "error_code": "TOOL_EXECUTION"
+          }
+        ],
+        "message_preview": "中国移动的每条销售订单行对应的产品名称和数量分别是多少？",
+        "answer_preview": "**当前无法回答该问题：数据服务不可用。** 我尝试了以下调用，全部因后端连接被拒绝而失败（`127.0.0.1:8000` 主动拒绝连接，WinError 10061）： - `semantic_retrieval`：企业 ↔ 销售订单行...",
+        "execution": {
+          "request_id": "context_ab_1e301af24ed0",
+          "revision": 16,
+          "elapsed_ms": 33718,
+          "remaining_ms": 86282,
+          "timeout_ms": 120000,
+          "max_tool_calls": 20,
+          "tool_calls": 4,
+          "stop_reason": null,
+          "stop_code": null,
+          "cancellation_requested": false,
+          "in_flight": null,
+          "queue_wait_ms": 15,
+          "state": "completed",
+          "status": "success",
+          "cooperative": true
+        },
+        "experience_ids": []
+      },
+      "observations": [
+        {
+          "tool": "semantic_retrieval",
+          "success": false,
+          "params": {
+            "entities": [
+              "企业",
+              "销售订单行"
+            ]
+          },
+          "sql": null,
+          "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Max retries exceeded with url: /ontology/semantic-retrieval (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。\"))"
+        },
+        {
+          "tool": "semantic_retrieval",
+          "success": false,
+          "params": {
+            "entities": [
+              "销售订单行",
+              "产品"
+            ]
+          },
+          "sql": null,
+          "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Max retries exceeded with url: /ontology/semantic-retrieval (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。\"))"
+        },
+        {
+          "tool": "list_entities",
+          "success": false,
+          "params": {},
+          "sql": null,
+          "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Max retries exceeded with url: /ontology/objectTypes (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。\"))"
+        },
+        {
+          "tool": "semantic_retrieval",
+          "success": false,
+          "params": {
+            "entities": [
+              "企业",
+              "产品"
+            ]
+          },
+          "sql": null,
+          "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Max retries exceeded with url: /ontology/semantic-retrieval (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。\"))"
+        }
+      ],
+      "sql": "",
+      "decisions": [
+        [
+          {
+            "tool": "semantic_retrieval",
+            "params": {
+              "entities": [
+                "企业",
+                "销售订单行"
+              ]
+            }
+          },
+          {
+            "tool": "semantic_retrieval",
+            "params": {
+              "entities": [
+                "销售订单行",
+                "产品"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "tool": "list_entities",
+            "params": {}
+          },
+          {
+            "tool": "semantic_retrieval",
+            "params": {
+              "entities": [
+                "企业",
+                "产品"
+              ]
+            }
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "track": "live_business",
+      "case_id": "multi_hop_001",
+      "trial": 1,
+      "mode": "new",
+      "question": "中国移动的每条销售订单行对应的产品名称和数量分别是多少？",
+      "answer": "当前无法完成这次查询。\n\n**执行情况**\n- 本体检索服务（`/ontology/semantic-retrieval`）与实体类型接口（`/ontology/objectTypes`）均连接被拒绝（后端 127.0.0.1:8000 未响应），已连续多次失败。\n- 由于拿不到「企业 → 销售订单 → 销售订单行 → 产品」的路径句柄（path_id / field_index），无法按规则编译并执行取数 SQL；我也不能凭猜测编写字段名或 SQL 来绕过。\n\n**因此**：中国移动的销售订单行、产品名称与数量，本次未查询到任何数据。这只代表\"未取到数据\"，不代表业务上不存在。\n\n**建议**\n1. 确认本体/取数后端服务已启动并监听 8000 端口后重试（我可以立即重跑同样的检索+取数）。\n2. 服务恢复后，我会执行：检索 `[\"企业\",\"产品\"]` 补全中间的销售订单/销售订单行节点 → 在同一条路径上按 `企业.name = 中国移动` 过滤 → 输出销售订单行编号、产品名称、数量（若\"中国移动\"存在多个匹配主体，我会先列出候选让你确认，避免取错对象）。",
+      "error": null,
+      "outcome_pass": false,
+      "verdict": {
+        "pass": false,
+        "reason": "no_final_sql"
+      },
+      "status": "success",
+      "total_tokens": 27539,
+      "prompt_tokens": 26882,
+      "cache_hit_tokens": 20480,
+      "llm_calls": 4,
+      "tool_calls": 3,
+      "duplicate_calls": 0,
+      "compactions": 0,
+      "elapsed_ms": 30050,
+      "summary": {
+        "type": "request_summary",
+        "event": "request_summary",
+        "request_id": "context_ab_b9b4ff0c44d9",
+        "session_id": "context_ab_b9b4ff0c44d9",
+        "status": "success",
+        "model_used": "qwen3.8-flash",
+        "total_duration_ms": 30049,
+        "total_ms": 30049,
+        "llm_ms": 23947,
+        "tools_ms": 6088,
+        "turns": 4,
+        "llm_calls": 4,
+        "tool_calls": 3,
+        "total_prompt_tokens": 26882,
+        "total_completion_tokens": 657,
+        "total_tokens": 27539,
+        "cache_hit_tokens": 20480,
+        "cache_miss_tokens": 6402,
+        "estimated_cost_usd": 0.0,
+        "cache_hit": false,
+        "cache_kind": "",
+        "semantic_cache_similarity": null,
+        "semantic_cache_direct": false,
+        "budget_status": "ok",
+        "budget_total_tokens": 7739,
+        "budget_limits": {
+          "soft": 100000,
+          "hard": 200000,
+          "max": 300000
+        },
+        "fallback_activated": false,
+        "fallback_attempts": [],
+        "error_count": 3,
+        "timeline": [
+          {
+            "offset_ms": 0,
+            "event": "user_input"
+          },
+          {
+            "offset_ms": 9064,
+            "event": "llm_call",
+            "turn": 1,
+            "tools": [
+              "semantic_retrieval"
+            ],
+            "duration_ms": 9063
+          },
+          {
+            "offset_ms": 11093,
+            "event": "tool_execute",
+            "turn": 1,
+            "tool": "semantic_retrieval",
+            "duration_ms": 2026,
+            "success": false,
+            "error_code": "TOOL_EXECUTION"
+          },
+          {
+            "offset_ms": 14497,
+            "event": "llm_call",
+            "turn": 2,
+            "tools": [
+              "semantic_retrieval"
+            ],
+            "duration_ms": 3402
+          },
+          {
+            "offset_ms": 16530,
+            "event": "tool_execute",
+            "turn": 2,
+            "tool": "semantic_retrieval",
+            "duration_ms": 2032,
+            "success": false,
+            "error_code": "TOOL_EXECUTION"
+          },
+          {
+            "offset_ms": 20127,
+            "event": "llm_call",
+            "turn": 3,
+            "tools": [
+              "list_entities"
+            ],
+            "duration_ms": 3594
+          },
+          {
+            "offset_ms": 22159,
+            "event": "tool_execute",
+            "turn": 3,
+            "tool": "list_entities",
+            "duration_ms": 2030,
+            "success": false,
+            "error_code": "TOOL_EXECUTION"
+          },
+          {
+            "offset_ms": 30049,
+            "event": "llm_call",
+            "turn": 4,
+            "tools": [],
+            "duration_ms": 7888
+          }
+        ],
+        "llm_turns": [
+          {
+            "turn": 1,
+            "model": "qwen3.8-flash",
+            "duration_ms": 9063,
+            "prompt_tokens": 5309,
+            "completion_tokens": 218,
+            "total_tokens": 5527,
+            "cache_hit_tokens": 5120,
+            "tools_requested": [
+              "semantic_retrieval"
+            ]
+          },
+          {
+            "turn": 2,
+            "model": "qwen3.8-flash",
+            "duration_ms": 3402,
+            "prompt_tokens": 6316,
+            "completion_tokens": 53,
+            "total_tokens": 6369,
+            "cache_hit_tokens": 5120,
+            "tools_requested": [
+              "semantic_retrieval"
+            ]
+          },
+          {
+            "turn": 3,
+            "model": "qwen3.8-flash",
+            "duration_ms": 3594,
+            "prompt_tokens": 7205,
+            "completion_tokens": 75,
+            "total_tokens": 7280,
+            "cache_hit_tokens": 5120,
+            "tools_requested": [
+              "list_entities"
+            ]
+          },
+          {
+            "turn": 4,
+            "model": "qwen3.8-flash",
+            "duration_ms": 7888,
+            "prompt_tokens": 8052,
+            "completion_tokens": 311,
+            "total_tokens": 8363,
+            "cache_hit_tokens": 5120,
+            "tools_requested": []
+          }
+        ],
+        "tool_steps": [
+          {
+            "turn": 1,
+            "tool": "semantic_retrieval",
+            "success": false,
+            "duration_ms": 2026,
+            "error_code": "TOOL_EXECUTION"
+          },
+          {
+            "turn": 2,
+            "tool": "semantic_retrieval",
+            "success": false,
+            "duration_ms": 2032,
+            "error_code": "TOOL_EXECUTION"
+          },
+          {
+            "turn": 3,
+            "tool": "list_entities",
+            "success": false,
+            "duration_ms": 2030,
+            "error_code": "TOOL_EXECUTION"
+          }
+        ],
+        "message_preview": "中国移动的每条销售订单行对应的产品名称和数量分别是多少？",
+        "answer_preview": "当前无法完成这次查询。 **执行情况** - 本体检索服务（`/ontology/semantic-retrieval`）与实体类型接口（`/ontology/objectTypes`）均连接被拒绝（后端 127.0.0.1:8000 未响...",
+        "execution": {
+          "request_id": "context_ab_b9b4ff0c44d9",
+          "revision": 16,
+          "elapsed_ms": 30047,
+          "remaining_ms": 89953,
+          "timeout_ms": 120000,
+          "max_tool_calls": 20,
+          "tool_calls": 3,
+          "stop_reason": null,
+          "stop_code": null,
+          "cancellation_requested": false,
+          "in_flight": null,
+          "queue_wait_ms": 0,
+          "state": "completed",
+          "status": "success",
+          "cooperative": true
+        },
+        "experience_ids": []
+      },
+      "observations": [
+        {
+          "tool": "semantic_retrieval",
+          "success": false,
+          "params": {
+            "entities": [
+              "企业",
+              "产品"
+            ]
+          },
+          "sql": null,
+          "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Max retries exceeded with url: /ontology/semantic-retrieval (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。\"))"
+        },
+        {
+          "tool": "semantic_retrieval",
+          "success": false,
+          "params": {
+            "entities": [
+              "企业",
+              "产品"
+            ]
+          },
+          "sql": null,
+          "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Max retries exceeded with url: /ontology/semantic-retrieval (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。\"))"
+        },
+        {
+          "tool": "list_entities",
+          "success": false,
+          "params": {},
+          "sql": null,
+          "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Max retries exceeded with url: /ontology/objectTypes (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。\"))"
+        }
+      ],
+      "sql": "",
+      "decisions": [
+        [
+          {
+            "tool": "semantic_retrieval",
+            "params": {
+              "entities": [
+                "企业",
+                "产品"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "tool": "semantic_retrieval",
+            "params": {
+              "entities": [
+                "企业",
+                "产品"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "tool": "list_entities",
+            "params": {}
+          }
+        ],
+        []
+      ]
+    }
+  ]
+}

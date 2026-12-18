@@ -1,0 +1,11 @@
+# Redis 连接配置
+# 将 enabled 改为 false 可完全禁用 Redis，退化为纯内存模式
+
+enabled: true
+host: "localhost"
+port: 6379
+db: 0
+password: null             # 有密码时填字符串，无密码保持 null
+socket_connect_timeout: 2  # 连接超时秒数（避免无 Redis 时卡顿）
+decode_responses: true
+session_ttl: 86400         # 会话 TTL（秒），默认 24 小时

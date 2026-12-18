@@ -1,0 +1,169 @@
+# ── 提示 ────────────────────────────────────────────────────────────────
+# 敏感信息（api_key 等）已移至 .env 文件，此文件仅保留非敏感默认值。
+# 环境变量会覆盖以下同名字段，详见 .env.example。
+# ────────────────────────────────────────────────────────────────────────
+
+# ── 记忆管理配置 ──────────────────────────────────────────────────────
+memory:
+  history_policy: full         # 默认保留完整对话；summary 为显式启用的旧摘要/回查模式
+  compress_threshold: 12        # 仅 summary 模式使用
+  keep_recent_turns: 1          # 仅 summary 模式使用
+  summary_mode: extractive      # 确定性摘录，不额外调用模型生成摘要
+  summary_max_chars: 1500      # 摘要最大字符数
+
+# ── 可观测性配置 ──────────────────────────────────────────────────────
+observability:
+  trace_enabled: true
+  log_user_message: true
+  trace_log_path: "logs/trace.jsonl"
+
+# DeepSeek 官方价格（人民币/百万 tokens，2026-08-19）。
+# 高峰时段为北京时间 09:00-12:00、14:00-18:00，其余为空闲时段。
+cost:
+  currency: "CNY"
+  default_model: "deepseek-v4-flash"
+  peak_periods:
+    - ["09:00", "12:00"]
+    - ["14:00", "18:00"]
+  models:
+    deepseek-v4-flash:
+      off_peak: {prompt: 1.5, prompt_cache_hit: 0.05, completion: 4.5}
+      peak: {prompt: 3.0, prompt_cache_hit: 0.10, completion: 9.0}
+    deepseek-v4-pro:
+      off_peak: {prompt: 4.5, prompt_cache_hit: 0.15, completion: 13.5}
+      peak: {prompt: 9.0, prompt_cache_hit: 0.30, completion: 27.0}
+
+# ── 缓存配置 ──────────────────────────────────────────────────────────
+# 语义缓存安全护栏（harden-semantic-cache）：
+#   1) 意图门控：WRITE 意图问题不走缓存也不入缓存（纯余弦无法区分"查询/删除"，相似度可达 0.99）
+#   2) 写后失效：写工具（func_execute/add_action/写 SQL）成功后清空该 session 缓存，保证写后读一致
+#   评估结论：写意图干扰误命中 3.0%→0.0%，READ 复述召回损失 0.0pp（eval/reports/semantic_cache_intent_guard_*.md）
+#   残留风险：READ 实体替换误命中（如"销售订单"→"采购订单"）由 direct_threshold 以下的 partial 模式 LLM 复核兜底
+cache:
+  semantic:
+    enabled: "${SEMANTIC_CACHE_ENABLED:-true}"
+    scope: "session"
+    ttl_seconds: 1800
+    threshold: 0.88
+    direct_threshold: 0.95
+    max_size: 200
+    embedding_provider: "openai_compatible"
+    embedding_model: "qwen3.7-text-embedding"
+    embedding_base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    embedding_api_key: "${EMBEDDING_API_KEY:-}"
+    embedding_timeout: 5
+
+# ── 计划缓存配置（add-plan-cache）─────────────────────────────────────
+# 命中即绕过 LLM 的确定性快路径：key=问题向量，缓存已验证轨迹的「计划模板」
+# （valid_paths + SQL 模板 + 变量槽位），命中后代码重放、确定性填槽、绕过 ≈10s LLM 往返。
+# 快但危险：短路前过多重正交校验（相似度/读写意图/槽位可绑定/置信度），任一不过即降级。
+# 默认安全：enabled=false 时行为与引入前完全一致；无 Redis 时进程内降级。
+plan_cache:
+  enabled: "${PLAN_CACHE_ENABLED:-false}"   # 默认关闭：开启前需 eval 标定阈值
+  scope: "session"                          # session=会话隔离（首版）| tenant=租户级
+  threshold: 0.6                            # 相似度粗筛下限（主判据是结构模板；换实体余弦仅≈0.72，故放宽）
+  min_confidence: 0.6                       # 综合置信度下限（保留兼容；命中由结构模板决定）
+  ttl_seconds: 1800                         # 计划条目存活时间
+  max_size: 200                             # 每 scope 计划条目上限（超出淘汰最旧）
+
+# 精确问题的已验证计划：离线核对 gold 后才写入目录，默认关闭。
+verified_plans:
+  enabled: false
+  catalog_file: "logs/verified_plans.jsonl"
+
+# ── Token 预算配置 ───────────────────────────────────────────────────
+budget:
+  enabled: true
+  soft_limit: 100000    # dsv4 便宜，警告线放宽；单请求约 50~60k，soft 到达说明会话已跑过 2 次完整链路
+  hard_limit: 200000    # fallback_model 为空时仅告警；主力模型已是低价 dsv4，降级空间有限
+  max_limit: 300000     # 失控熔断线（防徘徊循环，与价格无关）；多跳已稳定 3 步收敛，此线基本只防病态会话
+  fallback_model: ""          # 为空时只告警，不自动切模型
+  warn_once_per_session: true
+  estimate_when_usage_missing: true
+  cache_hit_discount: 0.033333  # 前缀缓存命中的 prompt token 按官方价折算计入预算（flash：命中/未命中 = 1/30）；
+                              # cache-friendly-context 后上下文只增不减，原始 token 虚高，按有效成本计数
+
+# ── 上下文压缩与工具结果裁剪（reduce-token-cost）─────────────────────
+# 工具结果预览照常；同一问题内仅在接近明确配置的模型容量时精简冗余。
+# 容量未知（0）时保留完整任务过程，不再使用固定 12K 阈值。
+context_compaction:
+  enabled: true
+  history_enabled: true       # 可独立关闭任务内压缩，不影响工具结果预览
+  context_window_tokens: "${LLM_CONTEXT_WINDOW_TOKENS:-0}" # 填部署实际总窗口，非累计用量
+  model_context_windows: {}   # 按实际模型名覆盖容量，降级模型也应配置
+  output_reserve_tokens: 8192
+  safety_margin_tokens: 4096
+  trigger_ratio: 0.9          # (总窗口 - 输出预留 - 安全余量) × 比例
+  keep_recent_rounds: 2        # 循环内保留全文的最近轮数
+  tool_result_max_lines: 2000  # 工具结果入场截断：最大行数（整行截断）
+  tool_result_max_bytes: 51200 # 工具结果入场截断：最大字节数（UTF-8）
+  tool_result_max_chars: 4000  # 任意工具结果文本硬上限（semantic_retrieval/query_data 豁免）
+  sql_max_rows: 30             # query_data 结果集行数上限（format 出口兜底裁剪）
+  tool_result_preview_rows: 5  # 模型仅看样例；本次查询返回的完整数据由前端表格展示
+  retrieval_top_paths: 5       # semantic_retrieval 保留路径数
+
+query_presentation:
+  enabled: true
+
+read_optimization:
+  resume_enabled: true
+  budget_reflection: false    # 预算告警不额外调用模型反思；容量压缩独立判断
+
+# ── 句柄传参配置（handle-passing-tool-io）───────────────────────
+# semantic_retrieval/query_data 完整结果存服务端，LLM 只见句柄 + 摘要视图
+handle_passing:
+  enabled: true                # false 时回退值传递（不注册句柄、不展开）
+  ttl_seconds: 1800            # 句柄缓存存活时间；过期后引导 LLM 重新检索
+  summary_mode: "slim"         # slim=保留完整字段结构 | minimal=仅 名称+字段清单
+
+# ── 经验记忆配置（curated-skills）────────────────────────────────────
+# 相关的只读候选经验可限量试用；写任务只注入 verified 经验。
+experience:
+  enabled: "${EXPERIENCE_ENABLED:-true}"
+  store_file: "logs/experience.jsonl"
+  rules_file: "config/experience_rules.md"
+  max_rules: 10               # 注入的正式规则条数上限
+  max_inject_chars: 800       # 规则与 verified Skill 的总字符上限
+  reflect_max_per_session: 1  # 每会话最多一次额外 LLM 反思，控制隐藏成本
+  distill_min_cluster_size: 3 # 同类失败至少累计 3 条才调用 LLM 蒸馏
+  candidate_retention_days: 30
+  candidate_trial_enabled: false  # 候选默认只沉淀；配对评测中显式开启试用
+  episodic_top_k: 2
+  retire_min_trials: 4
+  retire_win_rate: 0.5
+  promotion_min_cases: 10      # 独立配对题至少 10 道，且仅单经验注入才归因
+  promotion_min_wins: 2        # 至少 2 道由错变对
+  promotion_max_losses: 0     # 不允许由对变错
+  promotion_min_utility: 1.0  # utility=wins-2*losses；准确率优先于成本
+  learned_skills_enabled: true
+  learned_skills_dir: "skills/learned"
+  learned_skill_max_entries: 2
+  learned_skill_max_chars: 600
+
+# ── 工具后端配置 ───────────────────────────────────────────────────────
+tool_backend: "local"
+
+# ── LLM 默认配置（api_key 请通过环境变量 LLM_API_KEY 设置）────────────
+# 以下所有值均可被同名环境变量覆盖：
+#   LLM_PROVIDER / LLM_API_MODE / LLM_BASE_URL / LLM_API_KEY / LLM_MODEL
+provider: "openai"
+api_mode: "responses"         # 默认使用 Responses；设为 chat 可即时回退
+base_url: ""
+api_key: ""                    # ← 通过 LLM_API_KEY 环境变量设置
+model: ""
+timeout: 60
+verify_ssl: true
+
+# ── 可选模型降级链 ───────────────────────────────────────────────────
+# 保持上方扁平配置作为 primary；fallback 缺字段时继承 primary。
+models:
+  fallbacks:
+    - model: "${LLM_FALLBACK_MODEL:-deepseek-v4-pro}"
+      base_url: "${LLM_FALLBACK_BASE_URL:-https://api.deepseek.com}"
+      api_mode: "chat"        # DeepSeek fallback 不假定支持 Responses
+  # 示例：
+  # fallbacks:
+  #   - model: "backup-model"
+  #     base_url: "https://backup-endpoint.example.com/v1"
+  #     api_key: "${FALLBACK_API_KEY}"
+  #     timeout: 30

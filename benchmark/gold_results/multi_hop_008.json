@@ -1,0 +1,21 @@
+{
+  "case_id": "multi_hop_008",
+  "kind": "multi_hop",
+  "sql_gold": "SELECT o.description, wc.name FROM product p INNER JOIN routing r ON p.id = r.product_id INNER JOIN operation o ON r.id = o.routing_id INNER JOIN work_center wc ON o.work_center_id = wc.id WHERE p.name = 'FusionServer 2288' AND p.id NOT LIKE 'syn\\_%' AND r.id NOT LIKE 'syn\\_%' AND o.id NOT LIKE 'syn\\_%' AND wc.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "description",
+    "name"
+  ],
+  "rows": [
+    [
+      "主板贴片",
+      "SMT 贴片车间"
+    ],
+    [
+      "整机组装",
+      "整机组装车间"
+    ]
+  ],
+  "row_count": 2
+}

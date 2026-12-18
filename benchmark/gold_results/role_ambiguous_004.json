@@ -1,0 +1,17 @@
+{
+  "case_id": "role_ambiguous_004",
+  "kind": "role_ambiguous",
+  "sql_gold": "SELECT c.name, ap.outstanding_amount FROM account_payable ap INNER JOIN company c ON ap.supplier_id = c.id WHERE ap.id NOT LIKE 'syn\\_%' AND c.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "outstanding_amount"
+  ],
+  "rows": [
+    [
+      "富士康",
+      189000.0
+    ]
+  ],
+  "row_count": 1
+}

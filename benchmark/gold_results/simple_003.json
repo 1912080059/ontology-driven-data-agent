@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_003",
+  "kind": "simple",
+  "sql_gold": "SELECT wc.name FROM equipment e INNER JOIN work_center wc ON e.work_center_id = wc.id WHERE e.name = '高速贴片机 A1' AND e.id NOT LIKE 'syn\\_%' AND wc.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "SMT 贴片车间"
+    ]
+  ],
+  "row_count": 1
+}

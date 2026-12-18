@@ -1,0 +1,15 @@
+{
+  "case_id": "simple_007",
+  "kind": "simple",
+  "sql_gold": "SELECT i.name FROM company c INNER JOIN industry i ON c.industry_id = i.id WHERE c.name = '超聚变' AND c.id NOT LIKE 'syn\\_%' AND i.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name"
+  ],
+  "rows": [
+    [
+      "服务器"
+    ]
+  ],
+  "row_count": 1
+}

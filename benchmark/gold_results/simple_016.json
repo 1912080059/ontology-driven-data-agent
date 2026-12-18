@@ -1,0 +1,17 @@
+{
+  "case_id": "simple_016",
+  "kind": "simple",
+  "sql_gold": "SELECT m.name, i.available_qty FROM inventory i INNER JOIN material m ON i.material_id = m.id WHERE i.id = 'inv001' AND i.id NOT LIKE 'syn\\_%' AND m.id NOT LIKE 'syn\\_%'",
+  "order_sensitive": false,
+  "columns": [
+    "name",
+    "available_qty"
+  ],
+  "rows": [
+    [
+      "服务器主板",
+      420.0
+    ]
+  ],
+  "row_count": 1
+}
