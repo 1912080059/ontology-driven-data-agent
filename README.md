@@ -12,6 +12,7 @@
 [![Vitest](https://img.shields.io/badge/Vitest-126%20passed-6E9F18?logo=vitest&logoColor=white)](#-测试与评测)
 [![Pytest](https://img.shields.io/badge/Pytest-1099%20passed-0A9EDC?logo=pytest&logoColor=white)](#-测试与评测)
 [![Frontend CI](https://github.com/1912080059/ontology-driven-data-agent/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/1912080059/ontology-driven-data-agent/actions/workflows/frontend-ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <img src="docs/images/home.png" alt="本体驱动数据智能体工作台" width="100%" />
 
@@ -362,3 +363,9 @@ npm run build
 - 行为评测为离线脚本 I/O，证明程序行为契约，不代表真实模型准确率；NL2SQL benchmark 的正式全量 baseline 与多 trial 仍在完善
 - 演示库包含大量明确标记的虚构演示数据（如「华辰计算科技（演示）」）
 - 浏览器构建产物中的 `VITE_AGENT_API_KEY` 是公开的演示值；生产部署请先实现服务端用户认证与访问控制
+
+---
+
+## License
+
+[MIT](LICENSE) © 2026 1912080059
