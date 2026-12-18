@@ -40,20 +40,24 @@ def load_sql_generator():
         sys.path.remove(backend_path)
 
 
-def load_semantic_retrieval():
+def load_semantic_retrieval_module():
     spec = importlib.util.spec_from_file_location(
         "semantic_retrieval_api", ROOT / "ontology_backend" / "语义检索链路接口.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.semantic_retrieval
+    return module
+
+
+def load_semantic_retrieval():
+    return load_semantic_retrieval_module().semantic_retrieval
 
 
 def test_ontology_has_target_scale_and_unique_identifiers():
     ontology, _ = load_documents()
 
     assert len(ontology["object_types"]) == 80
-    assert len(ontology["relation_types"]) == 141
+    assert len(ontology["relation_types"]) == 146
 
     value_groups = [
         [item["id"] for item in ontology["object_types"]],
@@ -184,6 +188,54 @@ def test_purchase_supplier_and_meeting_plan_use_reference_columns():
     relations = {r['name']: r for r in ontology['relation_types']}
     assert relations['属于供应商']['mapping_rules'][0]['source_property']['name'] == 'supplier_id'
     assert relations['生产计划_关系']['mapping_rules'][0]['source_property']['name'] == 'production_plan_id'
+
+
+def test_new_foreign_key_relations_are_modeled_on_real_columns():
+    ontology, _ = load_documents()
+    relations = {r['name']: r for r in ontology['relation_types']}
+
+    expected = {
+        '风险事件责任供应商': (
+            'sc_ext_object_017', 'd7as8cns4dvhfhl3jf00', 'supplier_id', 'id',
+        ),
+        '生产工单产出产品': (
+            'd7aslbfs4dvhfhl3jfj0', 'd7as8nfs4dvhfhl3jf10', 'product_id', 'id',
+        ),
+        '发货单所属销售订单': (
+            'd7asq7ns4dvhfhl3jfug', 'd7asoh7s4dvhfhl3jfq0', 'sales_order_id', 'id',
+        ),
+        '生产工单采用工艺路线': (
+            'd7aslbfs4dvhfhl3jfj0', 'd7aslofs4dvhfhl3jfk0', 'routing_id', 'id',
+        ),
+        '产成品入库来源于工单': (
+            'd7asnnns4dvhfhl3jfo0', 'd7aslbfs4dvhfhl3jfj0', 'work_order_id', 'id',
+        ),
+    }
+
+    objects = {item['id']: item for item in ontology['object_types']}
+    for name, (source_id, target_id, source_field, target_field) in expected.items():
+        rel = relations[name]
+        assert rel['source_object_type_id'] == source_id
+        assert rel['target_object_type_id'] == target_id
+        rule = rel['mapping_rules'][0]
+        assert rule['source_property']['name'] == source_field
+        assert rule['target_property']['name'] == target_field
+        assert rel.get('optional_target') is False
+        assert source_field in {p['name'] for p in objects[source_id]['data_properties']}
+        assert target_field in {p['name'] for p in objects[target_id]['data_properties']}
+
+
+def test_risk_event_supplier_relation_maps_to_supplier_role():
+    module = load_semantic_retrieval_module()
+    assert module.ENTERPRISE_RELATION_ROLES['风险事件责任供应商'] == 'supplier'
+    # 既有发货（销售订单行→发货单）关系保持原样，不被新直连关系覆盖
+    relations = {r['name']: r for r in json.loads(
+        ONTOLOGY_PATH.read_text(encoding='utf-8')
+    )['relation_types']}
+    legacy = relations['发货']
+    rule = legacy['mapping_rules'][0]
+    assert rule['source_property']['name'] == 'sales_order_id'
+    assert rule['target_property']['name'] == 'sales_order_id'
 
 
 def test_shipment_relation_joins_on_sales_order_id_and_filters_synthetic_rows():

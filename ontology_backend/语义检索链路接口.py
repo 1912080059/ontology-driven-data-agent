@@ -37,6 +37,7 @@ ENTERPRISE_RELATION_ROLES = {
     "供应商整改责任企业": "supplier",
     "供应商持有资质": "supplier",
     "应付账款对应供应商": "supplier",
+    "风险事件责任供应商": "supplier",
     "属于企业客户": "customer",
     "客户提出需求": "customer",
     "退货客户": "customer",
@@ -55,6 +56,25 @@ BOM_PRODUCT_RELATIONS = {
     "物料清单对应产品",
 }
 
+def _star_center_score(edge_dirs: List[str]) -> int:
+    """等长最短路径的确定性择优评分。
+
+    对每个中间节点观察其两侧边的方向：
+    - backward→forward：中间节点在两条边上都是 source（星型事实中心，同一单据多张外键），加分；
+    - forward→backward：中间节点在两条边上都是 target（共享维度枢纽），扣分；
+    - 其余方向组合不加分。
+    评分越高越优先；同分时保留 BFS 先到达的路径，保证结果确定性。
+    """
+    score = 0
+    for i in range(1, len(edge_dirs)):
+        prev_dir, next_dir = edge_dirs[i - 1], edge_dirs[i]
+        if prev_dir == "backward" and next_dir == "forward":
+            score += 1
+        elif prev_dir == "forward" and next_dir == "backward":
+            score -= 1
+    return score
+
+
 PRODUCT_ATTRIBUTION_REQUIRED_RELATIONS = {
     frozenset({"物料", "产品"}): BOM_PRODUCT_RELATIONS,
     frozenset({"供应商资质", "产品"}): BOM_PRODUCT_RELATIONS,
@@ -71,6 +91,282 @@ PRODUCT_ATTRIBUTION_REQUIRED_RELATIONS = {
         "销售产品",
     },
 }
+
+# ===================== 分支（星型/树形）路径 =====================
+def _branch_tree_candidates(graph, obj_name_to_id, obj_id_to_name, concepts,
+                            required_relations, heur, max_hops):
+    """以每个目标概念为候选 hub，BFS 求 hub→各目标最短路径并集树。
+
+    返回候选列表，每项 {"hub": 概念名, "edges": [(src_id, dst_id, rel_name), ...]}。
+    剪枝规则与线性检索一致：企业节点只作叶子、不在企业上切换角色；
+    同一分支路径内不重复进入同一对象类型，避免成环。
+    hub 按 concepts 原始顺序尝试，保证确定性择优。
+    """
+    target_set = set(concepts)
+    candidates = []
+    for hub_name in concepts:
+        hub_id = obj_name_to_id[hub_name]
+        # BFS：(当前节点, 已走节点 id 序列, 关系名, 方向, 进入角色)
+        q = deque([(hub_id, [hub_id], [], [], None)])
+        visited = {(hub_id, None)}
+        reached = {}  # 目标 id -> (ids, rels, dirs)
+
+        while q:
+            cid, ids, rels, dirs, in_role = q.popleft()
+            cname = obj_id_to_name.get(cid)
+            if cname in target_set and cid not in reached:
+                reached[cid] = (ids, rels, dirs)
+
+            if len(rels) >= max_hops:
+                continue
+
+            # 企业只作叶子：不从企业节点继续中转（角色塌缩捷径）
+            if heur.role_pruning and cname == "企业":
+                continue
+
+            for rel_name, nid, d in graph.get(cid, []):
+                nname = obj_id_to_name.get(nid)
+                if not nname:
+                    continue
+
+                # 进入企业时记录其业务角色，供序列化阶段按角色拆成独立实例
+                out_role = None
+                if heur.role_pruning and nname == "企业":
+                    out_role = ENTERPRISE_RELATION_ROLES.get(rel_name)
+
+                # 同一分支路径内不重复对象类型，避免绕环
+                if nid in ids:
+                    continue
+
+                key = (nid, out_role)
+                if key in visited:
+                    continue
+                visited.add(key)
+                q.append((nid, ids + [nid], rels + [rel_name], dirs + [d], out_role))
+
+        if len(reached) < len(target_set):
+            continue
+
+        # 并集树：每条父边只保留一次；方向按本体 source/target 记录
+        tree_edges = {}
+        for tid, (ids, rels, dirs) in reached.items():
+            for i, rel in enumerate(rels):
+                u, v = ids[i], ids[i + 1]
+                if dirs[i] == "forward":
+                    src, dst = u, v
+                else:
+                    src, dst = v, u
+                tree_edges[(src, dst, rel)] = (src, dst, rel)
+
+        if len(tree_edges) > max_hops:
+            continue
+
+        if not required_relations.issubset({rel for _, _, rel in tree_edges.values()}):
+            continue
+
+        candidates.append({"hub": hub_name, "edges": list(tree_edges.values())})
+
+    return candidates
+
+
+def _serialize_tree(tree_edges, graph, obj_id_to_name, obj_name_to_props, heur):
+    """把并集树序列化为带分支的 path dict。
+
+    - 树直径作为主路径；其余边进入 extra_joins；
+    - 主路径节点在前，分支节点按层序确定性追加；
+    - 企业按角色拆成独立实例：同一企业对象类被不同角色连入时不塌缩为一个节点；
+    - 目标含「企业」时，在树叶子/端点上补出未使用角色的企业分支叶子（最多 2 个）。
+    """
+    edges = list(tree_edges)
+
+    def _inst(nid, role):
+        if obj_id_to_name.get(nid) == "企业":
+            return ("e", nid, role)
+        return ("o", nid)
+
+    def _name(inst):
+        return obj_id_to_name[inst[1]] if inst[0] == "o" else "企业"
+
+    # 邻接表按实例建立；企业实例按进入角色区分
+    adj = {}
+    edge_instances = []  # (inst_src, inst_dst, rel, src_id, dst_id)
+    for src, dst, rel in edges:
+        role = ENTERPRISE_RELATION_ROLES.get(rel)
+        si, di = _inst(src, role), _inst(dst, role)
+        adj.setdefault(si, []).append((di, rel, "forward"))
+        adj.setdefault(di, []).append((si, rel, "backward"))
+        edge_instances.append((si, di, rel, src, dst))
+
+    all_insts = sorted(adj.keys(), key=lambda x: (_name(x), str(x)))
+    order = {n: i for i, n in enumerate(all_insts)}
+
+    def _bfs_farthest(start):
+        dist = {start: 0}
+        parent = {start: None}
+        q = deque([start])
+        while q:
+            c = q.popleft()
+            for nb, _, _ in adj[c]:
+                if nb not in dist:
+                    dist[nb] = dist[c] + 1
+                    parent[nb] = c
+                    q.append(nb)
+        far = max(dist, key=lambda x: (dist[x], -order[x]))
+        path = []
+        cur = far
+        while cur is not None:
+            path.append(cur)
+            cur = parent[cur]
+        return path[::-1]
+
+    # 直径：两次 BFS，确定性按节点顺序打破平局
+    first_end = _bfs_farthest(all_insts[0])[-1]
+    main = _bfs_farthest(first_end)
+
+    main_pairs = {(main[i], main[i + 1]) for i in range(len(main) - 1)}
+
+    main_edges, main_dirs = [], []
+    for i in range(len(main) - 1):
+        u, v = main[i], main[i + 1]
+        for si, di, rel, src, dst in edge_instances:
+            if {si, di} == {u, v}:
+                main_edges.append(rel)
+                main_dirs.append("forward" if si == u and di == v else "backward")
+                break
+
+    extra_edges = [
+        ei for ei in edge_instances
+        if (ei[0], ei[1]) not in main_pairs and (ei[1], ei[0]) not in main_pairs
+    ]
+
+    # 节点顺序：主路径在前，其余实例按层序追加（覆盖可能的分立分支）
+    nodes = list(main)
+    seen = set(main)
+    q = deque(main)
+    while q:
+        c = q.popleft()
+        for nb, _, _ in adj[c]:
+            if nb not in seen:
+                seen.add(nb)
+                nodes.append(nb)
+                q.append(nb)
+    for inst in all_insts:
+        if inst not in seen:
+            seen.add(inst)
+            nodes.append(inst)
+
+    idx = {n: i for i, n in enumerate(nodes)}
+
+    extra_joins = []
+    for si, di, rel, src, dst in extra_edges:
+        i, j = idx[si], idx[di]
+        extra_joins.append({
+            "from": i,
+            "to": j,
+            "relation": rel,
+            "direction": "forward" if si == nodes[i] and di == nodes[j] else "backward",
+        })
+
+    # ── 企业角色物化扩展到树：叶子/端点补未使用角色的企业分支叶子 ──
+    used_roles = set()
+    for inst in nodes:
+        if _name(inst) != "企业":
+            continue
+        for _, rel, _ in adj[inst]:
+            role = ENTERPRISE_RELATION_ROLES.get(rel)
+            if role:
+                used_roles.add(role)
+
+    added = 0
+    existing_rels = {rel for _, _, rel, _, _ in edge_instances}
+    if heur.materialize_roles:
+        for inst in list(nodes):
+            if added >= 2:
+                break
+            if _name(inst) == "企业":
+                continue
+            if len(adj[inst]) != 1:
+                continue
+            nid = inst[1]
+            ent_candidates = []
+            for rel, ent_id, d in graph.get(nid, []):
+                if obj_id_to_name.get(ent_id) != "企业" or rel not in ENTERPRISE_RELATION_ROLES:
+                    continue
+                role = ENTERPRISE_RELATION_ROLES[rel]
+                if role in used_roles or rel in existing_rels:
+                    continue
+                ent_candidates.append((rel, ent_id, d, role))
+            ent_candidates.sort(key=lambda x: x[0])
+            for rel, ent_id, d, role in ent_candidates:
+                if added >= 2:
+                    break
+                new_inst = ("e", ent_id, role)
+                nodes.append(new_inst)
+                new_idx = len(nodes) - 1
+                idx[new_inst] = new_idx
+                adj.setdefault(inst, []).append((new_inst, rel, d))
+                adj.setdefault(new_inst, []).append(
+                    (inst, rel, "backward" if d == "forward" else "forward")
+                )
+                extra_joins.append({
+                    "from": idx[inst],
+                    "to": new_idx,
+                    "relation": rel,
+                    "direction": d,
+                })
+                used_roles.add(role)
+                existing_rels.add(rel)
+                added += 1
+
+    # 同名对象类按出现顺序编号（企业1/企业2），与 generate-sql 别名寻址一致
+    names = [_name(n) for n in nodes]
+    totals = {}
+    for n in names:
+        totals[n] = totals.get(n, 0) + 1
+    seen_counts, labels = {}, []
+    for n in names:
+        seen_counts[n] = seen_counts.get(n, 0) + 1
+        labels.append(f"{n}{seen_counts[n]}" if totals[n] > 1 else n)
+
+    path_str = labels[0]
+    for i in range(len(main) - 1):
+        rel = main_edges[i]
+        d = main_dirs[i]
+        nxt = labels[i + 1]
+        if d == "forward":
+            path_str += f"→{rel}→{nxt}"
+        else:
+            path_str += f"←{rel}←{nxt}"
+
+    branch_parts = []
+    for ej in extra_joins:
+        i, j = ej["from"], ej["to"]
+        rel = ej["relation"]
+        d = ej["direction"]
+        if d == "forward":
+            branch_parts.append(f"{labels[i]}→{rel}→{labels[j]}")
+        else:
+            branch_parts.append(f"{labels[j]}←{rel}←{labels[i]}")
+    if branch_parts:
+        path_str += "；分支：" + "；".join(branch_parts)
+
+    hops = len(main_edges) + len(extra_joins)
+    nodes_full = [
+        {"name": n, "properties": obj_name_to_props.get(n, [])} for n in names
+    ]
+
+    result_path = {
+        "nodes": nodes_full,
+        "edges": main_edges,
+        "edge_dirs": main_dirs,
+        "hops": hops,
+        "path": path_str,
+    }
+    if extra_joins:
+        result_path["main_nodes"] = len(main)
+        result_path["extra_joins"] = extra_joins
+    return result_path
+
 
 # ===================== 加载本体 =====================
 with open(ONTOLOGY_PATH, "r", encoding="utf-8") as f:
@@ -122,6 +418,7 @@ def semantic_retrieval(
     obj_id_to_name = {v: k for k, v in obj_name_to_id.items()}
     best_path = None
     min_total_hops = None
+    best_score = None
 
     # 每个起点都尝试 BFS
     for start_name in concepts:
@@ -139,8 +436,15 @@ def semantic_retrieval(
             if current_nodeset == target_set:
                 if not required_relations.issubset(edge_names):
                     continue
-                if min_total_hops is None or hop < min_total_hops:
+                score = _star_center_score(edge_dirs)
+                better = (
+                    min_total_hops is None
+                    or hop < min_total_hops
+                    or (hop == min_total_hops and best_score is not None and score > best_score)
+                )
+                if better:
                     min_total_hops = hop
+                    best_score = score
                     best_path = (node_path, edge_names, edge_dirs, hop)
                 continue
 
@@ -181,7 +485,21 @@ def semantic_retrieval(
                 visited[key] = hop + 1
                 q.append((next_id, new_node_path, new_edge_names, new_edge_dirs, hop + 1))
 
-    if not best_path:
+    # ── 分支（星型/树形）路径候选：仅当树严格少于线性最优跳数、或线性无解时采用 ──
+    tree_candidates = _branch_tree_candidates(
+        graph, obj_name_to_id, obj_id_to_name, concepts,
+        required_relations, heur, max_hops,
+    )
+    best_tree = None
+    best_tree_hops = None
+    for cand in tree_candidates:
+        e = len(cand["edges"])
+        if best_path is not None and e >= min_total_hops:
+            continue
+        if best_tree_hops is None or e < best_tree_hops:
+            best_tree, best_tree_hops = cand, e
+
+    if not best_path and best_tree is None:
         needs_decomposition = len(concepts) > 2
         return {
             "valid_paths": [],
@@ -193,6 +511,17 @@ def semantic_retrieval(
                 "无法用一条连续路径连通所有节点；请按 suggested_pairs 分别检索并汇总"
                 if needs_decomposition else "无法连通所有节点"
             ),
+        }
+
+    if best_tree is not None:
+        tree_path = _serialize_tree(
+            best_tree["edges"], graph, obj_id_to_name, obj_name_to_props, heur
+        )
+        return {
+            "valid_paths": [tree_path],
+            "total_found": 1,
+            "input_concepts": concepts,
+            "note": "返回覆盖所有输入节点的最短分支路径",
         }
 
     # 格式化最优路径

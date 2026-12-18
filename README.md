@@ -10,7 +10,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![Vitest](https://img.shields.io/badge/Vitest-126%20passed-6E9F18?logo=vitest&logoColor=white)](#-测试与评测)
-[![Pytest](https://img.shields.io/badge/Pytest-1101%20passed-0A9EDC?logo=pytest&logoColor=white)](#-测试与评测)
+[![Pytest](https://img.shields.io/badge/Pytest-1119%20passed-0A9EDC?logo=pytest&logoColor=white)](#-测试与评测)
 [![Frontend CI](https://github.com/1912080059/ontology-driven-data-agent/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/1912080059/ontology-driven-data-agent/actions/workflows/frontend-ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -22,7 +22,7 @@
 
 ## 项目简介
 
-**本体驱动数据智能体**是一个面向供应链数据的 Agent 应用：用户用自然语言提问，LLM 自主编排工具，系统在 **80 个对象类型、141 条关系**的供应链本体约束下检索关系路径、确定性地编译并执行 SQL，生成有依据的回答；同时支持带确认门控的业务写入、运行控制与全链路审计。
+**本体驱动数据智能体**是一个面向供应链数据的 Agent 应用：用户用自然语言提问，LLM 自主编排工具，系统在 **80 个对象类型、146 条关系**的供应链本体约束下检索关系路径、确定性地编译并执行 SQL，生成有依据的回答；同时支持带确认门控的业务写入、运行控制与全链路审计。
 
 它不是把 `语义检索 → 生成 SQL → 执行` 写死的固定工作流——**LLM 根据问题和工具说明自主选择下一步**，代码层负责执行、安全、状态、成本与可观测性。
 
@@ -48,7 +48,7 @@
 
 | 模块 | 做了什么 |
 |------|----------|
-| **本体驱动 NL2SQL** | 80 个对象类型、141 条关系建模成图；图搜索求覆盖全部实体的最短关系路径，按字段映射编译 JOIN。模型不写 SQL，多表连接被约束在已建模关系内 |
+| **本体驱动 NL2SQL** | 80 个对象类型、146 条关系建模成图；图搜索求覆盖全部实体的最短关系路径，按字段映射编译 JOIN。模型不写 SQL，多表连接被约束在已建模关系内 |
 | **自研 Agent 运行时** | 纯 Tool-Calling 循环（无 LangChain）；`path_id` / `result_id` 句柄传递、Token 预算、语义缓存 + 计划缓存、主模型故障级联降级、经验反思 |
 | **执行控制** | 请求级 lease + 会话双层锁（忙会话 409）；协作式取消、单调时钟 deadline、原子工具准入（停止检查、配额记账、在途登记同锁完成） |
 | **受控写入** | 写操作收敛到 Action 链路并校验写能力白名单；高危写二次确认，确认态显式 `null` 防止旧元数据复活；写结果未知时锁止后续写入，取消不回滚已派发写 |
@@ -94,7 +94,7 @@ flowchart LR
 
 ### 1. 本体驱动的确定性 NL2SQL
 
-- 本体包含 80 个对象类型、141 条关系（`ontology_backend/SupplyChain（供应链）.json`），同一"企业"可以扮演供应商、生产商、客户、承运商等角色
+- 本体包含 80 个对象类型、146 条关系（`ontology_backend/SupplyChain（供应链）.json`），同一"企业"可以扮演供应商、生产商、客户、承运商等角色
 - `semantic_retrieval` 检索问题涉及的实体与关系路径，返回 `path_id` 句柄；`inspect_paths` 按需展开明细
 - `query_data` 在本体路径上生成并执行 SQL（排序 / 分页 / 聚合下推），返回 `result_id` 句柄
 - 大结果以句柄留在服务端，模型只看到摘要与预览，显著降低上下文 Token
@@ -136,7 +136,7 @@ flowchart LR
 ### 5. 可观测与评测
 
 - **Trace**：`logs/trace.jsonl` 记录请求、工具、Token、错误；LLM 录制 / 回放可复现失败用例
-- **NL2SQL benchmark**：150 条分档用例、135 条非拒答 Gold 快照，按实体识别 → 路径 → SQL → 结果四层定位最早错误层；2026-12-18 优化后 `system` 单次全量复测端到端 **78.7%（118/150）**（L3 SQL 77.0%、L2 角色正确率 88.9%，对照 `naive_llm` 基线 61.3%）
+- **NL2SQL benchmark**：150 条分档用例、135 条非拒答 Gold 快照，按实体识别 → 路径 → SQL → 结果四层定位最早错误层；2026-12-18 两轮优化后 `system` 单次全量复测端到端 **88.7%（133/150）**（L3 SQL 88.1%、L2 非空路径率 100%、L2 角色正确率 94.8%，对照 `naive_llm` 历史基线 61.3%）
 - **Agent behavior**：12 个使用真实 `AgentLoop` + 脚本化模型 / 工具 I/O 的离线行为场景，独立 transcript grader 判分
 - 详细口径见 [评测与证据](docs/评测与证据.md)
 
@@ -322,7 +322,7 @@ uvicorn api:app --host 0.0.0.0 --port 8000
 ## 测试与评测
 
 ```powershell
-# Python 测试（离线门禁，2026-12-18 复跑 1101 项通过）
+# Python 测试（离线门禁，2026-12-18 复跑 1119 项通过）
 .venv\Scripts\python.exe -m pytest -q
 
 # 前端：类型检查 + 单元测试 + 生产构建
@@ -335,7 +335,7 @@ npm run build
 | 评测 | 结果 | 说明 |
 |------|------|------|
 | 前端 Vitest | 126 项通过 | Store、SSE 状态机、执行审计面板、CSV 导出等 |
-| Python pytest | 1101 项通过（2026-12-18 复跑） | Agent 状态机、确认门控、缓存、预算、会话存储、API 链路、本体完整性 |
+| Python pytest | 1119 项通过（2026-12-18 复跑） | Agent 状态机、确认门控、缓存、预算、会话存储、API 链路、本体完整性 |
 | 离线行为评测 | 启用控制 12/12；仅禁用取消 / deadline / quota 准入的诊断消融 5/12 | 真实 `AgentLoop` + 脚本化 I/O，验证执行控制契约，不代表模型准确率 |
 | 历史 composed 对照 | system 18/30、naive 23/30、no-heuristics 18/30（30 条 seed） | 如实记录负向结果，不是当前 AgentLoop 成绩 |
 | 真实只读联调 | 「查询企业列表」返回 78 家企业；「查询张三所在企业的销售订单」返回 24 条 | 演示库 `yuyi`：80 张本体表，约 3.3 万行 |

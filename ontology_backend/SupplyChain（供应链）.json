@@ -13631,6 +13631,136 @@
       ],
       "comment": "调拨单调拨物料",
       "module_type": "relation_type"
+    },
+    {
+      "id": "sc_ext_relation_109",
+      "name": "风险事件责任供应商",
+      "source_object_type_id": "sc_ext_object_017",
+      "target_object_type_id": "d7as8cns4dvhfhl3jf00",
+      "type": "direct",
+      "mapping_rules": [
+        {
+          "source_property": {
+            "name": "supplier_id",
+            "display_name": "supplier_id"
+          },
+          "target_property": {
+            "name": "id",
+            "display_name": "id"
+          }
+        }
+      ],
+      "tags": [
+        "风险",
+        "供应商"
+      ],
+      "comment": "风险事件责任供应商（risk_event.supplier_id → 企业.id）",
+      "module_type": "relation_type",
+      "optional_target": false
+    },
+    {
+      "id": "sc_ext_relation_110",
+      "name": "生产工单产出产品",
+      "source_object_type_id": "d7aslbfs4dvhfhl3jfj0",
+      "target_object_type_id": "d7as8nfs4dvhfhl3jf10",
+      "type": "direct",
+      "mapping_rules": [
+        {
+          "source_property": {
+            "name": "product_id",
+            "display_name": "product_id"
+          },
+          "target_property": {
+            "name": "id",
+            "display_name": "id"
+          }
+        }
+      ],
+      "tags": [
+        "生产",
+        "产品"
+      ],
+      "comment": "生产工单产出产品（work_order.product_id → 产品.id）",
+      "module_type": "relation_type",
+      "optional_target": false
+    },
+    {
+      "id": "sc_ext_relation_111",
+      "name": "发货单所属销售订单",
+      "source_object_type_id": "d7asq7ns4dvhfhl3jfug",
+      "target_object_type_id": "d7asoh7s4dvhfhl3jfq0",
+      "type": "direct",
+      "mapping_rules": [
+        {
+          "source_property": {
+            "name": "sales_order_id",
+            "display_name": "sales_order_id"
+          },
+          "target_property": {
+            "name": "id",
+            "display_name": "id"
+          }
+        }
+      ],
+      "tags": [
+        "销售",
+        "发货"
+      ],
+      "comment": "发货单所属销售订单（shipment.sales_order_id → 销售订单.id）",
+      "module_type": "relation_type",
+      "optional_target": false
+    },
+    {
+      "id": "sc_ext_relation_112",
+      "name": "生产工单采用工艺路线",
+      "source_object_type_id": "d7aslbfs4dvhfhl3jfj0",
+      "target_object_type_id": "d7aslofs4dvhfhl3jfk0",
+      "type": "direct",
+      "mapping_rules": [
+        {
+          "source_property": {
+            "name": "routing_id",
+            "display_name": "routing_id"
+          },
+          "target_property": {
+            "name": "id",
+            "display_name": "id"
+          }
+        }
+      ],
+      "tags": [
+        "生产",
+        "工艺路线"
+      ],
+      "comment": "生产工单采用工艺路线（work_order.routing_id → 工艺路线.id）",
+      "module_type": "relation_type",
+      "optional_target": false
+    },
+    {
+      "id": "sc_ext_relation_113",
+      "name": "产成品入库来源于工单",
+      "source_object_type_id": "d7asnnns4dvhfhl3jfo0",
+      "target_object_type_id": "d7aslbfs4dvhfhl3jfj0",
+      "type": "direct",
+      "mapping_rules": [
+        {
+          "source_property": {
+            "name": "work_order_id",
+            "display_name": "work_order_id"
+          },
+          "target_property": {
+            "name": "id",
+            "display_name": "id"
+          }
+        }
+      ],
+      "tags": [
+        "生产",
+        "入库"
+      ],
+      "comment": "产成品入库来源于工单（finished_goods.work_order_id → 生产工单.id）",
+      "module_type": "relation_type",
+      "optional_target": false
     }
   ],
   "action_types": [

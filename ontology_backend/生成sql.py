@@ -92,6 +92,18 @@ def gen_sql(req: SqlRequest):
         nodes = path["nodes"]
         dirs = path["edge_dirs"]
 
+        main_nodes = int(path.get("main_nodes", len(nodes)))
+        if main_nodes < 1 or main_nodes > len(nodes):
+            raise ValueError(
+                f"main_nodes 越界：{main_nodes}，路径共 {len(nodes)} 个节点。"
+            )
+        if len(dirs) != main_nodes - 1:
+            raise ValueError(
+                f"edge_dirs 数量与 main_nodes 不一致：main_nodes={main_nodes}，"
+                f"edge_dirs={len(dirs)}。"
+            )
+        extra_joins = path.get("extra_joins") or []
+
         # -------- 为路径每个节点分配唯一别名（避免同表自连接 1066）--------
         node_aliases = [f"t{i}" for i in range(len(nodes))]
         # 实体中文名 => 按出现顺序的别名列表，支持"企业1/企业2"序号消歧
@@ -189,34 +201,84 @@ def gen_sql(req: SqlRequest):
         from_sql = f"FROM {name2table[first_node]} AS {node_aliases[0]}"
 
         # -------- JOIN（完全按本体 mapping_rules + 正向/反向） --------
-        joins = []
-        for i in range(len(nodes) - 1):
-            n1 = nodes[i]["name"]
-            n2 = nodes[i+1]["name"]
-            d = dirs[i]
-
-            id1 = name2id[n1]
-            id2 = name2id[n2]
-
-            # 关键：正向/反向 正确取关系字段
+        def _relation_fields(id_from, id_to, d, from_name, to_name):
+            # 正向：source=from / target=to；反向：source=to / target=from。
+            # 关系不存在时显式报错，不静默退化。
             if d == "forward":
-                relation = rel_map[(id1, id2)]
+                if (id_from, id_to) not in rel_map:
+                    raise ValueError(
+                        f"未知关系：{from_name} → {to_name}（forward），"
+                        "请检查路径中的关系是否在本体 mapping_rules 中。"
+                    )
+                relation = rel_map[(id_from, id_to)]
                 f1 = relation["source_field"]
                 f2 = relation["target_field"]
                 join_type = "LEFT JOIN" if relation["optional_target"] else "INNER JOIN"
             else:
-                relation = rel_map[(id2, id1)]
+                if (id_to, id_from) not in rel_map:
+                    raise ValueError(
+                        f"未知关系：{from_name} ← {to_name}（backward），"
+                        "请检查路径中的关系是否在本体 mapping_rules 中。"
+                    )
+                relation = rel_map[(id_to, id_from)]
                 f1 = relation["target_field"]
                 f2 = relation["source_field"]
                 join_type = "INNER JOIN"
+            return f1, f2, join_type
 
-            t2 = name2table[n2]
-            a1 = node_aliases[i]
-            a2 = node_aliases[i+1]
+        joins = []
+        bound = set(range(main_nodes))
+        # 主路径（线性骨架）：nodes[0..main_nodes-1] + edges/edge_dirs
+        for i in range(main_nodes - 1):
+            n1 = nodes[i]["name"]
+            n2 = nodes[i+1]["name"]
+            d = dirs[i]
+            f1, f2, join_type = _relation_fields(name2id[n1], name2id[n2], d, n1, n2)
+            a1, a2 = node_aliases[i], node_aliases[i+1]
             on_conditions = [f"{a1}.{f1} = {a2}.{f2}"]
             if not req.include_synthetic and "id" in entity_fields[n2]:
                 on_conditions.append(f"{a2}.id NOT LIKE 'syn\\_%'")
-            joins.append(f"{join_type} {t2} AS {a2} ON " + " AND ".join(on_conditions))
+            joins.append(f"{join_type} {name2table[n2]} AS {a2} ON " + " AND ".join(on_conditions))
+
+        # 分支连接：extra_joins 按下标 from/to 建 JOIN；已绑定的端点不重复声明表
+        for ej in extra_joins:
+            f_idx, t_idx = ej.get("from"), ej.get("to")
+            if not isinstance(f_idx, int) or not isinstance(t_idx, int):
+                raise ValueError(f"extra_joins 下标必须为整数：{ej}")
+            if not (0 <= f_idx < len(nodes)) or not (0 <= t_idx < len(nodes)):
+                raise ValueError(
+                    f"extra_joins 下标越界：from={f_idx}, to={t_idx}，"
+                    f"路径共 {len(nodes)} 个节点。"
+                )
+            d = ej.get("direction")
+            if d not in ("forward", "backward"):
+                raise ValueError(f"extra_joins 方向非法：{ej}")
+            n1 = nodes[f_idx]["name"]
+            n2 = nodes[t_idx]["name"]
+            if not ej.get("relation"):
+                raise ValueError(f"extra_joins 缺少 relation：{ej}")
+            f1, f2, join_type = _relation_fields(name2id[n1], name2id[n2], d, n1, n2)
+            a_from, a_to = node_aliases[f_idx], node_aliases[t_idx]
+
+            if f_idx in bound and t_idx in bound:
+                continue  # 两端已在主路径/前序分支中连通
+
+            if t_idx in bound:
+                # 源端为新节点，目标端已绑定
+                new_table, new_alias = name2table[n1], a_from
+                new_name = n1
+            else:
+                # 目标端为新节点（源端已绑定或两端皆新）
+                new_table, new_alias = name2table[n2], a_to
+                new_name = n2
+            on_conditions = [f"{a_from}.{f1} = {a_to}.{f2}"]
+            if not req.include_synthetic and "id" in entity_fields[new_name]:
+                on_conditions.append(f"{new_alias}.id NOT LIKE 'syn\\_%'")
+            joins.append(
+                f"{join_type} {new_table} AS {new_alias} ON " + " AND ".join(on_conditions)
+            )
+            bound.add(f_idx)
+            bound.add(t_idx)
 
         join_sql = " ".join(joins)
 
