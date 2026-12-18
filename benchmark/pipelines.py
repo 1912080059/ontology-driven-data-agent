@@ -29,23 +29,44 @@ _ENTITY_SYSTEM_PROMPT = """你是供应链本体的实体抽取器。
 {catalog}
 
 任务：读用户问题，输出回答该问题所需的对象类名列表。
+要求：
+- 覆盖问题涉及的全部对象类：筛选对象、明确的中间业务单据/环节（如 供应合同、采购订单、销售订单、发货单、运输任务、维护工单、BOM明细、物料清单、工序、工艺路线、工作中心）以及最终输出对象。
+- 问题问"哪家企业/供应商企业/客户企业/生产企业/承运商企业/服务商"等主体时，要包含 企业 以及承载该角色的对象类（供应商供货→供应合同；采购→采购订单；客户/销售→销售订单；承运→承运商或运输任务；服务→维护工单）。若问题只是问某单据自身的属性（如"发货单的承运商和运单号"），不要额外添加 承运商、企业 等对象类。
+- 产品名、企业名、人名、单号是筛选值而非对象类；不要添加问题未提到的对象类；同一对象类只输出一次。
 输出严格的 JSON，不要任何解释、不要代码块：
 {{"answerable": true, "entities": ["对象类名", ...]}}
 若本体完全无法覆盖该问题（缺少对应对象类或属性），输出：
 {{"answerable": false, "entities": []}}"""
 
 _SQL_PAYLOAD_SYSTEM_PROMPT = """你是本体驱动的 SQL 编译参数生成器。
-系统已经给出一条语义路径，你只需要决定"取哪些列、加什么过滤、要不要聚合"。
+系统已经给出一条语义路径（节点与可用字段），你只需决定：输出哪些列、加什么过滤、要不要聚合。
 
 字段引用格式必须是 `对象类名.属性名`；路径中同名对象类多次出现时用尾部序号区分
-（如 企业1 表示路径中第 1 个企业节点，企业2 表示第 2 个）。
+（如 企业1 表示路径中第 1 个企业节点，企业2 表示路径中第 2 个企业节点）。
+
+【选列规则（严格执行）】
+1. output 只放"回答问题所必需的结果列"：问题问几个要素就输出几列，不多不少；
+   用于筛选/定位的字段不要再放进 output（例如按名称=某值时，name 只出现在 where）。
+2. 不要额外输出主键/外键 id 或其他无关属性。只有问题明确要"编号/单号/号/ID"时，
+   才输出对应的 id 或单号类字段（如 document_no、invoice_no、transaction_no 等）。
+3. 问"是谁/哪家/哪款/哪台/什么/哪些"时，输出该对象用于辨识的字段（通常是 name，
+   如"哪家企业"→企业.name，"哪款产品"→产品.name）；问"多少/数量/金额/得分"时输出对应数值字段；
+   问"什么时间/日期"时输出对应时间字段；问"哪张/哪条 + 记录"时输出该记录的 id 或单号字段。
+4. 问"两边分别是谁/各自是什么"这类比较问题时，每个角色各输出一列，用路径中的
+   企业序号（企业1/企业2…）对应其关系角色（如 生产企业/客户/供应商/承运商/服务商）。
+5. 只有当问题明确要求汇总统计（合计/总和/平均/最大/最小/一共多少个/每种各多少）时才用聚合：
+   聚合放 aggregations（可带 alias），分组维度放 group_by；此时 output 只放非聚合的分组维度，
+   不要再把聚合字段原样放进 output。问"数量/金额/得分是多少"通常输出对应明细字段（除非明确要合计）。
+   不需要聚合时 aggregations 与 group_by 必须为空数组。
+6. where 只写问题里明确给出的筛选条件：名称/编号/状态/日期等按字段含义选列，值保持原值；
+   operator 只能用 =、>、<、like；等值用 =，包含/模糊用 like。
+7. 不要输出 SQL、不要解释。
 
 输出严格的 JSON，不要任何解释、不要代码块：
 {"output": ["对象类.字段", ...],
  "where": [{"key": "对象类.字段", "operator": "=", "value": "值"}],
  "group_by": ["对象类.字段", ...],
- "aggregations": [{"func": "sum", "field": "对象类.字段", "alias": "别名"}]}
-不需要的键给空数组。聚合函数只能是 count/sum/avg/max/min。"""
+ "aggregations": [{"func": "sum", "field": "对象类.字段", "alias": "别名"}]}"""
 
 _NAIVE_SYSTEM_PROMPT = """You are a text-to-SQL engine for MySQL.
 Given the DDL below and a question in Chinese, output exactly one SELECT statement.
@@ -170,10 +191,23 @@ class OntologyPipeline(BasePipeline):
             return {"sql": "", "refused": True, "error": "无可用路径", "llm_error": False}
 
         path = valid_paths[0]
+        nodes = path.get("nodes", []) or []
+        totals: dict[str, int] = {}
+        for node in nodes:
+            name = str(node.get("name", ""))
+            totals[name] = totals.get(name, 0) + 1
+        seen: dict[str, int] = {}
+        labeled_nodes = []
+        for node in nodes:
+            name = str(node.get("name", ""))
+            seen[name] = seen.get(name, 0) + 1
+            label = f"{name}{seen[name]}" if totals.get(name, 0) > 1 else name
+            labeled_nodes.append({"name": label, "properties": node.get("properties", [])})
         user_prompt = (
             f"问题：{question}\n\n"
             f"语义路径：{path.get('path', '')}\n"
-            f"路径节点与可用字段：{ontology_api.dumps(path.get('nodes', []))}"
+            f"路径节点与可用字段（同名实体已按出现顺序编号，如 企业1/企业2）："
+            f"{ontology_api.dumps(labeled_nodes)}"
         )
         raw, llm_error = _llm_call(self.llm, _SQL_PAYLOAD_SYSTEM_PROMPT, user_prompt, meter)
         if llm_error:
@@ -292,6 +326,7 @@ class NoHeuristicsPipeline(OntologyPipeline):
                 "role_pruning": False,
                 "required_relations": False,
                 "sales_order_tail_patch": False,
+                "materialize_roles": False,
             },
         )
 

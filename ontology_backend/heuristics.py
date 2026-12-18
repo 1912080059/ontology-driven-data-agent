@@ -20,6 +20,8 @@ class Heuristics:
     required_relations: bool = True
     # 销售订单末跳补丁：产品→订单→客户企业的角色物化
     sales_order_tail_patch: bool = True
+    # 企业角色物化：目标含"企业"时，在路径两端补出尚未覆盖的企业角色（生产/供应/客户/承运/服务）
+    materialize_roles: bool = True
 
     @classmethod
     def all_on(cls) -> "Heuristics":
@@ -27,7 +29,8 @@ class Heuristics:
 
     @classmethod
     def all_off(cls) -> "Heuristics":
-        return cls(role_pruning=False, required_relations=False, sales_order_tail_patch=False)
+        return cls(role_pruning=False, required_relations=False,
+                   sales_order_tail_patch=False, materialize_roles=False)
 
     @classmethod
     def coerce(cls, value: Any) -> "Heuristics":

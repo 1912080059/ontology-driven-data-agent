@@ -10,7 +10,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![Vitest](https://img.shields.io/badge/Vitest-126%20passed-6E9F18?logo=vitest&logoColor=white)](#-测试与评测)
-[![Pytest](https://img.shields.io/badge/Pytest-1099%20passed-0A9EDC?logo=pytest&logoColor=white)](#-测试与评测)
+[![Pytest](https://img.shields.io/badge/Pytest-1101%20passed-0A9EDC?logo=pytest&logoColor=white)](#-测试与评测)
 [![Frontend CI](https://github.com/1912080059/ontology-driven-data-agent/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/1912080059/ontology-driven-data-agent/actions/workflows/frontend-ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -136,7 +136,7 @@ flowchart LR
 ### 5. 可观测与评测
 
 - **Trace**：`logs/trace.jsonl` 记录请求、工具、Token、错误；LLM 录制 / 回放可复现失败用例
-- **NL2SQL benchmark**：150 条分档用例、135 条非拒答 Gold 快照，按实体识别 → 路径 → SQL → 结果四层定位最早错误层
+- **NL2SQL benchmark**：150 条分档用例、135 条非拒答 Gold 快照，按实体识别 → 路径 → SQL → 结果四层定位最早错误层；2026-12-18 优化后 `system` 单次全量复测端到端 **78.7%（118/150）**（L3 SQL 77.0%、L2 角色正确率 88.9%，对照 `naive_llm` 基线 61.3%）
 - **Agent behavior**：12 个使用真实 `AgentLoop` + 脚本化模型 / 工具 I/O 的离线行为场景，独立 transcript grader 判分
 - 详细口径见 [评测与证据](docs/评测与证据.md)
 
@@ -322,7 +322,7 @@ uvicorn api:app --host 0.0.0.0 --port 8000
 ## 测试与评测
 
 ```powershell
-# Python 测试（离线门禁，2026-12-17 复跑 1099 项通过）
+# Python 测试（离线门禁，2026-12-18 复跑 1101 项通过）
 .venv\Scripts\python.exe -m pytest -q
 
 # 前端：类型检查 + 单元测试 + 生产构建
@@ -335,7 +335,7 @@ npm run build
 | 评测 | 结果 | 说明 |
 |------|------|------|
 | 前端 Vitest | 126 项通过 | Store、SSE 状态机、执行审计面板、CSV 导出等 |
-| Python pytest | 1099 项通过（2026-12-17 复跑） | Agent 状态机、确认门控、缓存、预算、会话存储、API 链路、本体完整性 |
+| Python pytest | 1101 项通过（2026-12-18 复跑） | Agent 状态机、确认门控、缓存、预算、会话存储、API 链路、本体完整性 |
 | 离线行为评测 | 启用控制 12/12；仅禁用取消 / deadline / quota 准入的诊断消融 5/12 | 真实 `AgentLoop` + 脚本化 I/O，验证执行控制契约，不代表模型准确率 |
 | 历史 composed 对照 | system 18/30、naive 23/30、no-heuristics 18/30（30 条 seed） | 如实记录负向结果，不是当前 AgentLoop 成绩 |
 | 真实只读联调 | 「查询企业列表」返回 78 家企业；「查询张三所在企业的销售订单」返回 24 条 | 演示库 `yuyi`：80 张本体表，约 3.3 万行 |

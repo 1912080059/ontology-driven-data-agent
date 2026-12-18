@@ -1,0 +1,340 @@
+{
+  "track": "nl2sql_outcome",
+  "context": {
+    "generated_at": "2026-12-18T19:39:26",
+    "track": "nl2sql_outcome",
+    "cases_file": "D:\\FUProjects\\秋招\\9999\\benchmark\\cases.jsonl",
+    "case_count": 150,
+    "case_counts_by_kind": {
+      "role_ambiguous": 35,
+      "simple": 40,
+      "multi_hop": 35,
+      "aggregation": 25,
+      "reject": 15
+    },
+    "case_counts_by_set": {
+      "capability": 150,
+      "regression": 0,
+      "production_challenge": 0
+    },
+    "underfilled_kinds": {},
+    "excluded_cases": {},
+    "data_fingerprint": {
+      "match": true,
+      "drift": false,
+      "reason": "",
+      "recorded_checksum": "3d1339d22a7b528fef4c8feabf687182aedde2b188c6ec84064e7cd219207bfb",
+      "actual_checksum": "3d1339d22a7b528fef4c8feabf687182aedde2b188c6ec84064e7cd219207bfb",
+      "changed_tables": []
+    },
+    "llm": {
+      "model": "qwen3.8-flash",
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "provider": "openai",
+      "api_mode": "responses",
+      "deterministic_replay": true
+    },
+    "pipelines": [
+      "system"
+    ],
+    "l4_mode": "composed",
+    "trials": 1,
+    "llm_error_rate_threshold": 0.2,
+    "invalid_pipelines": {},
+    "reliability": {
+      "k": 3,
+      "resamples": 2000,
+      "seed": 20260901,
+      "primary_trial": 1,
+      "note": "分层指标表固定取第 1 个 trial，与历史单次报告同口径；跨 trial 可靠性见「独立采样可靠性」一节，二者不可互相替代。"
+    }
+  },
+  "metrics": {
+    "system": {
+      "__all__": {
+        "count": 150,
+        "L1_cascade": {
+          "total": 135,
+          "passed": 125,
+          "accuracy": 0.9259
+        },
+        "L2_cascade": {
+          "total": 135,
+          "passed": 134,
+          "accuracy": 0.9926
+        },
+        "L2_isolated": {
+          "total": 135,
+          "passed": 134,
+          "accuracy": 0.9926
+        },
+        "L3_cascade": {
+          "total": 135,
+          "passed": 104,
+          "accuracy": 0.7704
+        },
+        "L3_isolated": {
+          "total": 135,
+          "passed": 106,
+          "accuracy": 0.7852
+        },
+        "L4_cascade": {
+          "total": 150,
+          "passed": 118,
+          "accuracy": 0.7867
+        },
+        "L1_f1": 0.9855,
+        "L2_non_empty_path_rate": 0.9926,
+        "L2_role_accuracy": 0.8889,
+        "false_refusal_rate": 0.0444,
+        "reject_accuracy": 0.9333
+      },
+      "simple": {
+        "count": 40,
+        "L1_cascade": {
+          "total": 40,
+          "passed": 39,
+          "accuracy": 0.975
+        },
+        "L2_cascade": {
+          "total": 40,
+          "passed": 40,
+          "accuracy": 1.0
+        },
+        "L2_isolated": {
+          "total": 40,
+          "passed": 40,
+          "accuracy": 1.0
+        },
+        "L3_cascade": {
+          "total": 40,
+          "passed": 38,
+          "accuracy": 0.95
+        },
+        "L3_isolated": {
+          "total": 40,
+          "passed": 39,
+          "accuracy": 0.975
+        },
+        "L4_cascade": {
+          "total": 40,
+          "passed": 38,
+          "accuracy": 0.95
+        },
+        "L1_f1": 0.9917,
+        "L2_non_empty_path_rate": 1.0,
+        "L2_role_accuracy": 0.975,
+        "false_refusal_rate": 0.025
+      },
+      "set:capability": {
+        "count": 150,
+        "L1_cascade": {
+          "total": 135,
+          "passed": 125,
+          "accuracy": 0.9259
+        },
+        "L2_cascade": {
+          "total": 135,
+          "passed": 134,
+          "accuracy": 0.9926
+        },
+        "L2_isolated": {
+          "total": 135,
+          "passed": 134,
+          "accuracy": 0.9926
+        },
+        "L3_cascade": {
+          "total": 135,
+          "passed": 104,
+          "accuracy": 0.7704
+        },
+        "L3_isolated": {
+          "total": 135,
+          "passed": 106,
+          "accuracy": 0.7852
+        },
+        "L4_cascade": {
+          "total": 150,
+          "passed": 118,
+          "accuracy": 0.7867
+        },
+        "L1_f1": 0.9855,
+        "L2_non_empty_path_rate": 0.9926,
+        "L2_role_accuracy": 0.8889,
+        "false_refusal_rate": 0.0444,
+        "reject_accuracy": 0.9333
+      },
+      "multi_hop": {
+        "count": 35,
+        "L1_cascade": {
+          "total": 35,
+          "passed": 32,
+          "accuracy": 0.9143
+        },
+        "L2_cascade": {
+          "total": 35,
+          "passed": 35,
+          "accuracy": 1.0
+        },
+        "L2_isolated": {
+          "total": 35,
+          "passed": 35,
+          "accuracy": 1.0
+        },
+        "L3_cascade": {
+          "total": 35,
+          "passed": 23,
+          "accuracy": 0.6571
+        },
+        "L3_isolated": {
+          "total": 35,
+          "passed": 24,
+          "accuracy": 0.6857
+        },
+        "L4_cascade": {
+          "total": 35,
+          "passed": 23,
+          "accuracy": 0.6571
+        },
+        "L1_f1": 0.9887,
+        "L2_non_empty_path_rate": 1.0,
+        "L2_role_accuracy": 0.9714,
+        "false_refusal_rate": 0.0
+      },
+      "role_ambiguous": {
+        "count": 35,
+        "L1_cascade": {
+          "total": 35,
+          "passed": 29,
+          "accuracy": 0.8286
+        },
+        "L2_cascade": {
+          "total": 35,
+          "passed": 34,
+          "accuracy": 0.9714
+        },
+        "L2_isolated": {
+          "total": 35,
+          "passed": 34,
+          "accuracy": 0.9714
+        },
+        "L3_cascade": {
+          "total": 35,
+          "passed": 20,
+          "accuracy": 0.5714
+        },
+        "L3_isolated": {
+          "total": 35,
+          "passed": 20,
+          "accuracy": 0.5714
+        },
+        "L4_cascade": {
+          "total": 35,
+          "passed": 20,
+          "accuracy": 0.5714
+        },
+        "L1_f1": 0.9649,
+        "L2_non_empty_path_rate": 0.9714,
+        "L2_role_accuracy": 0.6286,
+        "false_refusal_rate": 0.1429
+      },
+      "aggregation": {
+        "count": 25,
+        "L1_cascade": {
+          "total": 25,
+          "passed": 25,
+          "accuracy": 1.0
+        },
+        "L2_cascade": {
+          "total": 25,
+          "passed": 25,
+          "accuracy": 1.0
+        },
+        "L2_isolated": {
+          "total": 25,
+          "passed": 25,
+          "accuracy": 1.0
+        },
+        "L3_cascade": {
+          "total": 25,
+          "passed": 23,
+          "accuracy": 0.92
+        },
+        "L3_isolated": {
+          "total": 25,
+          "passed": 23,
+          "accuracy": 0.92
+        },
+        "L4_cascade": {
+          "total": 25,
+          "passed": 23,
+          "accuracy": 0.92
+        },
+        "L1_f1": 1.0,
+        "L2_non_empty_path_rate": 1.0,
+        "L2_role_accuracy": 1.0,
+        "false_refusal_rate": 0.0
+      },
+      "reject": {
+        "count": 15,
+        "L4_cascade": {
+          "total": 15,
+          "passed": 14,
+          "accuracy": 0.9333
+        },
+        "reject_accuracy": 0.9333
+      },
+      "errors": {
+        "total_failures": 32,
+        "by_type": {
+          "entity_missing": {
+            "count": 4,
+            "ratio": 0.125
+          },
+          "entity_spurious": {
+            "count": 1,
+            "ratio": 0.0312
+          },
+          "role_confusion": {
+            "count": 3,
+            "ratio": 0.0938
+          },
+          "join_direction": {
+            "count": 8,
+            "ratio": 0.25
+          },
+          "aggregation_error": {
+            "count": 1,
+            "ratio": 0.0312
+          },
+          "hallucinated_no_refusal": {
+            "count": 1,
+            "ratio": 0.0312
+          },
+          "false_refusal": {
+            "count": 6,
+            "ratio": 0.1875
+          },
+          "other": {
+            "count": 8,
+            "ratio": 0.25
+          }
+        }
+      },
+      "cost": {
+        "avg_turns": 2.85,
+        "avg_effective_tokens_per_query": 4991.6,
+        "avg_total_tokens_per_query": 7050.8,
+        "p95_latency_ms": 48316,
+        "high_turn_threshold": 8,
+        "high_turn_cases": []
+      },
+      "llm_errors": {
+        "count": 0,
+        "total": 150,
+        "rate": 0.0
+      }
+    }
+  }
+}

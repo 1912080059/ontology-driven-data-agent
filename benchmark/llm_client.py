@@ -118,6 +118,31 @@ class EvalLLM:
         meter.record(usage, latency_ms)
         choice = response.choices[0]
         content = str(getattr(choice.message, "content", "") or "")
+        finish_reason = str(getattr(choice, "finish_reason", "") or "")
+        truncated = finish_reason == "length" or bool(getattr(choice, "finish_reason", None) == "length")
+
+        # 推理模型可能把 max_tokens 全部花在 reasoning 上：要么 content 为空（finish_reason=length），
+        # 要么 JSON 在中间被截断。这属于生成预算耗尽而非模型能力问题：单次重试并放宽 max_tokens，
+        # 避免把“预算不足”误计为拒答/解析失败。
+        if not content.strip() or truncated:
+            retry_max = min(max(self.max_tokens * 2, self.max_tokens + 1024), 8192)
+            started2 = time.time()
+            response2 = self.client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                temperature=self.temperature,
+                max_tokens=retry_max,
+            )
+            latency_ms += int((time.time() - started2) * 1000)
+            usage2 = extract_usage(response2)
+            meter.record(usage2, int((time.time() - started2) * 1000))
+            content2 = str(getattr(response2.choices[0].message, "content", "") or "")
+            if content2.strip():
+                content = content2
+
         if self.replay:
             self._response_cache[cache_key] = (content, dict(usage), latency_ms)
         return content

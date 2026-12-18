@@ -9,7 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[3]
 ONTOLOGY_PATH = ROOT / "ontology_backend" / "SupplyChain（供应链）.json"
 
-ALL_OFF = {"role_pruning": False, "required_relations": False, "sales_order_tail_patch": False}
+ALL_OFF = {"role_pruning": False, "required_relations": False, "sales_order_tail_patch": False, "materialize_roles": False}
 
 
 def load_module():
@@ -76,7 +76,7 @@ def test_disabling_tail_patch_drops_customer_enterprise_hop(retrieval, ontology)
     with_patch = first_path(retrieval.semantic_retrieval(ontology, concepts))
     without_patch = first_path(
         retrieval.semantic_retrieval(
-            ontology, concepts, heuristics={"sales_order_tail_patch": False}
+            ontology, concepts, heuristics={"sales_order_tail_patch": False, "materialize_roles": False}
         )
     )
 
@@ -125,3 +125,22 @@ def test_generate_sql_accepts_the_same_switch_payload():
     )
 
     assert module.gen_sql(request)["code"] == 200
+
+
+def test_materialize_roles_splits_producer_and_customer_company(retrieval, ontology):
+    concepts = ["产品", "企业", "销售订单行", "销售订单"]
+
+    path = first_path(retrieval.semantic_retrieval(ontology, concepts))
+
+    assert [n["name"] for n in path["nodes"]].count("企业") == 2
+    assert path["edges"][0] == "企业经营产品关系"
+    assert path["edges"][-1] == "属于企业客户"
+    assert path["path"].startswith("企业1→企业经营产品关系→产品")
+    assert path["path"].endswith("→企业2")
+    assert path["hops"] == len(path["edges"])
+
+    off = first_path(
+        retrieval.semantic_retrieval(ontology, concepts, heuristics={"materialize_roles": False})
+    )
+    assert [n["name"] for n in off["nodes"]].count("企业") == 1
+    assert off["hops"] == len(off["edges"]) == path["hops"] - 1

@@ -17,6 +17,7 @@ def build_system_prompt(entities_section: str) -> str:
 - 例如“FusionServer 2288 的工艺路线包含哪些工序，各工序在哪个工作中心执行”：传 ["产品","工艺路线","工序","工作中心"]；“张伟所在企业的销售订单”：传 ["法人","企业","销售订单"]（须确认张伟为法人，不能把一般员工当作法人）。使用完整路径一次 query_data 过滤并输出所需字段，不要逐对试探检索或先查 ID 再查明细。有歧义时澄清；禁止仅因共享“企业”节点混接供应商、客户、承运商或服务商。
 - 返回 `decomposition_required=true` 时按 `suggested_pairs`、按维度拆成独立证据链分别检索，保留全部用户条件，不再提交相同宽查询。
 - 有 path_id 时 query_data 仅传 path_id，valid_paths=[]；无 path_id 才原样传 valid_paths。where 必须存在，无条件传 []。字段名只能用 field_index 的键，不拼中文注释。
+- query_data 的 output 只放回答问题必需的列，问几个要素就输出几列；不要把筛选字段或主键/外键 id 额外放进 output，除非问题问的就是编号/单号；需要统计时聚合只放 aggregations，不要把聚合字段重复写进 output。
 - query_data 成功但返回 0 行时，最多只允许基于明确的字段映射错误修正后再查一次；连续两次空结果必须立即说明当前数据库未查询到匹配记录，禁止去掉用户条件、枚举全表或继续猜测。
 
 ## 证据

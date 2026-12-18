@@ -166,3 +166,41 @@ def test_threshold_is_configurable(exploding):
     assert run(tmp_path / "report2", "--max-llm-error-rate", "1.5") == 0
     text = (tmp_path / "report2" / "report.md").read_text(encoding="utf-8")
     assert "本轮结果无效" not in text
+
+
+def test_eval_llm_retries_truncated_response_with_larger_budget(monkeypatch):
+    """推理模型把 max_tokens 花光时（finish_reason=length），应重试放大预算而不是当成空结果。"""
+    from types import SimpleNamespace
+    from benchmark import llm_client as L
+
+    calls = []
+
+    class FakeCompletions:
+        def create(self, **kwargs):
+            calls.append(kwargs["max_tokens"])
+            if len(calls) == 1:
+                return SimpleNamespace(
+                    choices=[SimpleNamespace(finish_reason="length", message=SimpleNamespace(content=""))],
+                    usage=None,
+                )
+            return SimpleNamespace(
+                choices=[SimpleNamespace(finish_reason="stop", message=SimpleNamespace(content='{"ok": true}'))],
+                usage=None,
+            )
+
+    monkeypatch.setattr(L, "extract_usage", lambda resp: {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2})
+    llm = L.EvalLLM.__new__(L.EvalLLM)
+    llm.config = {"provider": "fake"}
+    llm.model = "fake-model"
+    llm.temperature = 0.0
+    llm.max_tokens = 2048
+    llm.replay = False
+    llm._response_cache = {}
+    llm.client = SimpleNamespace(chat=SimpleNamespace(completions=FakeCompletions()))
+
+    meter = CostMeter()
+    content = llm.complete("sys", "user", meter)
+
+    assert content == '{"ok": true}'
+    assert calls == [2048, 4096]
+    assert meter.prompt_tokens == 2

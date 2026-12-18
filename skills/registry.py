@@ -269,7 +269,13 @@ SKILL_REGISTRY: dict[str, dict[str, Any]] = {
                         "output": {
                             "type": "array",
                             "items": {"type": "string"},
-                            "description": "需要返回的属性列表，格式：实体.属性。路径中同名实体出现多次时用序号区分，如 企业1.name（第1个）、企业2.name（第2个）。",
+                            "description": (
+                                "需要返回的属性列表，格式：实体.属性。只放回答问题所必需的列：问题问几个要素就输出几列，"
+                                "不多不少；用于筛选的字段不要再放进 output。不要额外输出主键/外键 id，"
+                                "除非问题明确问编号/单号（如 document_no、invoice_no、id）。"
+                                "问是谁/哪家/哪款时输出 name；需要聚合时只放聚合字段，不要重复进 output。"
+                                "路径中同名实体出现多次时用序号区分，如 企业1.name（第1个）、企业2.name（第2个）。"
+                            ),
                         },
                         "order_by": {
                             "type": "array",

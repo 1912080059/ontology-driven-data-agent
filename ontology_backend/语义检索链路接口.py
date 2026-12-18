@@ -44,6 +44,9 @@ ENTERPRISE_RELATION_ROLES = {
     "应收账款对应客户": "customer",
     "承运商企业主体": "carrier",
     "维护工单委托服务商": "service_provider",
+    # 往来企业：进项/销项发票、收付款的对方企业（方向由业务单据决定，统一视为独立角色）
+    "发票往来企业": "counterparty",
+    "付款往来企业": "counterparty",
 }
 
 BOM_PRODUCT_RELATIONS = {
@@ -214,11 +217,75 @@ def semantic_retrieval(
             edge_dirs = edge_dirs + ["forward"]
             hop += 1
 
-    path_str = node_path[0]
+    # ── 企业角色物化：路径端点补出尚未覆盖的企业角色 ──
+    # 同一"企业"对象类可同时是产品生产企业、采购/供应合同供应商、订单客户、承运商或服务商。
+    # 只保留一个"企业"节点时，多重角色会被塌缩进同一别名，SQL 只能用裸外键冒充另一个角色。
+    # 这里在路径首/尾补齐未覆盖的角色（独立 企业 节点），generate-sql 会按出现顺序
+    # 以 企业1 / 企业2 区分它们。
+    if heur.materialize_roles and "企业" in target_set and node_path.count("企业") >= 1:
+        used_roles = set()
+        for i, n in enumerate(node_path):
+            if n != "企业":
+                continue
+            if i > 0 and node_path[i - 1] != "企业":
+                role = ENTERPRISE_RELATION_ROLES.get(edge_names[i - 1])
+                if role:
+                    used_roles.add(role)
+            if i < len(node_path) - 1 and node_path[i + 1] != "企业":
+                role = ENTERPRISE_RELATION_ROLES.get(edge_names[i])
+                if role:
+                    used_roles.add(role)
+
+        def _unused_enterprise_edges(node_name):
+            if node_name == "企业":
+                return []
+            nid = obj_name_to_id.get(node_name)
+            if nid is None:
+                return []
+            found, seen = [], set()
+            for rel_name, nxt_id, d in graph.get(nid, []):
+                if obj_id_to_name.get(nxt_id) != "企业" or rel_name not in ENTERPRISE_RELATION_ROLES:
+                    continue
+                role = ENTERPRISE_RELATION_ROLES[rel_name]
+                if role in used_roles or rel_name in seen:
+                    continue
+                seen.add(rel_name)
+                found.append((rel_name, d, role))
+            return found
+
+        head_candidates = _unused_enterprise_edges(node_path[0])
+        if head_candidates:
+            rel_name, d, role = head_candidates[0]
+            node_path = ["企业"] + node_path
+            edge_names = [rel_name] + edge_names
+            edge_dirs = [("backward" if d == "forward" else "forward")] + edge_dirs
+            used_roles.add(role)
+            hop += 1
+
+        tail_candidates = _unused_enterprise_edges(node_path[-1])
+        if tail_candidates:
+            rel_name, d, role = tail_candidates[0]
+            node_path = node_path + ["企业"]
+            edge_names = edge_names + [rel_name]
+            edge_dirs = edge_dirs + [d]
+            used_roles.add(role)
+            hop += 1
+
+    # 同名对象类按出现顺序编号展示（企业1、企业2），与 generate-sql 的别名寻址一致
+    totals = {}
+    for n in node_path:
+        totals[n] = totals.get(n, 0) + 1
+    seen_counts = {}
+    labels = []
+    for n in node_path:
+        seen_counts[n] = seen_counts.get(n, 0) + 1
+        labels.append(f"{n}{seen_counts[n]}" if totals[n] > 1 else n)
+
+    path_str = labels[0]
     for i in range(len(edge_names)):
         rel = edge_names[i]
         d = edge_dirs[i]
-        nxt = node_path[i+1]
+        nxt = labels[i + 1]
         if d == "forward":
             path_str += f"→{rel}→{nxt}"
         else:
