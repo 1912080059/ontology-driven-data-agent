@@ -138,7 +138,7 @@ flowchart LR
 - **Trace**：`logs/trace.jsonl` 记录请求、工具、Token、错误；LLM 录制 / 回放可复现失败用例
 - **NL2SQL benchmark**：150 条分档用例、135 条非拒答 Gold 快照，按实体识别 → 路径 → SQL → 结果四层定位最早错误层
 - **Agent behavior**：12 个使用真实 `AgentLoop` + 脚本化模型 / 工具 I/O 的离线行为场景，独立 transcript grader 判分
-- 详细口径见 [评测与证据](docs/评测与证据.md)、[测试报告](docs/TEST_REPORT.md)
+- 详细口径见 [评测与证据](docs/评测与证据.md)
 
 ---
 
@@ -259,7 +259,7 @@ uvicorn api:app --host 0.0.0.0 --port 8000
 ├── benchmark/                  # 150 条 NL2SQL 用例、Gold 快照、行为评测与报告
 ├── scripts/                    # 本体扩展、建表种子、合成数据、验证脚本
 ├── tests/                      # pytest 单元与 API 集成测试
-├── docs/                       # 架构、评测、测试计划与实现说明
+├── docs/                       # 架构、评测、设计专题与实现说明
 └── logs/                       # trace.jsonl / experience.jsonl（已 gitignore）
 ```
 
@@ -349,8 +349,7 @@ npm run build
 - [运行控制与行为评测](docs/运行控制与行为评测.md)：协作取消、原子准入、有界 SSE 与离线消融
 - [长会话记忆与事实新鲜度](docs/长会话记忆与事实新鲜度.md)：摘要、证据时效、动态数据重查
 - [评测与证据](docs/评测与证据.md)：NL2SQL 负向结果、行为评测口径与限制
-- [复现教程](docs/复现教程.md)：完整复现步骤
-- [测试报告](docs/TEST_REPORT.md) · [测试计划](docs/TEST_PLAN.md)
+- [产品对比与设计理念](docs/产品对比与设计理念.md)：本体理念与框架参考
 - [全部文档](docs/README.md)
 
 ---
