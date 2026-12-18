@@ -11,6 +11,7 @@
 [![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![Vitest](https://img.shields.io/badge/Vitest-126%20passed-6E9F18?logo=vitest&logoColor=white)](#-测试与评测)
 [![Pytest](https://img.shields.io/badge/Pytest-1099%20passed-0A9EDC?logo=pytest&logoColor=white)](#-测试与评测)
+[![Frontend CI](https://github.com/1912080059/ontology-driven-data-agent/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/1912080059/ontology-driven-data-agent/actions/workflows/frontend-ci.yml)
 
 <img src="docs/images/home.png" alt="本体驱动数据智能体工作台" width="100%" />
 
